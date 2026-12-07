@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global ETF Optimizer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root {
+  --nx-ink: #1A1D1F; --nx-cream: #E8E6E1; --nx-surface: #F2F0EB; --nx-surface-soft: #FFFFFF;
+  --nx-accent: #17B030; --nx-success: #4A7C59; --nx-warning: #C97A2C; --nx-danger: #C13B2C; --nx-info: #5A7A8E;
+  --nx-ink-soft: rgba(26,29,31,0.68); --nx-ink-mute: rgba(26,29,31,0.48);
+  --nx-line: rgba(26,29,31,0.11); --nx-line-strong: rgba(26,29,31,0.22);
+  --nx-cream-soft: rgba(232,230,225,0.78); --nx-cream-mute: rgba(232,230,225,0.58);
+  --nx-cream-line: rgba(232,230,225,0.20);
+  --mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nx-ink); color: var(--nx-cream); font: 400 18px 'Manrope', sans-serif; }
+[hidden] { display: none !important; }
+@media screen { body { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; } }
+.viewport { min-width: 0; min-height: 0; display: grid; place-items: center; overflow: clip; }
+
+.slide {
+  width: 1920px; height: 1080px; padding: 50px 92px 36px;
+  display: grid; grid-template-rows: 40px auto minmax(0, 1fr) 46px; row-gap: 26px;
+  background: var(--nx-cream); color: var(--nx-ink);
+}
+.slide.cover { background: var(--nx-ink); color: var(--nx-cream); grid-template-rows: 40px minmax(0, 1fr) 46px; }
+.slide-head, .slide-foot { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.brand-mark { display: inline-flex; align-items: center; gap: 12px; font: 500 17px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nx-ink); }
+.cover .brand-mark { color: var(--nx-cream); }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nx-accent); flex-shrink: 0; }
+.label { font: 500 17px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nx-ink-mute); }
+.cover .label { color: var(--nx-accent); }
+.slide-foot { border-top: 1px solid var(--nx-line-strong); padding-top: 12px; font: 400 16px var(--mono); letter-spacing: .04em; color: var(--nx-ink-soft); }
+.cover .slide-foot { border-color: var(--nx-cream-line); color: var(--nx-cream-mute); }
+.slide-foot span:last-child { flex-shrink: 0; }
+
+h1, h2, h3, p { margin: 0; }
+h1 { max-width: 1580px; font-weight: 200; font-size: 114px; line-height: 1.03; letter-spacing: -.045em; }
+h2 { max-width: 1720px; font-weight: 300; font-size: 56px; line-height: 1.10; letter-spacing: -.032em; min-height: 2.2em; }
+h2 em, h1 em { font-style: normal; color: var(--nx-accent); }
+h3 { font-weight: 600; font-size: 38px; line-height: 1.16; letter-spacing: -.02em; }
+p, li, td { font-size: 29px; line-height: 1.38; }
+.lead { font-size: 38px; line-height: 1.38; font-weight: 300; max-width: 1340px; }
+.soft { color: var(--nx-ink-soft); }
+.lab { font: 500 18px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nx-ink-mute); }
+strong { font-weight: 600; }
+.green { color: var(--nx-accent); }
+
+/* Systemic Lucide Icon components */
+.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.ico-badge {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: rgba(23,176,48,0.10); border: 1px solid rgba(23,176,48,0.22);
+  display: inline-grid; place-items: center; flex-shrink: 0;
+}
+.ico-badge.dark {
+  background: rgba(23,176,48,0.16); border-color: rgba(23,176,48,0.34);
+}
+.h-ico { display: inline-flex; align-items: center; gap: 16px; }
+
+.body { min-height: 0; display: grid; gap: 26px; grid-template-rows: minmax(0, 1fr); }
+.cols { display: grid; gap: 26px; min-height: 0; }
+.cols > * { min-width: 0; }
+
+/* Locked 3-column bucket cards (adapted from Nexus habit-card system) */
+.bucket-card {
+  background: var(--nx-surface-soft); border: 1px solid var(--nx-line); border-radius: 6px;
+  padding: 42px 40px 38px; display: grid; grid-template-rows: 1fr 276px; gap: 0; min-height: 0;
+}
+.bucket-card.ink {
+  background: var(--nx-ink); color: var(--nx-cream); border-color: var(--nx-ink);
+}
+.bucket-top { display: grid; align-content: start; gap: 22px; }
+.bucket-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bucket-num { font: 200 78px/1 'Manrope', sans-serif; letter-spacing: -.045em; color: var(--nx-ink); margin-top: 8px; }
+.bucket-card.ink .bucket-num { color: var(--nx-accent); }
+.bucket-card.ink .soft { color: var(--nx-cream-soft); }
+.bucket-card.ink .lab { color: var(--nx-accent); }
+.bucket-bot {
+  border-top: 1px solid var(--nx-line-strong); padding-top: 28px;
+  display: grid; align-content: start; gap: 14px;
+}
+.bucket-card.ink .bucket-bot { border-top-color: var(--nx-cream-line); }
+.tag {
+  display: inline-block; font: 500 15px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 13px; border: 1px solid var(--nx-line-strong); border-radius: 4px; color: var(--nx-ink-soft); white-space: nowrap;
+}
+.tag.focus { color: var(--nx-accent); border-color: rgba(23,176,48,0.45); background: rgba(23,176,48,0.12); }
+
+/* Action-title review placeholder (Slides 03-09) */
+.draft-canvas {
+  border: 2px dashed var(--nx-line-strong); border-radius: 8px;
+  background: rgba(255,255,255,0.42);
+  display: grid; place-items: center; text-align: center; padding: 48px;
+}
+.draft-inner { display: grid; gap: 14px; max-width: 980px; justify-items: center; }
+.draft-inner p { color: var(--nx-ink-soft); font-size: 26px; }
+
+/* Slide 03 visual components (SPIVA dots + single-ETF concentration bars) */
+.split-card {
+  background: var(--nx-surface-soft); border: 1px solid var(--nx-line); border-radius: 6px;
+  padding: 36px 40px 48px; display: grid; grid-template-rows: auto 1fr; gap: 28px; min-height: 0;
+}
+.split-card.ink { background: var(--nx-ink); color: var(--nx-cream); border-color: var(--nx-ink); }
+.split-card.ink .soft { color: var(--nx-cream-soft); }
+.split-card.ink .lab { color: var(--nx-accent); }
+.split-div { border-top: 1px solid var(--nx-line-strong); padding-top: 26px; display: grid; align-content: start; gap: 16px; }
+.split-card.ink .split-div { border-top-color: var(--nx-cream-line); }
+.spiva-row { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+.spiva-num { font: 200 84px/1 'Manrope', sans-serif; letter-spacing: -.05em; color: var(--nx-accent); }
+.waffle-row { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.waffle { display: grid; grid-template-columns: repeat(10, 30px); gap: 6px; }
+.waffle i, .waffle-key i { display: block; width: 30px; height: 30px; border-radius: 4px; background: rgba(26,29,31,0.08); border: 1px solid var(--nx-line-strong); }
+.waffle i.hit, .waffle-key i.hit { background: var(--nx-accent); border-color: var(--nx-accent); }
+.waffle i.part { background: linear-gradient(to right, var(--nx-accent) 90%, rgba(26,29,31,0.08) 90%); border-color: var(--nx-accent); }
+.waffle-text { display: grid; gap: 18px; align-content: center; }
+.waffle-key { display: grid; gap: 10px; font: 500 20px var(--mono); color: var(--nx-ink-soft); }
+.waffle-key span { display: inline-flex; align-items: center; gap: 12px; }
+.waffle-key i { width: 22px; height: 22px; }
+.waffle-note { font-size: 20px; color: var(--nx-ink-mute); }
+.cap-chart { position: relative; display: grid; gap: 20px; margin-top: 8px; padding-top: 34px; }
+.cap-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 20px; }
+.cap-row strong { font: 600 26px/1 'Manrope', sans-serif; color: var(--nx-cream); }
+.cap-row.ours strong { color: var(--nx-accent); }
+.cap-bar { display: flex; height: 46px; border-radius: 4px; overflow: hidden; background: rgba(232,230,225,0.08); }
+.seg { display: flex; align-items: center; padding: 0 14px; min-width: 0; }
+.seg b { font: 500 18px var(--mono); white-space: nowrap; overflow: hidden; }
+.seg.breach { background: var(--nx-warning); color: var(--nx-ink); }
+.seg.ok { background: var(--nx-accent); color: var(--nx-ink); }
+.seg.rest { background: rgba(232,230,225,0.14); color: var(--nx-cream-soft); border-left: 2px solid var(--nx-ink); }
+.cap-line { position: absolute; top: 0; bottom: -8px; left: calc(130px + (100% - 130px) * .5); border-left: 2px dashed var(--nx-cream); pointer-events: none; z-index: 2; }
+.cap-line span { position: absolute; top: 0; left: 10px; font: 500 17px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--nx-cream); white-space: nowrap; }
+
+/* Slide 02 household tree */
+.body.tree { grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding-bottom: 6px; }
+.tree-root { display: flex; justify-content: center; position: relative; padding-bottom: 34px; }
+.tree-root span { font: 500 18px var(--mono); letter-spacing: .14em; text-transform: uppercase; background: var(--nx-ink); color: var(--nx-cream); padding: 12px 26px; border-radius: 4px; }
+.tree-root::after { content: ""; position: absolute; bottom: 0; left: calc((100% - 52px) / 6); right: calc((100% - 52px) / 6); height: 18px; border: 4px solid var(--nx-ink); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.tree-root::before { content: ""; position: absolute; left: calc(50% - 2px); top: 40px; bottom: 0; border-left: 4px solid var(--nx-ink); }
+.tree-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; min-height: 0; }
+.tree-card { background: var(--nx-surface-soft); border: 1px solid var(--nx-line); border-radius: 4px; padding: 30px 36px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-height: 0; }
+.tree-card.ink { background: var(--nx-ink); color: var(--nx-cream); border-color: var(--nx-ink); position: relative; }
+.tree-card.ink::after { content: ""; position: absolute; left: calc(50% - 2px); bottom: -36px; height: 36px; border-left: 4px solid var(--nx-accent); }
+.tree-card .bucket-num { font-size: 66px; margin-top: 0; }
+.tree-card .unit { font-size: 30px; font-weight: 400; color: var(--nx-ink-soft); letter-spacing: -.01em; }
+.tree-card.ink .bucket-num { color: var(--nx-accent); }
+.tree-card.ink .soft, .tree-card.ink .unit { color: var(--nx-cream-soft); }
+.tree-rule { border-top: 1px solid var(--nx-line-strong); padding-top: 16px; display: grid; gap: 8px; }
+.tree-card.ink .tree-rule { border-top-color: var(--nx-cream-line); }
+.tree-card.ink .lab { color: var(--nx-accent); }
+.tree-decisions .lab { color: var(--nx-accent); }
+.tree-card { padding-bottom: 40px; }
+.tree-branches { position: relative; margin-top: 34px; padding-top: 30px; }
+.tree-branches::before { content: ""; position: absolute; top: 0; left: calc((100% - 72px) / 10); right: calc((100% - 72px) / 10); border-top: 4px solid var(--nx-accent); }
+.decision-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.decision { position: relative; display: flex; align-items: center; gap: 16px; background: var(--nx-ink); color: var(--nx-cream); border: 2px solid var(--nx-ink); border-radius: 4px; padding: 18px 20px; min-height: 118px; }
+.decision::before { content: ""; position: absolute; left: calc(50% - 2px); top: -32px; height: 30px; border-left: 4px solid var(--nx-accent); }
+.decision div { display: grid; gap: 4px; }
+.decision strong { font: 600 29px/1.15 'Manrope', sans-serif; }
+.decision span { font: 400 23px/1.25 'Manrope', sans-serif; color: var(--nx-cream-soft); }
+.growth-head { width: 100%; }
+.ico-badge.sm { width: 44px; height: 44px; border-radius: 4px; }
+
+/* Slide 03 mandate */
+.cols.mandate { grid-template-columns: 0.8fr 1.15fr 1fr; align-items: stretch; }
+.split-card { grid-template-rows: auto 1fr; }
+.who-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(4, 1fr); align-content: stretch; }
+.who-list li { display: grid; gap: 6px; align-content: center; padding: 0; border-top: 1px solid var(--nx-line); }
+.who-list li:first-child { border-top: 0; }
+.who-list strong { font-size: 29px; }
+.who-list span { font-size: 23px; color: var(--nx-ink-soft); }
+.split-card.who { background: var(--nx-surface); }
+.waffle-col { display: grid; grid-template-columns: 1fr; gap: 22px; align-content: space-between; justify-items: stretch; }
+.waffle-col .waffle-text { grid-row: 1; grid-template-columns: auto 1fr; column-gap: 24px; align-items: center; }
+.waffle-col .waffle-key { grid-column: 1 / -1; display: flex; gap: 28px; }
+.waffle-col .waffle { grid-template-columns: repeat(10, 1fr); gap: 7px; width: 100%; }
+.waffle-col .waffle i { width: 100%; height: 30px; }
+.waffle-col .spiva-num { font-size: 76px; }
+.waffle-col .soft { font-size: 25px; }
+
+/* Slide 04 policy */
+.screen { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+.dotgrid { display: grid; grid-template-columns: repeat(17, 18px); gap: 6px; }
+.dotgrid i { width: 18px; height: 18px; border-radius: 50%; background: rgba(26,29,31,0.12); }
+.dotgrid i.ok { background: var(--nx-accent); }
+.screen-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.screen-steps li { display: grid; gap: 4px; padding-left: 18px; border-left: 4px solid var(--nx-line-strong); }
+.screen-steps li.pass { border-left-color: var(--nx-accent); }
+.screen-steps b { font: 200 58px/1 'Manrope', sans-serif; letter-spacing: -.04em; }
+.screen-steps li.pass b { color: var(--nx-accent); }
+.screen-steps span { font-size: 23px; line-height: 1.3; color: var(--nx-ink-soft); }
+.screen-steps span strong { color: var(--nx-ink); font-weight: 600; }
+.lim-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-content: start; }
+.lim-cols .lab { color: var(--nx-accent); display: block; margin-bottom: 14px; }
+.lim { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.lim li { display: grid; gap: 8px; }
+.lim-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 23px; color: var(--nx-cream); }
+.lim-label small { font-size: 17px; color: var(--nx-cream-mute); }
+.lim-label strong { font: 500 19px var(--mono); color: var(--nx-accent); white-space: nowrap; }
+.lim-track { position: relative; height: 10px; border-radius: 99px; background: rgba(232,230,225,0.12); }
+.lim-track span { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: var(--nx-accent); }
+.ink-note { font-size: 23px; color: var(--nx-cream-soft); border-top: 1px solid var(--nx-cream-line); padding-top: 18px; align-self: end; }
+.split-card.ink:has(.ink-note) { grid-template-rows: auto 1fr auto; }
+
+/* Slide 05 construction */
+.body.build { grid-template-rows: minmax(0, 1fr) auto; gap: 26px; }
+.tier-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 26px; min-height: 0; }
+.tier-card { background: var(--nx-surface-soft); border: 1px solid var(--nx-line); border-radius: 4px; padding: 30px 34px 34px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 10px; }
+.tl { align-self: center; display: grid; gap: 8px; }
+.tl-track { position: relative; height: 16px; border-radius: 4px; background: rgba(26,29,31,0.08); }
+.tl-track span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--c-vt, #5A7A8E); }
+.tier-card.ink .tl-track { background: rgba(232,230,225,0.12); }
+.tier-card.ink .tl-track span { background: var(--nx-accent); }
+.tl-axis { display: flex; justify-content: space-between; font: 500 16px var(--mono); color: var(--nx-ink-mute); }
+.tier-card.ink .tl-axis { color: var(--nx-cream-mute); }
+.tl-note { font-size: 19px; color: var(--nx-ink-soft); }
+.tier-card.ink .tl-note { color: var(--nx-cream-soft); }
+.tier-card.ink { background: var(--nx-ink); color: var(--nx-cream); border-color: var(--nx-ink); }
+.tier-card.ink .soft { color: var(--nx-cream-soft); }
+.tier-top { display: flex; justify-content: space-between; align-items: center; }
+.tier-pct { font: 200 76px/1 'Manrope', sans-serif; letter-spacing: -.045em; }
+.tier-card.ink .tier-pct { color: var(--nx-accent); }
+.tier-card .soft { font-size: 24px; }
+.tier-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0; align-self: end; border-top: 1px solid var(--nx-line-strong); padding-top: 16px; }
+.tier-card.ink .tier-stats { border-top-color: var(--nx-cream-line); }
+.tier-stats div { display: grid; gap: 4px; align-content: start; }
+.tier-stats dt { font: 500 30px/1 var(--mono); }
+.tier-card.ink .tier-stats dt { color: var(--nx-accent); }
+.tier-stats dd { margin: 0; font-size: 18px; line-height: 1.25; color: var(--nx-ink-soft); }
+.tier-card.ink .tier-stats dd { color: var(--nx-cream-soft); }
+.pipe { background: var(--nx-ink); color: var(--nx-cream); border-radius: 4px; padding: 24px 30px; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 22px; }
+.pipe-step { display: flex; align-items: center; gap: 16px; }
+.pipe-step div { display: grid; gap: 4px; }
+.pipe-step strong { font: 600 27px/1.15 'Manrope', sans-serif; }
+.pipe-step span { font-size: 20px; color: var(--nx-cream-soft); }
+.pipe-arrow { width: 40px; height: 4px; background: var(--nx-accent); position: relative; flex-shrink: 0; }
+.pipe-arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border: 9px solid transparent; border-left: 12px solid var(--nx-accent); border-right: 0; }
+
+/* Slide 06 selection */
+.sel-funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; align-content: center; }
+.sel-funnel li { display: grid; grid-template-columns: 340px 1fr; align-items: center; gap: 26px; }
+.sel-funnel .bar { display: flex; align-items: center; height: 74px; width: var(--w); min-width: 74px; background: rgba(23,176,48,0.16); border-left: 4px solid var(--nx-accent); border-radius: 0 4px 4px 0; padding-left: 18px; }
+.sel-funnel li.win .bar { background: var(--nx-accent); }
+.sel-funnel .bar b { font: 300 40px/1 'Manrope', sans-serif; letter-spacing: -.03em; }
+.sel-funnel .txt { display: grid; gap: 4px; font-size: 21px; color: var(--nx-ink-soft); }
+.sel-funnel .txt strong { font-size: 27px; color: var(--nx-ink); }
+.risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: center; }
+.risk { border: 1px solid var(--nx-cream-line); border-radius: 4px; padding: 20px 22px; display: grid; gap: 6px; }
+.risk.goal { border-color: var(--nx-accent); }
+.risk .lab { color: var(--nx-cream-mute); }
+.risk.goal .lab { color: var(--nx-accent); }
+.risk b { font: 200 56px/1 'Manrope', sans-serif; letter-spacing: -.04em; }
+.risk.goal b { color: var(--nx-accent); }
+.risk strong { font-size: 25px; }
+.risk > span:last-child { font-size: 19px; color: var(--nx-cream-soft); }
+
+/* Slide 07 operation */
+.rule-list { display: grid; gap: 0; align-content: stretch; grid-template-rows: repeat(3, 1fr); }
+.rule-list > div { display: grid; gap: 10px; align-content: center; border-top: 1px solid var(--nx-cream-line); }
+.rule-list > div:first-child { border-top: 0; }
+.rule-list .lab { color: var(--nx-accent); }
+.rule-list p { font-size: 25px; color: var(--nx-cream-soft); }
+.rule-list .big { font: 300 46px/1 'Manrope', sans-serif; color: var(--nx-cream); margin-right: 8px; }
+.cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.cal i { font: 500 18px/1 var(--mono); font-style: normal; text-align: center; padding: 12px 0; border-radius: 4px; background: rgba(232,230,225,0.08); color: var(--nx-cream-mute); }
+.cal i.on { background: var(--nx-accent); color: var(--nx-ink); }
+.b-chart { display: grid; gap: 14px; align-content: center; }
+.b-head { display: grid; grid-template-columns: 1fr 110px; font: 500 16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--nx-ink-mute); }
+.b-head span:nth-child(2) { display: none; }
+.b-head span:last-child { text-align: right; }
+.b-chart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.b-chart li { display: grid; grid-template-columns: 230px 1fr 110px; align-items: center; gap: 16px; }
+.b-lbl { font-size: 23px; }
+.b-track { height: 46px; }
+.b-fill { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 12px; border-radius: 4px; background: rgba(90,122,142,0.22); }
+.b-fill b { font: 500 19px var(--mono); }
+.b-chart li.on .b-fill { background: var(--nx-accent); }
+.b-chart li.on .b-lbl { font-weight: 600; }
+.b-turn { text-align: right; font: 500 21px var(--mono); color: var(--nx-ink-soft); }
+.b-chart li.on .b-turn { color: var(--nx-ink); font-weight: 600; }
+.confirm .lab { margin-bottom: 4px; }
+.confirm-row { display: flex; align-items: center; gap: 28px; }
+.confirm-row div { display: grid; gap: 4px; }
+.confirm-row b { font: 200 64px/1 'Manrope', sans-serif; letter-spacing: -.04em; color: var(--nx-accent); }
+.confirm-row b.muted { color: var(--nx-ink-mute); text-decoration: line-through; text-decoration-thickness: 3px; }
+.confirm-row span { font-size: 20px; color: var(--nx-ink-soft); }
+
+.slide { position: relative; }
+.title-row { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 40px; align-items: center; }
+.title-row h2 { max-width: none; }
+.tracker { display: grid; gap: 0; }
+.tk-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; position: relative; padding-bottom: 9px; }
+.tk-top::after { content: ""; position: absolute; bottom: 0; left: calc(100% * 5 / 6 - 1px); height: 9px; border-left: 1.5px solid var(--nx-accent); }
+.tk-bot { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding-top: 8px; border-top: 1.5px solid var(--nx-accent); }
+.tk-b, .tk-s { display: grid; place-items: center; height: 24px; border-radius: 3px; border: 1px solid var(--nx-line-strong); color: var(--nx-ink-mute); }
+.tk-b svg, .tk-s svg { width: 14px; height: 14px; }
+.tk-b.g { background: var(--nx-ink); border-color: var(--nx-ink); color: var(--nx-accent); }
+.tk-s { height: 30px; background: transparent; border-color: var(--nx-line-strong); color: var(--nx-ink-mute); }
+.tk-s.on { background: var(--nx-accent); border-color: var(--nx-accent); color: var(--nx-ink); transform: translateY(2px); }
+/* slide 04 vertical distribution */
+.lim-cols { align-content: stretch; }
+.lim-cols > div { display: grid; grid-template-rows: auto 1fr; }
+.lim { align-content: space-evenly; }
+
+/* slide 05 compact tiers + illustrated pipeline */
+.body.build { grid-template-rows: auto minmax(0, 1fr); gap: 22px; }
+.tier-card.mini { grid-template-rows: auto auto auto auto; padding: 20px 28px 22px; gap: 6px; }
+.tier-card.mini .tier-pct { font-size: 56px; }
+.tier-card.mini h3 { font-size: 30px; }
+.tier-card.mini .soft { font-size: 21px; }
+.tier-card.mini .tier-stats { margin-top: 8px; padding-top: 12px; }
+.tier-card.mini .tier-stats dt { font-size: 24px; }
+.tier-card.mini .tier-stats dd { font-size: 16px; }
+.pipe-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 18px; min-height: 0; }
+.pipe-card { background: var(--nx-ink); color: var(--nx-cream); border-radius: 4px; padding: 22px 26px; height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+.pipe-card .pipe-step span { font-size: 18px; }
+.pipe-card .pipe-step strong { font-size: 25px; }
+.pipe-fig { margin: 0; display: grid; align-content: center; gap: 6px; min-height: 0; }
+.pipe-fig svg { width: 100%; height: auto; max-height: 200px; overflow: visible; }
+.p-axis { fill: none; stroke: var(--nx-cream-mute); stroke-width: 1.2; }
+.p-guide { fill: none; stroke: var(--nx-cream-mute); stroke-width: 1; stroke-dasharray: 3 3; }
+.p-cap { fill: none; stroke: var(--nx-cream); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.p-main { fill: none; stroke: var(--nx-accent); stroke-width: 2.6; stroke-linecap: round; }
+.p-alt { fill: none; stroke: var(--nx-cream-mute); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.p-raw { fill: rgba(232,230,225,0.18); }
+.p-tier { fill: rgba(90,122,142,0.85); }
+.p-new { fill: var(--nx-accent); }
+.p-arrow { fill: none; stroke: var(--nx-cream); stroke-width: 1.6; }
+.p-lbl { font: 400 11px 'Manrope', sans-serif; fill: var(--nx-cream-soft); }
+.p-lbl.strong { font-weight: 600; fill: var(--nx-cream); }
+.p-key { display: flex; gap: 22px; font: 500 15px var(--mono); color: var(--nx-cream-soft); }
+.p-key span { display: inline-flex; align-items: center; gap: 8px; }
+.p-key i { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
+.k-raw { background: rgba(232,230,225,0.18); } .k-new { background: var(--nx-accent); }
+.k-main { height: 3px !important; background: var(--nx-accent); } .k-alt { height: 0 !important; border-top: 2px dashed var(--nx-cream-mute); }
+
+/* slide 05 v3: split ruler + stacked steps */
+.tiers-card { grid-template-rows: auto auto 1fr; gap: 22px; }
+.ruler { display: flex; height: 40px; border-radius: 4px; overflow: hidden; gap: 3px; }
+.ruler span { display: flex; align-items: center; padding-left: 12px; font: 500 18px var(--mono); }
+.ruler .r1 { background: var(--nx-accent); color: var(--nx-ink); }
+.ruler .r2 { background: rgba(23,176,48,0.45); color: var(--nx-ink); }
+.ruler .r3 { background: rgba(23,176,48,0.18); padding: 0; }
+.tier-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, 1fr); }
+.tier-list li { display: grid; grid-template-columns: 10px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--nx-line); }
+.tier-list li:first-child { border-top: 0; padding-top: 0; }
+.tier-list .sw { border-radius: 3px; }
+.tier-list .t1 .sw { background: var(--nx-accent); } .tier-list .t2 .sw { background: rgba(23,176,48,0.45); } .tier-list .t3 .sw { background: rgba(23,176,48,0.18); }
+.tr-main { display: grid; gap: 6px; align-content: center; }
+.tr-head { display: flex; align-items: baseline; gap: 14px; }
+.tr-head b { font: 200 46px/1 'Manrope', sans-serif; letter-spacing: -.04em; }
+.tr-head strong { font-size: 27px; }
+.tr-head .tag { margin-left: auto; }
+.tr-main p { font-size: 20px; color: var(--nx-ink-soft); }
+.tr-main dl { display: flex; gap: 26px; margin: 2px 0 0; }
+.tr-main dl div { display: flex; align-items: baseline; gap: 6px; }
+.tr-main dt { font: 500 21px var(--mono); }
+.tr-main dd { margin: 0; font-size: 17px; color: var(--nx-ink-mute); }
+.csteps { display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; min-height: 0; }
+.cstep { background: var(--nx-ink); color: var(--nx-cream); border-radius: 4px; padding: 18px 30px 14px; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+.cstep-head { display: flex; align-items: center; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--nx-cream-line); }
+.cstep-head .ico-badge { width: 60px; height: 60px; }
+.cstep-head div { display: grid; gap: 4px; }
+.cstep-head strong { font-size: 27px; line-height: 1.15; }
+.cstep-head span:not(.ico-badge) { font-size: 18px; line-height: 1.3; color: var(--nx-cream-soft); }
+.cstep-fig { margin: 0; display: grid; align-items: center; padding-top: 14px; min-height: 0; }
+.cstep-fig svg { width: 100%; height: auto; display: block; }
+.cstep .p-lbl { font-size: 17px; }
+
+/* light illustration styles */
+.sel-wrap svg, .op-rule svg, .op-test svg { overflow: visible; }
+.p-grid { stroke: var(--nx-line); stroke-width: 1; }
+.p-tail { fill: rgba(193,59,44,0.28); }
+.p-loss { fill: none; stroke: var(--nx-danger); stroke-width: 2; }
+.p-trade { fill: none; stroke: var(--nx-info); stroke-width: 2; }
+.p-dot circle, circle.p-dot { fill: var(--nx-accent); }
+.p-peer circle { fill: var(--nx-info); opacity: .6; }
+.p-band { fill: rgba(23,176,48,0.10); }
+.p-mk { fill: var(--nx-info); }
+.p-hl { fill: rgba(23,176,48,0.10); }
+.p-alt2 { fill: none; stroke: var(--nx-info); stroke-width: 2.2; stroke-dasharray: 5 4; }
+.sel-wrap .p-axis, .op-rule .p-axis, .op-test .p-axis { fill: none; stroke: var(--nx-ink-mute); stroke-width: 1.3; }
+.sel-wrap .p-guide, .op-rule .p-guide { fill: none; stroke: var(--nx-ink-mute); stroke-dasharray: 3 3; }
+.sel-wrap .p-alt, .op-rule .p-alt { fill: none; stroke: var(--nx-ink-mute); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.sel-wrap .p-main, .op-rule .p-main, .op-test .p-main { fill: none; stroke: var(--nx-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sel-wrap .p-lbl, .op-rule .p-lbl, .op-test .p-lbl { font: 400 12px 'Manrope', sans-serif; fill: var(--nx-ink-soft); }
+.sel-wrap .p-lbl.strong, .op-rule .p-lbl.strong, .op-test .p-lbl.strong { font-weight: 700; fill: var(--nx-ink); }
+figcaption { display: flex; gap: 22px; font: 500 15px var(--mono); color: var(--nx-ink-mute); }
+figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+figcaption i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; }
+.k-dot { width: 12px !important; height: 12px !important; border-radius: 50% !important; background: var(--nx-accent); }
+.k-peer { width: 12px !important; height: 12px !important; border-radius: 50% !important; background: var(--nx-info); opacity: .6; }
+.k-mk { width: 12px !important; height: 12px !important; border-radius: 50% !important; background: var(--nx-info); }
+.k-alt2 { height: 0 !important; border-top: 2px dashed var(--nx-info); }
+/* slide 06 v2 */
+.sel-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; min-height: 0; }
+.sel-risks { grid-template-rows: auto auto; gap: 14px; padding: 24px 34px; }
+.rk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.rk { display: grid; grid-template-columns: 190px 1fr; gap: 18px; align-items: center; border-left: 4px solid var(--nx-line-strong); padding-left: 16px; }
+.rk figure { margin: 0; } .rk svg { width: 100%; height: auto; }
+.rk > div { display: grid; gap: 2px; }
+.rk strong { font-size: 25px; } .rk span:not(.lab) { font-size: 18px; line-height: 1.25; color: var(--nx-ink-soft); }
+.rk b { font: 300 34px/1.1 'Manrope', sans-serif; letter-spacing: -.03em; margin-top: 4px; }
+.sel-bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; min-height: 0; }
+.sel-dea, .sel-steps { grid-template-rows: auto 1fr; gap: 14px; padding: 24px 34px; }
+.sel-steps .sel-funnel, .dea-body { align-self: center; }
+.dea-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; }
+.dea-body figure { margin: 0; display: grid; gap: 8px; } .dea-body svg { width: 100%; height: auto; }
+.dea-txt { display: grid; gap: 14px; } .dea-txt p { font-size: 22px; line-height: 1.35; color: var(--nx-ink-soft); }
+.dea-txt strong { color: var(--nx-ink); }
+.sel-funnel.sm { gap: 12px; } .sel-funnel.sm li { grid-template-columns: 220px 1fr; gap: 18px; }
+.sel-funnel.sm .bar { height: 50px; } .sel-funnel.sm .bar b { font-size: 28px; }
+.sel-funnel.sm .txt { font-size: 18px; } .sel-funnel.sm .txt strong { font-size: 22px; }
+/* slide 07 v2 */
+.op-rule { grid-template-rows: auto 1fr 2fr; gap: 22px; } .op-rule .op-when, .op-rule .op-band { align-self: center; }
+.op-when { display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: end; }
+.op-when .lab, .op-band .lab, .op-chart .lab, .op-confirm .lab { display: block; margin-bottom: 10px; }
+.op-rule .cal i { background: rgba(26,29,31,0.06); color: var(--nx-ink-mute); }
+.op-rule .cal i.on { background: var(--nx-accent); color: var(--nx-ink); }
+.op-day b { font: 300 46px/1 'Manrope', sans-serif; letter-spacing: -.03em; }
+.op-band { display: grid; align-content: center; } .op-band figure { margin: 0; display: grid; gap: 8px; } .op-band svg { width: 100%; height: auto; }
+.op-test { grid-template-rows: auto auto 1fr auto; gap: 16px; }
+.op-test .b-chart ul { gap: 8px; } .op-test .b-chart li { grid-template-columns: 200px 1fr 70px; } .op-test .b-track { height: 34px; }
+.op-test .b-lbl { font-size: 20px; } .op-test .b-turn { font-size: 18px; }
+.op-chart figure { margin: 0; display: grid; gap: 6px; } .op-chart svg { width: 100%; height: auto; max-height: 200px; }
+.op-confirm { display: flex; align-items: center; gap: 18px; border-top: 1px solid var(--nx-line-strong); padding-top: 14px; }
+.op-confirm .lab { margin: 0 10px 0 0; }
+.op-confirm b { font: 300 40px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-accent); }
+.op-confirm b.muted { color: var(--nx-ink-mute); text-decoration: line-through; }
+.op-c-txt { font-size: 19px; color: var(--nx-ink-soft); }
+
+.sel-bottom { grid-template-columns: 1fr 1.5fr 1fr !important; }
+.sel-sharpe { grid-template-rows: auto 1fr auto; gap: 12px; padding: 24px 30px; }
+.sel-sharpe figure { margin: 0; display: grid; gap: 8px; align-content: center; } .sel-sharpe svg { width: 100%; height: auto; max-height: 170px; overflow: visible; }
+.sel-sharpe .p-axis { fill: none; stroke: var(--nx-ink-mute); stroke-width: 1.3; } .sel-sharpe .p-guide { fill: none; stroke: var(--nx-ink-mute); stroke-dasharray: 3 3; }
+.sel-sharpe .p-alt { fill: none; stroke: var(--nx-ink-mute); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.sel-sharpe .p-main { fill: none; stroke: var(--nx-accent); stroke-width: 2.8; stroke-linejoin: round; }
+.sel-sharpe .p-lbl { font: 400 14px 'Manrope', sans-serif; fill: var(--nx-ink-soft); } .sel-sharpe .p-lbl.strong { font-weight: 700; fill: var(--nx-ink); }
+.k-main { height: 0 !important; border-top: 3px solid var(--nx-accent); } .k-alt { height: 0 !important; border-top: 2px dashed var(--nx-ink-mute); }
+.sh-txt { font-size: 19px; line-height: 1.35; color: var(--nx-ink-soft); margin: 0; } .sh-txt strong { color: var(--nx-ink); }
+.dea-txt p { font-size: 19px !important; }
+.sel-steps.ink { grid-template-rows: auto 1fr auto; padding: 24px 30px; }
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: center; align-content: center; }
+.funnel li { width: var(--w); height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; background: rgba(23,176,48,0.20); border-radius: 4px; }
+.funnel li b { font: 300 32px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-cream); }
+.funnel li span { font-size: 18px; color: var(--nx-cream-soft); }
+.funnel li.win { background: var(--nx-accent); } .funnel li.win b, .funnel li.win span { color: var(--nx-ink); }
+.fn-res { margin: 0; font-size: 19px; color: var(--nx-cream-soft); text-align: center; border-top: 1px solid var(--nx-cream-line); padding-top: 12px; } .fn-res strong { color: var(--nx-accent); }
+.op3 { display: grid; grid-template-columns: 1fr 1fr 0.92fr; gap: 22px; min-height: 0; }
+.op-q, .op-d { grid-template-rows: auto auto 1fr auto; gap: 14px; padding: 24px 30px; }
+.op-d { grid-template-rows: auto auto 1fr 1fr auto; }
+.op-m { margin: 0; font-size: 18px; line-height: 1.35; color: var(--nx-ink-soft); }
+.op-find { margin: 0; font-size: 19px; line-height: 1.35; color: var(--nx-ink-soft); border-top: 1px solid var(--nx-line-strong); padding-top: 12px; } .op-find strong { color: var(--nx-ink); }
+.op-q .op-chart { display: grid; align-content: center; gap: 10px; }
+.op-colh { display: grid; grid-template-columns: 1fr 70px; font: 500 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--nx-ink-mute); }
+.op-colh span:first-child { display: none; } .op-colh span:nth-child(2) { text-align: left; }
+.op-q .b-chart ul { gap: 14px; } .op-q .b-chart li { grid-template-columns: 1fr 64px; grid-template-areas: "l l" "t n"; row-gap: 4px; }
+.op-q .b-chart li > :first-child { grid-area: l; } .op-q .b-track { grid-area: t; height: 34px; } .op-q .b-turn { grid-area: n; text-align: right; font-size: 18px; }
+.op-q .b-lbl { font-size: 19px; }
+.op-d .op-chart { display: grid; align-content: center; } .op-d .op-chart .lab { margin-bottom: 4px; }
+.op-d figure { margin: 0; display: grid; gap: 4px; } .op-d svg { width: 100%; height: auto; overflow: visible; }
+.op-d .p-axis { fill: none; stroke: var(--nx-ink-mute); stroke-width: 1.3; } .op-d .p-main { fill: none; stroke: var(--nx-accent); stroke-width: 2.6; stroke-linejoin: round; }
+.op-d .p-lbl { font: 400 15px 'Manrope', sans-serif; fill: var(--nx-ink-soft); } .op-d .p-lbl.strong { font-weight: 700; fill: var(--nx-ink); }
+.p-pos { fill: var(--nx-accent); } .p-negb { fill: rgba(26,29,31,0.22); }
+.op-rule2 { grid-template-rows: auto; align-content: space-between; gap: 16px; padding: 24px 30px; }
+.op-rule2 .lab { display: block; color: var(--nx-cream-mute); margin-bottom: 8px; }
+.op-rule2 .cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; } .op-rule2 .cal i { height: 34px; display: grid; place-items: center; font: 500 14px var(--mono); font-style: normal; background: rgba(232,230,225,0.08); color: var(--nx-cream-mute); border-radius: 3px; }
+.op-rule2 .cal i.on { background: var(--nx-accent); color: var(--nx-ink); }
+.r-day b { font: 300 44px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-accent); }
+.op-rule2 figure { margin: 0; } .op-rule2 svg { width: 100%; height: auto; overflow: visible; }
+.op-rule2 .p-band { fill: rgba(23,176,48,0.16); } .op-rule2 .p-trade { fill: none; stroke: var(--nx-cream); stroke-width: 2; } .op-rule2 .p-mk { fill: var(--nx-cream); }
+.op-rule2 .p-lbl { font: 400 15px 'Manrope', sans-serif; fill: var(--nx-cream-soft); } .op-rule2 .p-lbl.strong { font-weight: 700; fill: var(--nx-cream); }
+.r-txt { margin: 6px 0 0; font-size: 17px; color: var(--nx-cream-soft); }
+.r-turn { border-top: 1px solid var(--nx-cream-line); padding-top: 12px; } .r-turn div { display: flex; align-items: center; gap: 16px; }
+.r-turn b { font: 300 40px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-accent); } .r-turn b.muted { color: var(--nx-cream-mute); text-decoration: line-through; }
+/* v3 fixes */
+.ico-badge svg { width: 46% !important; height: 46% !important; max-height: none !important; flex: none; }
+code.fx { font: 500 17px var(--mono); color: var(--nx-ink); background: rgba(26,29,31,0.05); border-radius: 4px; padding: 6px 10px; justify-self: start; display: inline-block; margin-top: 6px; }
+.rk > div { gap: 4px !important; }
+.step-msg { margin: 0; font-size: 21px; line-height: 1.35; color: var(--nx-ink-soft); } .step-msg strong { color: var(--nx-ink); font-weight: 700; }
+.sel-sharpe { grid-template-rows: auto auto auto 1fr !important; }
+.sel-sharpe figure { margin: 0; display: grid; align-content: center; }
+.sel-dea { grid-template-rows: auto auto minmax(0, 1fr) !important; }
+.dea-fig { margin: 0; display: grid; align-items: center; min-height: 0; } .dea-fig svg { width: 100%; height: auto; max-height: 232px; overflow: visible; }
+.sel-dea .p-lbl { font-size: 11px; } .sel-dea .p-axis { stroke-width: 1; } .sel-dea .p-main { stroke-width: 2; }
+.op-q { grid-template-rows: auto auto 1fr !important; } .op-d { grid-template-rows: auto auto 1fr 1fr !important; }
+.op-rule2 .r-val { display: block; font: 400 30px/1.15 'Manrope', sans-serif; letter-spacing: -.02em; color: var(--nx-accent); margin-bottom: 8px; }
+.val3 { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 22px; min-height: 0; }
+.val-c { grid-template-rows: auto auto 1fr auto; gap: 14px; padding: 24px 30px; }
+.val-fig { margin: 0; display: grid; align-items: center; min-height: 0; } .val-fig svg { width: 100%; height: auto; max-height: 360px; overflow: visible; }
+.val-c .val-fig .p-lbl { font-size: 19px; }
+.val-c .p-grid { stroke: var(--nx-line); }
+.p-lbl.halo { paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+.val-c .p-lbl { font: 400 15px 'Manrope', sans-serif; fill: var(--nx-ink-soft); } .val-c .p-lbl.strong { font-weight: 700; fill: var(--nx-ink); }
+.val-c .p-raw { fill: rgba(26,29,31,0.12); } .val-c .p-guide { fill: none; stroke: var(--nx-ink-mute); stroke-dasharray: 3 3; }
+.val-c .p-main { fill: none; stroke: var(--nx-accent); stroke-width: 3; stroke-linejoin: round; }
+.p-fan { fill: none; stroke: rgba(90,122,142,0.45); stroke-width: 1.4; }
+.bm { fill: none; stroke-width: 2.4; stroke-linejoin: round; } .bm-spy { stroke: var(--nx-ink); } .bm-vt { stroke: #5A7A8E; } .bm-bova { stroke: #C97A2C; }
+.val-c .p-lbl.t-vt { fill: #5A7A8E; } .val-c .p-lbl.t-bova { fill: #C97A2C; }
+.val-facts { margin: 0; display: grid; gap: 8px; border-top: 1px solid var(--nx-line-strong); padding-top: 12px; }
+.val-facts div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; }
+.val-facts dt { font: 500 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--nx-ink-mute); } .val-facts dd { margin: 0; font-size: 17px; color: var(--nx-ink-soft); }
+.val-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 22px; min-height: 0; }
+.val-grid .val-c { grid-template-columns: 1fr 1.1fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 28px; row-gap: 10px; padding: 22px 30px; align-items: center; min-height: 0; }
+.val-grid .val-c > .h-ico { grid-column: 1 / -1; }
+.val-grid .val-wide { grid-column: 1 / -1; grid-template-columns: 0.72fr 1.6fr; }
+.val-txt { display: grid; gap: 14px; align-content: center; }
+.val-grid .val-fig { height: 100%; min-height: 0; } .val-grid .val-fig svg { height: 100%; max-height: 240px; width: 100%; }
+.val-grid .val-wide .val-fig svg { max-height: 300px; }
+.val-grid .val-wide > .h-ico { grid-column: 1; } .val-grid .val-wide > .val-txt { grid-column: 1; grid-row: 2; align-self: start; } .val-grid .val-wide > .val-fig { grid-column: 2; grid-row: 1 / 3; }
+.val-grid .val-wide .val-fig .p-lbl { font-size: 17px; }
+.val-grid h3 { font-size: 34px; }
+.eq-fig { display: grid; gap: 12px; align-content: center; padding-top: 14px; }
+.eq-row { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 20px; }
+.eq { font: 400 28px/1.3 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; color: var(--nx-cream); white-space: nowrap; min-width: 0; }
+.eq .frac { vertical-align: middle; } .eq .par { vertical-align: -0.08em; }
+.eq sub { font-size: .55em; } .eq-op { font-weight: 700; color: var(--nx-accent); margin-right: 6px; }
+.eq .par { font-size: 1.5em; font-weight: 300; } .eq .sum { font-size: 1.15em; }
+.frac { display: inline-grid; text-align: center; font-size: .7em; line-height: 1.05; } .frac span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.eq-note { font: 500 14px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--nx-cream-mute); border-left: 2px solid var(--nx-accent); padding-left: 12px; }
+/* ---- end slides ---- */
+.rec3 { display: grid; grid-template-columns: 0.85fr 1.15fr 1fr; gap: 22px; min-height: 0; }
+.rec-kpi { grid-template-rows: auto auto 1fr 1fr; gap: 18px; padding: 24px 30px; }
+.kpis { display: grid; gap: 10px; } .kpis div { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--nx-cream-line); padding-bottom: 8px; }
+.kpis b { font: 300 46px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-accent); } .kpis span { font-size: 19px; color: var(--nx-cream-soft); }
+.rec-kpi .lab { color: var(--nx-cream-mute); display: block; margin-bottom: 8px; } .r-mix { align-self: center; }
+.mixbar { display: flex; height: 26px; gap: 2px; border-radius: 3px; overflow: hidden; } .mixbar i { background: var(--nx-accent); } .mixbar i.g { background: #C97A2C; } .mixbar i.c { background: var(--nx-cream-mute); }
+.mixkey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 16px; color: var(--nx-cream-soft); } .mixkey span { display: inline-flex; align-items: center; gap: 7px; }
+.mixkey i { width: 12px; height: 12px; border-radius: 2px; background: var(--nx-accent); display: inline-block; } .mixkey i.g { background: #C97A2C; } .mixkey i.c { background: var(--nx-cream-mute); }
+.mixkey i.t1 { background: var(--nx-accent); } .mixkey i.t2 { background: rgba(23,176,48,0.55); } .mixkey i.t3 { background: rgba(23,176,48,0.25); }
+.ruler.sm { height: 26px; } .ruler.sm span { font-size: 14px; } .rec-kpi .ruler .r3 { background: rgba(23,176,48,0.25); } .rec-kpi .ruler .r2 { background: rgba(23,176,48,0.55); }
+.rec-etf { grid-template-rows: auto 1fr; gap: 12px; padding: 24px 30px; }
+.etf-bars { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-between; min-height: 0; }
+.etf-bars li { display: grid; grid-template-columns: 62px 168px 1fr 58px; align-items: center; gap: 10px; height: 25px; }
+.e-tk { font: 600 15px var(--mono); } .e-ds { font-size: 15px; color: var(--nx-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.e-tr { display: flex; height: 16px; gap: 1px; } .e-tr .sg { display: block; height: 100%; } .sg.t1 { background: var(--nx-accent); } .sg.t2 { background: rgba(23,176,48,0.5); } .sg.t3 { background: rgba(23,176,48,0.22); }
+.e-v { font: 500 15px var(--mono); text-align: right; }
+.rec-cap { grid-template-rows: auto 1fr; gap: 12px; padding: 24px 30px; }
+.cap-bars { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-evenly; }
+.cap-bars .c-h { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "l l" "b v"; gap: 2px 10px; align-items: baseline; margin-bottom: 8px; }
+.cap-bars .lab { grid-area: l; } .cap-bars b { grid-area: b; font-size: 22px; font-weight: 600; } .c-v { grid-area: v; font: 500 17px var(--mono); } .c-v em { font-style: normal; color: var(--nx-ink-mute); }
+.c-tr { position: relative; height: 14px; background: rgba(26,29,31,0.08); border-radius: 3px; } .c-tr i { display: block; height: 100%; background: var(--nx-accent); border-radius: 3px; }
+.c-tr::after { content: ""; position: absolute; right: 0; top: -5px; bottom: -5px; border-right: 2px dashed var(--nx-ink); }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.1fr 0.9fr; gap: 22px; min-height: 0; }
+.res-c { grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding: 20px 28px; min-height: 0; }
+.res-c h3 { font-size: 30px; }
+.res-fig { margin: 0; min-height: 0; display: grid; align-items: center; } .res-fig svg { width: 100%; height: auto; overflow: visible; }
+.mc-fig .p-lbl { font-size: 18px !important; }
+.res-c .p-lbl { font: 400 15px 'Manrope', sans-serif; fill: var(--nx-ink-soft); } .res-c .p-lbl.strong { font-weight: 700; fill: var(--nx-ink); }
+.res-c .p-grid { stroke: var(--nx-line); } .p-base { stroke: var(--nx-ink-mute); stroke-dasharray: 3 3; } .wl { fill: none; stroke-linejoin: round; }
+.p-cap1 { stroke: var(--nx-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dd-wrap { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; border-top: 1px solid var(--nx-line-strong); padding-top: 10px; }
+.dd-row { margin: 0; display: flex; justify-content: space-between; gap: 18px; } .dd-row div { display: flex; gap: 8px; align-items: baseline; }
+.dd-row dt { font-size: 16px; font-weight: 700; } .dd-row dd { margin: 0; font: 500 16px var(--mono); }
+.res-wide { grid-column: 1 / -1; grid-template-columns: 0.7fr 1.5fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 30px; }
+.res-wide > .h-ico { grid-column: 1; } .res-wide > .mc-txt { grid-column: 1; grid-row: 2; align-self: start; display: grid; gap: 14px; } .res-wide > .mc-fig { grid-column: 2; grid-row: 1 / 3; gap: 4px; }
+.mc-fig svg { max-height: 250px; }
+.loss ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; } .loss li { display: flex; justify-content: space-between; font-size: 16px; color: var(--nx-ink-soft); } .loss b { font: 600 16px var(--mono); }
+.loss .lab { display: block; margin-bottom: 6px; }
+.k-rng { width: 22px !important; height: 10px !important; border-radius: 5px !important; background: rgba(23,176,48,0.35); }
+.mg { display: grid; grid-template-rows: 1fr auto; gap: 22px; min-height: 0; }
+.mg-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.mg-c { padding: 90px 34px 34px; grid-template-rows: auto 72px auto; align-content: start; gap: 22px; } .mg-c b { display: flex; align-items: center; height: 72px; } .mg-c b { font: 300 64px/1 'Manrope', sans-serif; letter-spacing: -.03em; color: var(--nx-ink); } .mg-c p { border-top: 1px solid var(--nx-line-strong); padding-top: 18px; } .mg-c:nth-child(2) b, .mg-c:nth-child(3) b { color: var(--nx-ink); } .mg-c.pos b { color: var(--nx-accent); }
+.mg-c p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--nx-ink-soft); }
+.mg-next { padding: 26px 34px; grid-template-columns: auto 1fr; align-items: center; gap: 40px; } .mg-next .lab { color: var(--nx-cream-mute); }
+.mg-next ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; } .mg-next li { display: flex; gap: 14px; align-items: center; font-size: 20px; color: var(--nx-cream); }
+.mg-next li b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--nx-accent); color: var(--nx-ink); font: 600 18px var(--mono); flex: none; }
+.thanks { font: 300 180px/1 'Manrope', sans-serif; letter-spacing: -.05em; margin: 0; color: var(--nx-cream); } .thanks em { font-style: normal; color: var(--nx-accent); }
+.mc-note { margin: 0; font-size: 17px; line-height: 1.4; color: var(--nx-ink-soft); border-top: 1px solid var(--nx-line-strong); padding-top: 12px; } .mc-note strong { color: var(--nx-ink); }
+.mc-fig .p-lbl.hd { font: 500 14px var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; fill: var(--nx-ink-mute); }
+.mc-fig .p-lbl.mono { font-family: var(--mono) !important; }
+.mg { grid-template-rows: 1fr auto !important; }
+.mg-c { padding: 44px 38px !important; grid-template-rows: auto auto 1fr !important; align-content: stretch !important; gap: 26px !important; }
+.mg-c .lab { font-size: 17px; }
+.mg-c b { font-size: 84px !important; height: 92px !important; }
+.mg-c p { font-size: 26px !important; line-height: 1.35 !important; color: var(--nx-ink) !important; padding-top: 26px !important; align-self: start; }
+.mg-next { padding: 34px 40px !important; }
+.mg-next .lab { font-size: 17px; }
+.mg-next li { font-size: 24px !important; } .mg-next li b { width: 46px !important; height: 46px !important; font-size: 20px !important; }
+.mg-row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.mg-c { align-content: center !important; grid-template-rows: auto auto auto !important; }
+.mg-c b { font-size: 72px !important; height: 80px !important; }
+.mg-next { grid-template-rows: auto !important; align-content: center !important; }
+.mg-c { align-content: start !important; padding-top: 72px !important; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 10px; }
+body.bar-hidden { grid-template-rows: minmax(0, 1fr); }
+body.bar-hidden nav { display: none; }
+#show-bar {
+  position: fixed; right: 14px; bottom: 14px; z-index: 20;
+  opacity: 0; transition: opacity .18s ease;
+  font: 500 14px var(--mono); background: rgba(26,29,31,0.86); color: var(--nx-cream);
+  border: 1px solid var(--nx-cream-line); padding: 7px 12px; border-radius: 4px; cursor: pointer;
+}
+body.bar-hidden #show-bar:hover, body.bar-hidden #show-bar:focus-visible { opacity: 1; }
+body:not(.bar-hidden) #show-bar { display: none; }
+button { font: inherit; color: inherit; background: var(--nx-ink); border: 1px solid var(--nx-cream-line); padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+button[aria-disabled="true"] { color: var(--nx-cream-mute); cursor: default; }
+button:focus-visible { outline: 2px solid var(--nx-accent); outline-offset: 2px; }
+.notes-open { position: fixed; right: 16px; max-width: min(46rem, calc(100vw - 32px)); max-height: 50vh; overflow: auto; padding: 20px; background: var(--nx-ink); color: var(--nx-cream); border: 1px solid var(--nx-cream-line); font-size: 17px; line-height: 1.5; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { margin: 0; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .viewport { display: block; }
+  .slide, .slide[hidden] { display: grid !important; zoom: 1 !important; break-inside: avoid; }
+  .slide + .slide { break-before: page; }
+  nav, aside, .notes-open, #show-bar { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="viewport" aria-label="Presentation">
+
+<!-- SLIDE 01; COVER -->
+<section class="slide cover" aria-labelledby="s1">
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">MSDS 451 Final Presentation</span>
+  </header>
+  <div class="content" style="align-self:center;">
+    <h1 id="s1">A portfolio optimizer for <em>long-term ETF investing</em></h1>
+    <p class="lead" style="margin-top:46px; color:var(--nx-cream-soft);">Beating passive benchmarks after costs, at comparable risk</p>
+  </div>
+  <footer class="slide-foot">
+    <span>Leandro Loli, Northwestern University, Fall 2026</span>
+    <span>01 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">Hello everyone. Today I present a systematic global ETF portfolio optimizer built for long-term wealth compounding. In the next six minutes I will frame where this fund fits in a household wealth plan, how the optimizer and rebalancing rules work, what happened out of sample over 46 months and 10 years, and my final recommendation on whether to launch it commercially.</aside>
+</section>
+
+<!-- SLIDE 03 · MANDATE: WHO, WHY ETFS, WHY COMBINE -->
+<section class="slide" aria-labelledby="s3" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Investment mandate</span>
+  </header>
+  <h2 id="s3">ETFs beat 9 in 10 active funds for a busy investor, but <em>a single ETF</em> still concentrates country and currency risk</h2>
+  <div class="body">
+    <div class="cols mandate">
+
+      <div class="split-card who">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><h3>Who this is for</h3></div>
+        <ul class="who-list">
+          <li><strong>Spends in reais</strong><span>BRL lifestyle, global assets</span></li>
+          <li><strong>Long horizon</strong><span>Capital stays invested for years</span></li>
+          <li><strong>Little time</strong><span>No stock picking or sector research</span></li>
+          <li><strong>Blocks funded</strong><span>Reserve and Protection in place</span></li>
+        </ul>
+      </div>
+
+      <div class="split-card">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><h3>Why ETFs?</h3></div>
+        <div class="waffle-col">
+          <div class="waffle" role="img" aria-label="89.9 of 100 active funds trailed the index"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="part"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="waffle-text">
+            <span class="spiva-num">89.9%</span>
+            <p class="soft">of active U.S. large-cap funds <strong>trailed the S&amp;P 500</strong> over 15 years, after fees</p>
+            <div class="waffle-key"><span><i class="hit"></i>Trailed</span><span><i></i>Beat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-card ink">
+        <div class="h-ico"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><h3>Why combine them?</h3></div>
+        <div style="display:grid; gap:18px; align-content:start;">
+          <p class="soft">Largest single-country weight in each ETF</p>
+          <div class="cap-chart">
+<div class="cap-row"><strong>BOVA11</strong><div class="cap-bar"><span class="seg breach" style="width:100%;"><b>100% Brazil</b></span></div></div>
+<div class="cap-row"><strong>SPY</strong><div class="cap-bar"><span class="seg breach" style="width:100%;"><b>100% U.S.</b></span></div></div>
+<div class="cap-row"><strong>VT</strong><div class="cap-bar"><span class="seg breach" style="width:63%;"><b>63% U.S.</b></span><span class="seg rest" style="width:37%;"><b>Rest</b></span></div></div>
+          </div>
+        </div>
+        <div class="split-div">
+          <span class="lab">The case for a mix</span>
+          <p><strong>A mix of ETFs</strong> spreads exposure across countries, currencies and asset classes</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Source: SPIVA U.S. Year-End 2025 Scorecard (Ganti et al., 2026, Report 1a); ETF exposures from SEC N-PORT and CVM filings</span>
+    <span>02 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">This strategy is for someone like me: an investor who spends in reais, invests for the long term and has little time to follow markets, with Reserve and Protection already funded. Why ETFs? Because even professionals rarely beat the index: 89.9% of active U.S. large-cap funds trailed the S&amp;P 500 over 15 years after fees. Why combine them? Because a single ETF still concentrates risk. BOVA11 is 100% Brazil, SPY is 100% U.S., and even the global VT is 63% U.S. A mix of ETFs spreads that exposure across countries, currencies and asset classes, and lets us test which weights work after costs.</aside>
+</section>
+
+<!-- SLIDE 02 · HOUSEHOLD PORTFOLIO TREE -->
+<section class="slide" aria-labelledby="s2" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Household portfolio</span>
+  </header>
+  <h2 id="s2">A household portfolio funds Reserve and Protection first, so <em>only surplus capital</em> enters the Growth strategy</h2>
+  <div class="body tree">
+    <div class="tree-root"><span>Household portfolio</span></div>
+    <div class="tree-cards">
+      <article class="tree-card">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3>Reserve</h3></div>
+        <div class="bucket-num">12× <span class="unit">expenses</span></div>
+        <p class="soft">Cash and short-term fixed income</p>
+        <div class="tree-rule"><span class="lab">Fixed size</span><p><strong>Emergencies</strong>, capped once funded</p></div>
+      </article>
+      <article class="tree-card">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Protection</h3></div>
+        <div class="bucket-num">IPCA+ <span class="unit">/ TIPS</span></div>
+        <p class="soft">Inflation-linked government bonds</p>
+        <div class="tree-rule"><span class="lab">Goal-based size</span><p><strong>Retirement</strong>, lifetime spending</p></div>
+      </article>
+      <article class="tree-card ink">
+        <div class="h-ico growth-head"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></span><h3>Growth</h3><span class="tag focus" style="margin-left:auto;">Focus of this talk</span></div>
+        <div class="bucket-num">Surplus</div>
+        <p class="soft">Global ETF portfolio</p>
+        <div class="tree-rule"><span class="lab">Residual size</span><p><strong>Everything left over</strong></p></div>
+      </article>
+    </div>
+    <div class="tree-branches">
+      <div class="decision-row"><div class="decision"><span class="ico-badge dark sm"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span><div><strong>Policy</strong><span>Eligibility and caps</span></div></div><div class="decision"><span class="ico-badge dark sm"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><div><strong>Construction</strong><span>3 tiers with shrinkage</span></div></div><div class="decision"><span class="ico-badge dark sm"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><div><strong>Selection</strong><span>Sharpe and DEA</span></div></div><div class="decision"><span class="ico-badge dark sm"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></span><div><strong>Operation</strong><span>Quarterly, day 15</span></div></div><div class="decision"><span class="ico-badge dark sm"><svg class="lucide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><div><strong>Validation</strong><span>Out-of-sample tests</span></div></div></div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>IPCA = Índice Nacional de Preços ao Consumidor Amplo (Brazil's official CPI); TIPS = U.S. Treasury Inflation-Protected Securities</span>
+    <span>03 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The household portfolio has three blocks. Reserve covers emergencies with twelve months of essential expenses in cash. Protection matches future spending with inflation-linked bonds, such as Brazil's IPCA+ (IPCA is Brazil's official consumer price index) or U.S. TIPS, sized to the retirement goal. Growth receives whatever is left. This study is about Growth, and it rests on five decisions: the investment policy, how the portfolio is built, how one portfolio is selected, how it is operated, and how it is validated. The next slides follow that order.</aside>
+</section>
+
+<!-- SLIDE 04 POLICY -->
+<section class="slide has-tracker" aria-labelledby="s4" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Growth strategy: 1 policy</span>
+  </header>
+  <div class="title-row">
+  <h2 id="s4">Only <em>245 of 289 ETFs</em> pass the screens, and look-through limits stop any country, currency or industry from dominating</h2>
+  <div class="tracker" aria-label="Growth strategy step: Policy"><div class="tk-top"><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="tk-b g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></i></div><div class="tk-bot"><i class="tk-s on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></i></div></div>
+  </div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 1fr 1.08fr;">
+      <div class="split-card">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><h3>Which ETFs can enter</h3></div>
+        <div class="screen">
+          <div class="dotgrid" role="img" aria-label="245 of 289 ETFs are eligible"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="screen-steps">
+            <li><b>289</b><span>ETFs catalogued</span></li>
+            <li><b>288</b><span><strong>18+ complete months</strong> of USD returns</span></li>
+            <li class="pass"><b>245</b><span><strong>100+ trading days</strong> and <strong>US$100k</strong> median daily value in the <strong>prior 6 months</strong></span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="split-card ink">
+        <div class="h-ico"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span><h3>What the portfolio can hold</h3></div>
+        <div class="lim-cols">
+          <div><span class="lab">Asset mix</span><ul class="lim"><li><div class="lim-label"><span>Equities</span><strong>70 to 100%</strong></div><div class="lim-track"><span style="left:70%;width:30%"></span></div></li><li><div class="lim-label"><span>Bonds</span><strong>up to 30%</strong></div><div class="lim-track"><span style="left:0%;width:30%"></span></div></li><li><div class="lim-label"><span>Gold</span><strong>up to 10%</strong></div><div class="lim-track"><span style="left:0%;width:10%"></span></div></li><li><div class="lim-label"><span>Crypto</span><strong>up to 5%</strong></div><div class="lim-track"><span style="left:0%;width:5%"></span></div></li><li><div class="lim-label"><span>Cash inside ETFs</span><strong>up to 2%</strong></div><div class="lim-track"><span style="left:0%;width:2%"></span></div></li></ul></div>
+          <div><span class="lab">Look-through concentration</span><ul class="lim"><li><div class="lim-label"><span>Currency <small>after hedges</small></span><strong>up to 50%</strong></div><div class="lim-track"><span style="left:0%;width:50%"></span></div></li><li><div class="lim-label"><span>Country <small>of equities</small></span><strong>up to 50%</strong></div><div class="lim-track"><span style="left:0%;width:50%"></span></div></li><li><div class="lim-label"><span>Industry group</span><strong>up to 25%</strong></div><div class="lim-track"><span style="left:0%;width:25%"></span></div></li><li><div class="lim-label"><span>Single ETF</span><strong>up to 20%</strong></div><div class="lim-track"><span style="left:0%;width:20%"></span></div></li><li><div class="lim-label"><span>Company group</span><strong>up to 10%</strong></div><div class="lim-track"><span style="left:0%;width:10%"></span></div></li></ul></div>
+        </div>
+        <p class="ink-note">Long and short positions allowed, absolute weights add to <strong>100%</strong></p>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Limits are shares of portfolio value, except country, which uses the equity allocation; holdings from SEC N-PORT, CVM and issuer files</span>
+    <span>04 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The first decision is the policy. Of 289 ETFs I catalogued with public holdings, 288 have at least 18 months of USD returns and 245 pass the liquidity screen: at least 100 trading days and a median of US$100 thousand traded per day over the prior six months. Every ETF is then opened to its underlying holdings, so the limits apply to real exposure. Equities stay between 70 and 100 percent, and no currency or country can exceed half the portfolio, no industry 25 percent, no single ETF 20 percent and no company 10 percent.</aside>
+</section>
+
+<!-- SLIDE 05 CONSTRUCTION -->
+<section class="slide has-tracker" aria-labelledby="s5" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Growth strategy: 2 construction</span>
+  </header>
+  <div class="title-row">
+  <h2 id="s5">Three shrunk history windows feed one optimizer that <em>maximizes compound growth after costs</em> inside every limit</h2>
+  <div class="tracker" aria-label="Growth strategy step: Construction"><div class="tk-top"><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="tk-b g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></i></div><div class="tk-bot"><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></i><i class="tk-s on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></i></div></div>
+  </div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 1fr 1fr;">
+      <div class="split-card tiers-card">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg></span><h3>Capital split by history</h3></div>
+        <div class="ruler" aria-hidden="true"><span class="r1" style="width:70%">70%</span><span class="r2" style="width:25%">25%</span><span class="r3" style="width:5%"></span></div>
+        <ul class="tier-list">
+          <li class="t1"><span class="sw"></span><div class="tr-main"><div class="tr-head"><b>70%</b><strong>Structural</strong><span class="tag">20 years</span></div><p>Mature ETFs tested in 2008, COVID-19 and 2022</p><dl><div><dt>240</dt><dd>months</dd></div><div><dt>87</dt><dd>ETFs</dd></div><div><dt>57%</dt><dd>shrinkage</dd></div></dl></div></li>
+          <li class="t2"><span class="sw"></span><div class="tr-main"><div class="tr-head"><b>25%</b><strong>Trends</strong><span class="tag">5 years</span></div><p>Newer factor, country and sector ETFs</p><dl><div><dt>60</dt><dd>months</dd></div><div><dt>238</dt><dd>ETFs</dd></div><div><dt>46%</dt><dd>shrinkage</dd></div></dl></div></li>
+          <li class="t3"><span class="sw"></span><div class="tr-main"><div class="tr-head"><b>5%</b><strong>Recent</strong><span class="tag">2 years</span></div><p>New vehicles like spot crypto</p><dl><div><dt>24</dt><dd>months</dd></div><div><dt>245</dt><dd>ETFs</dd></div><div><dt>51%</dt><dd>shrinkage</dd></div></dl></div></li>
+        </ul>
+      </div>
+      <div class="csteps">
+        <div class="cstep">
+          <div class="cstep-head"><span class="ico-badge dark"><svg class="lucide" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"/><path d="M9 19.8V15m0 0H4.2M9 15l-6 6"/><path d="M15 4.2V9m0 0h4.8M15 9l6-6"/><path d="M9 4.2V9m0 0H4.2M9 9 3 3"/></svg></span><div><strong>1. Shrink the inputs</strong><span>Pull extreme returns toward the mean and steady the covariance</span></div></div>
+          <figure class="cstep-fig"><svg viewBox="0 -6 760 110" role="img" aria-label="Shrinkage pulls extreme past returns toward the global mean"><path class="p-axis" d="M230 14V102"/><path class="p-guide" d="M318 14V102"/><text class="p-lbl strong" x="318" y="11" text-anchor="middle">Global mean</text><text class="p-lbl" x="168" y="36" text-anchor="end">Hot ETF</text><rect class="p-raw" x="230" y="18" width="308" height="24" rx="2"/><rect class="p-new" x="230" y="24" width="198" height="12" rx="2"/><text class="p-lbl" x="552" y="36">+28% raw, +18% shrunk</text><text class="p-lbl" x="168" y="65" text-anchor="end">Strong ETF</text><rect class="p-raw" x="230" y="47" width="198" height="24" rx="2"/><rect class="p-new" x="230" y="53" width="143" height="12" rx="2"/><text class="p-lbl" x="442" y="65">+18% raw, +13% shrunk</text><text class="p-lbl" x="168" y="94" text-anchor="end">Weak ETF</text><rect class="p-raw" x="186" y="76" width="44" height="24" rx="2"/><rect class="p-new" x="230" y="82" width="22" height="12" rx="2"/><text class="p-lbl" x="332" y="94">-4% raw, +2% shrunk</text></svg></figure>
+        </div>
+        <div class="cstep">
+          <div class="cstep-head"><span class="ico-badge dark"><svg class="lucide" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></span><div><strong>2. Maximize compound growth</strong><span>After 10 bps per trade and 2% a year on shorts</span></div></div>
+          <div class="cstep-fig eq-fig">
+            <div class="eq-row"><div class="eq"><span class="eq-op">max<sub>w</sub></span> G(w) = exp<span class="par">(</span><span class="frac"><span>12</span><span>T</span></span> <span class="sum">Σ<sub>t</sub></span> ln(1 + q<sub>t</sub>)<span class="par">)</span> − 1</div><span class="eq-note">Annual compound growth</span></div>
+            <div class="eq-row"><div class="eq">q<sub>t</sub> = <span class="sum">Σ<sub>i</sub></span> w<sub>i</sub> r<sub>i,t</sub> − c<sub>t</sub></div><span class="eq-note">Monthly return after costs</span></div>
+          </div>
+        </div>
+        <div class="cstep">
+          <div class="cstep-head"><span class="ico-badge dark"><svg class="lucide" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span><div><strong>3. Respect every limit</strong><span>Every cap holds in each tier, so it holds in the sum</span></div></div>
+          <figure class="cstep-fig"><svg viewBox="0 0 760 104" role="img" aria-label="Each tier stays under a 50 percent cap, so the weighted sum stays under it too"><path class="p-axis" d="M230 0V104"/><path class="p-cap" d="M630 0V104"/><text class="p-lbl strong" x="642" y="19">50% cap</text><text class="p-lbl" x="200" y="18" text-anchor="end">Tier 1</text><rect class="p-tier" x="230" y="4" width="384" height="18" rx="2"/><text class="p-lbl" x="200" y="44" text-anchor="end">Tier 2</text><rect class="p-tier" x="230" y="30" width="336" height="18" rx="2"/><text class="p-lbl" x="200" y="70" text-anchor="end">Tier 3</text><rect class="p-tier" x="230" y="56" width="392" height="18" rx="2"/><text class="p-lbl strong" x="200" y="96" text-anchor="end">70/25/5 sum</text><rect class="p-new" x="230" y="82" width="373" height="18" rx="2"/></svg></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+<footer class="slide-foot">
+    <span>Bayes-Stein: Jorion (1986); Ledoit-Wolf: Ledoit and Wolf (2004); shrinkage intensity is computed from the data in each tier</span>
+    <span>05 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The second decision is how to build the portfolio. Seventy percent uses twenty years of history, so it is tested through 2008, COVID and 2022. Twenty-five percent uses five years to include newer ETFs, and five percent uses two years for new vehicles such as spot crypto. Before optimizing, each tier shrinks its inputs: Bayes-Stein pulls extreme past returns toward the average, about half way in each tier, and Ledoit-Wolf stabilizes the covariance. The same optimizer then maximizes compound growth after trading and borrowing costs inside every policy limit. Because the limits are linear, the 70, 25, 5 combination keeps them too.</aside>
+</section>
+
+<!-- SLIDE 06 SELECTION -->
+<section class="slide has-tracker" aria-labelledby="s6" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Growth strategy: 3 selection</span>
+  </header>
+  <div class="title-row">
+  <h2 id="s6">Each feasible portfolio is scored on three risks, and DEA keeps <em>the highest-growth efficient one</em></h2>
+  <div class="tracker" aria-label="Growth strategy step: Selection"><div class="tk-top"><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="tk-b g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></i></div><div class="tk-bot"><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i class="tk-s on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></i></div></div>
+  </div>
+  <div class="body">
+    <div class="sel-wrap">
+      <div class="split-card sel-risks">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><h3>Step 1: measure three risks for every feasible portfolio</h3></div>
+        <div class="rk-row">
+          <div class="rk"><figure><svg viewBox="0 0 176 100"><path class="p-axis" d="M12 72H166m-4-3 4 3-4 3"/><path class="p-alt" d="M35 71C62 71 67 17 88 17S114 71 141 71"/><path class="p-main" d="M17 71C43 71 61 34 88 34S133 71 159 71"/><path class="p-main" d="M48 82v6m0-3h80m0-3v6"/></svg></figure><div><span class="lab">Risk 1</span><strong>Volatility</strong><span>How widely returns swing</span><code class="fx">σ = stdev(r) × √12</code></div></div>
+          <div class="rk"><figure><svg viewBox="0 0 176 100"><path class="p-tail" d="M17 71C34 71 47 66 61 48V72H17Z"/><path class="p-axis" d="M12 72H166m-4-3 4 3-4 3"/><path class="p-main" d="M17 71C34 71 47 66 61 48C72 34 77 21 89 21C115 21 120 71 159 71"/><path class="p-alt" d="M61 44v28"/><path class="p-loss" d="M37 40v21m-3-3 3 3 3-3"/></svg></figure><div><span class="lab">Risk 2</span><strong>Expected shortfall</strong><span>Average of the worst 5% of months</span><code class="fx">ES = mean(r | r ≤ q<sub>5%</sub>)</code></div></div>
+          <div class="rk"><figure><svg viewBox="0 0 176 100"><path class="p-axis" d="M12 10V80h154m-4-3 4 3-4 3"/><path class="p-guide" d="M66 25h52"/><path class="p-main" d="M17 67l17-13 16 4 16-33 15 10 15 4 22 27 18-15 24-7"/><path class="p-loss" d="M118 25v41m-3-38 3-3 3 3m-6 35 3 3 3-3"/><circle class="p-dot" cx="66" cy="25" r="3"/><circle class="p-dot" cx="118" cy="66" r="3"/><text class="p-lbl" x="66" y="17" text-anchor="middle">Peak</text><text class="p-lbl" x="118" y="92" text-anchor="middle">Trough</text></svg></figure><div><span class="lab">Risk 3</span><strong>Drawdown risk</strong><span>Worst 10% of peak-to-trough drops</span><code class="fx">CED = mean(DD | DD ≥ q<sub>90%</sub>)</code></div></div>
+        </div>
+      </div>
+      <div class="sel-bottom">
+        <div class="split-card sel-sharpe">
+          <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><h3>Step 2: Sharpe floor</h3></div>
+          <p class="step-msg">Keep portfolios with at least <strong>90% of the best Sharpe</strong></p>
+          <code class="fx">Sharpe = (return − cash) / σ</code>
+          <figure><svg viewBox="0 0 400 150" role="img" aria-label="Two assets with the same average return; the steadier one has the higher Sharpe ratio"><path class="p-guide" d="M60 75H290"/><path class="p-axis" d="M60 10V140"/><path class="p-alt" d="M70 125L125 25L180 125L235 25L290 125"/><path class="p-main" d="M70 90L125 60L180 90L235 60L290 90"/><text class="p-lbl strong" x="300" y="94">A, steady</text><text class="p-lbl" x="300" y="129">B, volatile</text><text class="p-lbl" x="52" y="80" text-anchor="end">Mean</text></svg></figure>
+        </div>
+        <div class="split-card sel-dea">
+          <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>Step 3: DEA keeps the efficient</h3></div>
+          <p class="step-msg">Keep portfolios that <strong>no mix of peers beats</strong> with the same growth and less of all three risks</p>
+          <figure class="dea-fig"><svg viewBox="0 0 330 150" role="img" aria-label="DEA frontier: efficient portfolios score 1.0, dominated ones sit below"><path class="p-axis" d="M28 21v108h290m-4-3 4 3-4 3M25 24l3-3 3 3"/><path class="p-guide" d="M161 96V52m-3 3 3-3 3 3"/><path class="p-main" d="M42 110L84 74L148 50L211 38L279 34"/>
+<g class="p-dot"><circle cx="42" cy="110" r="3.6"/><circle cx="84" cy="74" r="3.6"/><circle cx="148" cy="50" r="3.6"/><circle cx="211" cy="38" r="3.6"/><circle cx="279" cy="34" r="3.6"/></g>
+<g class="p-peer"><circle cx="68" cy="118" r="3.6"/><circle cx="109" cy="96" r="3.6"/><circle cx="161" cy="98" r="3.6"/><circle cx="196" cy="66" r="3.6"/><circle cx="237" cy="86" r="3.6"/><circle cx="265" cy="58" r="3.6"/></g>
+<text class="p-lbl" x="34" y="14">Growth after costs</text><text class="p-lbl" x="318" y="145" text-anchor="end">More risk</text>
+<text class="p-lbl strong" x="279" y="24" text-anchor="middle">Efficient, score 1.0</text><text class="p-lbl" x="237" y="102" text-anchor="middle">Dominated, below 1.0</text><text class="p-lbl" x="168" y="78">gap</text></svg></figure>
+        </div>
+        <div class="split-card ink sel-steps">
+          <div class="h-ico"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><h3>Step 4: pick one</h3></div>
+          <ol class="funnel">
+            <li style="--w:100%"><b>1,163</b><span>optimized</span></li>
+            <li style="--w:76%"><b>17</b><span>above the floor</span></li>
+            <li style="--w:54%"><b>4</b><span>efficient</span></li>
+            <li style="--w:34%" class="win"><b>1</b><span>selected</span></li>
+          </ol>
+          <p class="fn-res">Among the efficient, <strong>the highest growth</strong> wins</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<footer class="slide-foot">
+    <span>Sharpe (1994); DEA: Banker, Charnes and Cooper (1984); shortfall: Rockafellar and Uryasev (2000); drawdown: Goldberg and Mahmoud (2017)</span>
+    <span>06 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The third decision is which portfolio to pick. The optimizer generates 1,163 portfolios that respect every limit in the 20-year tier, and each one is measured on three risks: volatility, how widely returns swing; expected shortfall, the average of the worst 5 percent of months; and drawdown risk, the deepest peak-to-trough drops. The Sharpe ratio is return per unit of volatility: two assets with the same average return, the steadier one wins. I keep those reaching at least 90 percent of the best Sharpe ratio, 17 portfolios. Then data envelopment analysis asks, for each one, whether a mix of the others reaches the same growth with less of all three risks. Four are efficient, meaning no mix of peers delivers the same growth with less of all three risks. Among those, I take the one with the highest growth: 6.2 percent a year after costs in this window.</aside>
+</section>
+
+<!-- SLIDE 07 OPERATION -->
+<section class="slide has-tracker" aria-labelledby="s7" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Growth strategy: 4 operation</span>
+  </header>
+  <div class="title-row">
+  <h2 id="s7">Rebalancing quarterly on Day 15 keeps the monthly return and <em>cuts turnover from 369% to 225% a year</em></h2>
+  <div class="tracker" aria-label="Growth strategy step: Operation"><div class="tk-top"><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="tk-b g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></i></div><div class="tk-bot"><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></i><i class="tk-s on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></i></div></div>
+  </div>
+  <div class="body">
+    <div class="op3">
+      <div class="split-card op-q">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><h3>Test 1: which months</h3></div>
+        <p class="step-msg"><strong>Feb/May/Aug/Nov earns the most</strong> with equal weights, at a third less turnover than monthly</p>
+        <div class="op-chart"><span class="lab">CAGR a year, turnover at right</span><div class="b-chart"><ul><li class="on"><span class="b-lbl">Feb/May/Aug/Nov</span><span class="b-track"><span class="b-fill" style="width:100%"><b>10.30%</b></span></span><span class="b-turn">34%</span></li><li class=""><span class="b-lbl">Monthly</span><span class="b-track"><span class="b-fill" style="width:98.7%"><b>10.17%</b></span></span><span class="b-turn">50%</span></li><li class=""><span class="b-lbl">Mar/Jun/Sep/Dec</span><span class="b-track"><span class="b-fill" style="width:95.7%"><b>9.86%</b></span></span><span class="b-turn">35%</span></li><li class=""><span class="b-lbl">Jan/Apr/Jul/Oct</span><span class="b-track"><span class="b-fill" style="width:94.3%"><b>9.72%</b></span></span><span class="b-turn">34%</span></li></ul></div></div>
+      </div>
+      <div class="split-card op-d">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><h3>Test 2: which day</h3></div>
+        <p class="step-msg"><strong>Day 15 is the only day that beats Day 1</strong> once the optimizer trades; with equal weights it ranks second</p>
+        <div class="op-chart"><span class="lab">Equal weights, bps a year vs. Day 1</span><figure><svg viewBox="0 0 520 172" role="img" aria-label="Equal-weight CAGR vs Day 1 by trading day"><path class="p-grid" d="M52 116H502"/><text class="p-lbl" x="44" y="121" text-anchor="end">-20</text><path class="p-grid" d="M52 82H502"/><text class="p-lbl" x="44" y="87" text-anchor="end">0</text><path class="p-grid" d="M52 48H502"/><text class="p-lbl" x="44" y="53" text-anchor="end">+20</text><path class="p-grid" d="M52 14H502"/><text class="p-lbl" x="44" y="19" text-anchor="end">+40</text><rect class="p-hl" x="356" y="4" width="22" height="146" rx="3"/><path class="p-alt2" d="M52.0 82.0 L74.5 81.8 L97.0 69.2 L119.5 71.5 L142.0 81.5 L164.5 83.2 L187.0 84.4 L209.5 88.0 L232.0 86.1 L254.5 86.1 L277.0 75.0 L299.5 82.8 L322.0 75.2 L344.5 75.2 L367.0 83.7 L389.5 74.2 L412.0 83.7 L434.5 84.2 L457.0 89.0 L479.5 92.9 L502.0 91.9"/><path class="p-main" d="M52.0 82.0 L74.5 91.7 L97.0 105.0 L119.5 108.3 L142.0 94.1 L164.5 93.6 L187.0 109.9 L209.5 114.3 L232.0 98.5 L254.5 105.0 L277.0 98.2 L299.5 105.3 L322.0 91.7 L344.5 44.9 L367.0 39.2 L389.5 85.4 L412.0 90.3 L434.5 88.0 L457.0 96.1 L479.5 80.6 L502.0 28.5"/><circle class="p-dot" cx="367.0" cy="39.2" r="5"/><text class="p-lbl strong" x="353" y="31" text-anchor="end">D15 +25</text><text class="p-lbl" x="52" y="166" text-anchor="middle">D1</text><text class="p-lbl" x="142" y="166" text-anchor="middle">D5</text><text class="p-lbl" x="254" y="166" text-anchor="middle">D10</text><text class="p-lbl strong" x="367" y="166" text-anchor="middle">D15</text><text class="p-lbl" x="502" y="166" text-anchor="middle">D21</text></svg><figcaption><span><i class="k-main"></i>10 years</span><span><i class="k-alt2"></i>20 years</span></figcaption></figure></div>
+        <div class="op-chart"><span class="lab">Optimizer, bps a year vs. Day 1, 10 years</span><figure><svg viewBox="0 0 520 168" role="img" aria-label="Optimizer CAGR vs Day 1 by rebalance day"><path class="p-axis" d="M340 0V168"/><text class="p-lbl" x="0" y="20">Day 1</text><text class="p-lbl" x="348" y="20" text-anchor="start">0</text><text class="p-lbl" x="0" y="47">Day 3</text><rect class="p-negb" x="301" y="33" width="39" height="18" rx="2"/><text class="p-lbl" x="293" y="47" text-anchor="end">-13</text><text class="p-lbl" x="0" y="74">Day 5</text><rect class="p-negb" x="286" y="60" width="54" height="18" rx="2"/><text class="p-lbl" x="278" y="74" text-anchor="end">-18.1</text><text class="p-lbl" x="0" y="101">Day 10</text><rect class="p-negb" x="220" y="87" width="120" height="18" rx="2"/><text class="p-lbl" x="212" y="101" text-anchor="end">-40</text><text class="p-lbl strong" x="0" y="128">Day 15</text><rect class="p-pos" x="340" y="114" width="25" height="18" rx="2"/><text class="p-lbl strong" x="373" y="128" text-anchor="start">+8.2</text><text class="p-lbl" x="0" y="155">Last day</text><rect class="p-negb" x="194" y="141" width="146" height="18" rx="2"/><text class="p-lbl" x="186" y="155" text-anchor="end">-48.5</text></svg></figure></div>
+      </div>
+      <div class="split-card ink op-rule2">
+        <div class="h-ico"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><h3>The trading rule</h3></div>
+        <div class="r-row"><span class="lab">When</span><div class="cal"><i class="">J</i><i class="on">F</i><i class="">M</i><i class="">A</i><i class="on">M</i><i class="">J</i><i class="">J</i><i class="on">A</i><i class="">S</i><i class="">O</i><i class="on">N</i><i class="">D</i></div></div>
+        <div class="r-row"><span class="lab">Which day</span><b class="r-val">Day 15</b></div>
+        <div class="r-row"><span class="lab">How much</span><b class="r-val">±3% band</b><figure><svg viewBox="0 0 570 173" role="img" aria-label="Weight drifts inside a 17 to 23 percent band; breaches trigger trades back to the 20 percent target"><rect class="p-band" x="55" y="58" width="497" height="60" rx="2"/><path class="p-guide" d="M55 58h497M55 118h497"/><path class="p-alt" d="M55 88h497"/><path class="p-axis" d="M55 144h497"/><text class="p-lbl" x="43" y="63" text-anchor="end">23%</text><text class="p-lbl strong" x="43" y="93" text-anchor="end">20%</text><text class="p-lbl" x="43" y="123" text-anchor="end">17%</text><path class="p-main" d="M74 88L146 72L218 64L290 43M304 88L362 78L434 97L506 127M520 88h20"/><path class="p-trade" d="M290 43h14v45m-4-5 4 5 4-5M506 127h14V88m-4 5 4-5 4 5"/><g class="p-dot"><circle cx="74" cy="88" r="4"/><circle cx="146" cy="72" r="4"/><circle cx="218" cy="64" r="4"/><circle cx="362" cy="78" r="4"/><circle cx="434" cy="97" r="4"/></g><circle class="p-mk" cx="290" cy="43" r="5"/><circle class="p-mk" cx="506" cy="127" r="5"/><g class="p-lbl" text-anchor="middle"><text x="74" y="166">Q1</text><text x="146" y="166">Q2</text><text x="218" y="166">Q3</text><text x="290" y="166">Q4</text><text x="362" y="166">Q5</text><text x="434" y="166">Q6</text><text x="506" y="166">Q7</text></g></svg></figure><p class="r-txt">Trade only when a weight leaves the band, back to target</p></div>
+        <div class="r-row r-turn"><span class="lab">Turnover a year</span><div><b class="muted">369%</b><span class="pipe-arrow" aria-hidden="true"></span><b>225%</b></div></div>
+      </div>
+    </div>
+  </div>
+<footer class="slide-foot">
+    <span>Equal-weight (1/N) test isolates the calendar from the optimizer; Day 15 adds 25 bps a year vs. Day 1 over 10 years and is flat over 20 years</span>
+    <span>07 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The fourth decision is how to run the portfolio. To avoid tuning the calendar to my own optimizer, I first tested it on a simple equal-weight portfolio of all eligible ETFs. Rebalancing in February, May, August and November earned slightly more than monthly with about a third less trading. Day 15 was among the best days over ten years and neutral over twenty. Inside the optimizer, moving from monthly to quarterly cuts turnover from 369 to 225 percent a year for practically the same return. Between reviews, weights drift freely inside a 3 percent band.</aside>
+</section>
+
+<!-- SLIDE 08 VALIDATION -->
+<section class="slide has-tracker" aria-labelledby="s8v" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Growth strategy: 5 validation</span>
+  </header>
+  <div class="title-row">
+  <h2 id="s8v">The rules face a walk-forward backtest, a Monte Carlo test and <em>three market benchmarks</em></h2>
+  <div class="tracker" aria-label="Growth strategy step: Validation"><div class="tk-top"><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="tk-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="tk-b g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></i></div><div class="tk-bot"><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></i><i class="tk-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg></i><i class="tk-s on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></i></div></div>
+  </div>
+  <div class="body">
+    <div class="val-grid">
+      <div class="split-card val-c">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><h3>Step 1: walk-forward backtest</h3></div>
+        <div class="val-txt">
+        <p class="step-msg">At each rebalance, <strong>use only data public that day</strong>, then score the quarter that follows</p>
+        <dl class="val-facts"><div><dt>Strict</dt><dd>46 months, holdings from SEC filings</dd></div><div><dt>Extended</dt><dd>10 years, through 2018, 2020 and 2022</dd></div></dl></div>
+        <figure class="val-fig"><svg viewBox="0 0 430 300" role="img" aria-label="Each rebalance trains on past data only and is scored on the period that follows"><rect class="p-raw" x="60" y="10" width="150" height="32" rx="3"/><rect class="p-new" x="215" y="10" width="44" height="32" rx="3"/><text class="p-lbl" x="48" y="32" text-anchor="end">Q1</text><rect class="p-raw" x="60" y="62" width="195" height="32" rx="3"/><rect class="p-new" x="260" y="62" width="44" height="32" rx="3"/><text class="p-lbl" x="48" y="84" text-anchor="end">Q2</text><rect class="p-raw" x="60" y="114" width="240" height="32" rx="3"/><rect class="p-new" x="305" y="114" width="44" height="32" rx="3"/><text class="p-lbl" x="48" y="136" text-anchor="end">Q3</text><rect class="p-raw" x="60" y="166" width="285" height="32" rx="3"/><rect class="p-new" x="350" y="166" width="44" height="32" rx="3"/><text class="p-lbl" x="48" y="188" text-anchor="end">Q4</text><rect class="p-raw" x="60" y="218" width="330" height="32" rx="3"/><rect class="p-new" x="395" y="218" width="44" height="32" rx="3"/><text class="p-lbl" x="48" y="240" text-anchor="end">Q5</text><text class="p-lbl" x="60" y="294">Past data only</text><text class="p-lbl strong" x="430" y="294" text-anchor="end">Next quarter</text></svg></figure>
+      </div>
+      <div class="split-card val-c">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/></svg></span><h3>Step 2: Monte Carlo simulation</h3></div>
+        <div class="val-txt">
+        <p class="step-msg">Run <strong>the same trading rules</strong> for every strategy on the same simulated markets</p>
+        <dl class="val-facts"><div><dt>Paths</dt><dd>60,000, from 6-month blocks of past returns</dd></div><div><dt>Stress</dt><dd>Trading costs at 3×</dd></div></dl></div>
+        <figure class="val-fig"><svg viewBox="0 0 430 300" role="img" aria-label="Many simulated market paths from a common start"><path class="p-guide" d="M36 200H420"/><text class="p-lbl" x="28" y="206" text-anchor="end">$1</text><path class="p-fan" d="M36 200 L74 189 L113 193 L151 183 L190 171 L228 148 L266 138 L305 152 L343 154 L382 167 L420 165"/><path class="p-fan" d="M36 200 L74 201 L113 198 L151 162 L190 172 L228 175 L266 178 L305 141 L343 104 L382 82 L420 68"/><path class="p-fan" d="M36 200 L74 199 L113 193 L151 196 L190 178 L228 178 L266 179 L305 161 L343 186 L382 190 L420 206"/><path class="p-fan" d="M36 200 L74 183 L113 164 L151 151 L190 143 L228 149 L266 147 L305 133 L343 110 L382 95 L420 111"/><path class="p-fan" d="M36 200 L74 179 L113 178 L151 180 L190 147 L228 142 L266 159 L305 117 L343 105 L382 97 L420 76"/><path class="p-fan" d="M36 200 L74 203 L113 196 L151 163 L190 172 L228 178 L266 189 L305 209 L343 210 L382 206 L420 177"/><path class="p-fan" d="M36 200 L74 205 L113 188 L151 174 L190 145 L228 122 L266 106 L305 123 L343 81 L382 49 L420 47"/><path class="p-fan" d="M36 200 L74 220 L113 224 L151 184 L190 133 L228 133 L266 114 L305 88 L343 99 L382 113 L420 110"/><path class="p-fan" d="M36 200 L74 198 L113 200 L151 223 L190 228 L228 231 L266 235 L305 201 L343 218 L382 229 L420 233"/><path class="p-fan" d="M36 200 L74 158 L113 141 L151 150 L190 112 L228 102 L266 115 L305 85 L343 108 L382 112 L420 103"/><path class="p-fan" d="M36 200 L74 200 L113 206 L151 202 L190 216 L228 198 L266 185 L305 198 L343 192 L382 170 L420 181"/><path class="p-fan" d="M36 200 L74 220 L113 206 L151 176 L190 167 L228 158 L266 147 L305 166 L343 142 L382 159 L420 130"/><path class="p-fan" d="M36 200 L74 180 L113 185 L151 200 L190 209 L228 209 L266 206 L305 203 L343 207 L382 198 L420 197"/><path class="p-fan" d="M36 200 L74 204 L113 198 L151 206 L190 210 L228 240 L266 240 L305 227 L343 214 L382 208 L420 218"/><path class="p-fan" d="M36 200 L74 188 L113 189 L151 216 L190 164 L228 138 L266 136 L305 137 L343 135 L382 122 L420 127"/><path class="p-fan" d="M36 200 L74 199 L113 184 L151 221 L190 222 L228 206 L266 198 L305 188 L343 181 L382 126 L420 111"/><path class="p-main" d="M36 200 L74 194 L113 187 L151 180 L190 172 L228 164 L266 155 L305 146 L343 136 L382 126 L420 115"/><circle class="p-dot" cx="36" cy="200" r="5"/><text class="p-lbl strong halo" x="420" y="96" text-anchor="end">Median path</text><text class="p-lbl" x="36" y="294">Common start</text><text class="p-lbl" x="420" y="294" text-anchor="end">Year 10</text></svg></figure>
+      </div>
+      <div class="split-card val-c val-wide">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><h3>Step 3: market benchmarks</h3></div>
+        <div class="val-txt">
+        <p class="step-msg">Compare with <strong>what a Brazilian investor could buy instead</strong>: one ETF for the U.S., the world or Brazil</p>
+        <dl class="val-facts"><div><dt>Period</dt><dd>US$1 from Nov 2008 to Sep 2026, log scale</dd></div><div><dt>Currency</dt><dd>BOVA11 converted from reais to dollars</dd></div></dl></div>
+        <figure class="val-fig"><svg viewBox="-56 -12 1060 286" role="img" aria-label="What US$1 grew to from November 2008 to September 2026: SPY 11.73, VT 7.36, BOVA11 2.18"><g transform="scale(1.4,1.15)"><path class="p-grid" d="M0 0H640M0 42H640M0 84H640M0 126H640M0 168H640M0 210H640" vector-effect="non-scaling-stroke"/><path class="bm bm-bova" d="M0.00 168.00 L3.14 168.27 L6.19 163.39 L8.94 167.48 L12.08 163.09 L15.03 149.03 L17.88 137.07 L21.02 138.96 L24.07 132.26 L27.11 130.69 L30.06 121.89 L33.01 119.47 L36.05 115.96 L39.00 114.22 L41.95 121.99 L44.70 118.31 L47.94 114.34 L50.89 115.28 L53.64 123.42 L56.88 123.66 L59.83 116.36 L62.97 118.42 L65.92 112.80 L68.76 111.84 L71.91 114.79 L74.85 112.03 L78.00 112.92 L80.75 112.98 L83.79 111.40 L86.64 111.65 L89.79 113.21 L92.73 114.56 L95.58 117.99 L98.82 121.14 L101.77 134.41 L104.82 121.90 L107.76 129.71 L110.61 131.07 L113.85 120.35 L116.70 116.19 L119.65 121.22 L122.70 126.36 L125.74 138.69 L128.59 140.05 L131.73 137.10 L134.78 136.11 L137.53 133.44 L140.77 135.73 L143.72 137.20 L146.47 132.29 L149.81 131.71 L152.56 133.97 L155.31 136.20 L158.55 136.78 L161.60 142.05 L164.35 151.83 L167.59 153.03 L170.54 152.31 L173.58 146.63 L176.63 143.84 L179.48 149.10 L182.52 150.83 L185.66 157.49 L188.41 155.69 L191.46 150.19 L194.41 148.10 L197.35 148.22 L200.40 145.31 L203.44 143.71 L206.29 137.83 L209.44 150.79 L212.48 149.35 L215.23 152.25 L218.38 161.74 L221.42 163.24 L224.17 164.38 L227.32 171.35 L230.26 160.02 L233.11 167.84 L236.25 166.88 L239.30 174.17 L242.35 182.96 L245.29 193.13 L248.24 188.57 L251.28 189.48 L254.23 192.06 L257.18 199.54 L260.22 194.60 L263.27 178.99 L266.12 172.78 L269.26 180.56 L272.21 171.08 L275.06 165.26 L278.30 164.15 L281.25 163.89 L284.29 156.40 L287.24 163.83 L290.09 162.55 L293.33 155.41 L295.69 152.12 L299.13 155.46 L301.88 155.71 L305.12 159.70 L308.06 160.19 L311.11 155.14 L314.16 150.47 L317.00 148.15 L320.15 149.98 L323.09 151.23 L325.94 148.71 L329.18 139.89 L331.94 140.82 L334.78 142.18 L337.93 144.11 L340.87 155.63 L343.82 160.92 L346.97 153.78 L350.01 162.13 L352.76 158.10 L356.00 147.47 L358.95 148.35 L361.70 149.93 L365.04 140.49 L367.79 142.65 L370.64 145.38 L373.78 145.40 L376.83 145.48 L379.58 140.70 L382.82 139.73 L385.77 145.73 L388.81 143.50 L391.86 139.64 L394.71 141.98 L397.75 135.66 L400.90 140.17 L403.65 148.34 L406.79 179.76 L409.74 174.89 L412.59 170.45 L415.73 165.28 L418.78 157.56 L421.82 162.51 L424.77 168.17 L427.71 170.00 L430.76 156.35 L433.71 149.49 L436.65 154.30 L439.40 158.08 L442.65 157.00 L445.59 151.09 L448.34 146.70 L451.59 142.79 L454.53 146.69 L457.68 149.49 L460.62 156.31 L463.47 162.84 L466.62 163.18 L469.56 162.78 L472.71 154.88 L475.16 151.59 L478.50 143.65 L481.35 152.51 L484.49 148.01 L487.44 160.56 L490.29 157.89 L493.53 153.32 L496.48 156.12 L499.52 151.74 L502.47 153.47 L505.32 154.94 L508.56 150.98 L511.31 156.97 L514.36 157.33 L517.11 154.46 L520.35 152.85 L523.30 145.49 L526.34 141.84 L529.39 146.89 L532.24 148.20 L535.38 150.28 L538.33 141.30 L541.08 137.07 L544.42 141.68 L547.27 141.25 L550.02 141.98 L553.26 144.46 L556.30 147.33 L559.05 149.84 L562.30 149.23 L565.24 145.36 L568.29 145.17 L571.33 149.76 L574.18 154.27 L577.23 158.61 L580.37 152.52 L583.12 153.64 L586.17 149.22 L589.11 145.72 L592.06 145.13 L595.11 142.27 L598.15 146.05 L601.00 140.37 L604.14 137.30 L607.19 136.65 L609.94 132.57 L613.08 134.11 L616.13 122.54 L618.88 119.60 L622.02 121.37 L624.97 118.53 L627.82 123.50 L630.96 125.64 L634.01 122.32 L637.05 123.73 L640.00 120.73" vector-effect="non-scaling-stroke"/><path class="bm bm-vt" d="M0.00 168.00 L3.14 165.58 L6.19 171.77 L8.94 177.83 L12.08 172.70 L15.03 165.81 L17.88 159.70 L21.02 160.76 L24.07 154.91 L27.11 153.31 L30.06 150.21 L33.01 151.77 L36.05 148.62 L39.00 147.37 L41.95 150.86 L44.70 149.61 L47.94 145.70 L50.89 145.97 L53.64 152.28 L56.88 154.00 L59.83 148.67 L62.97 151.14 L65.92 145.34 L68.76 143.08 L71.91 144.70 L74.85 140.42 L78.00 139.39 L80.75 137.64 L83.79 137.67 L86.64 135.09 L89.79 136.48 L92.73 137.30 L95.58 138.62 L98.82 143.18 L101.77 150.05 L104.82 143.58 L107.76 144.33 L110.61 145.10 L113.85 141.74 L116.70 138.92 L119.65 138.21 L122.70 138.93 L125.74 144.60 L128.59 141.56 L131.73 141.13 L134.78 139.64 L137.53 137.79 L140.77 138.16 L143.72 137.24 L146.47 136.17 L149.81 133.00 L152.56 133.19 L155.31 131.78 L158.55 130.18 L161.60 130.52 L164.35 132.16 L167.59 129.11 L170.54 130.62 L173.58 127.32 L176.63 125.11 L179.48 124.19 L182.52 123.11 L185.66 125.62 L188.41 122.54 L191.46 122.25 L194.41 121.80 L197.35 120.58 L200.40 119.25 L203.44 120.33 L206.29 118.74 L209.44 120.80 L212.48 120.23 L215.23 119.47 L218.38 120.21 L221.42 121.68 L224.17 118.17 L227.32 118.91 L230.26 117.39 L233.11 117.19 L236.25 118.55 L239.30 118.24 L242.35 122.40 L245.29 124.69 L248.24 120.43 L251.28 120.48 L254.23 121.29 L257.18 125.48 L260.22 126.15 L263.27 121.51 L266.12 120.90 L269.26 120.51 L272.21 120.62 L275.06 118.16 L278.30 117.95 L281.25 117.48 L284.29 118.68 L287.24 117.97 L290.09 116.76 L293.33 115.08 L295.69 113.20 L299.13 112.59 L301.88 111.61 L305.12 110.44 L308.06 110.06 L311.11 108.48 L314.16 108.22 L317.00 106.96 L320.15 105.70 L323.09 104.56 L325.94 103.60 L329.18 100.37 L331.94 103.12 L334.78 103.90 L337.93 103.65 L340.87 102.99 L343.82 103.66 L346.97 101.95 L350.01 101.43 L352.76 101.38 L356.00 106.31 L358.95 105.27 L361.70 110.18 L365.04 105.17 L367.79 103.48 L370.64 102.84 L373.78 100.78 L376.83 104.51 L379.58 100.76 L382.82 100.76 L385.77 102.05 L388.81 100.69 L391.86 99.02 L394.71 97.49 L397.75 95.63 L400.90 96.38 L403.65 100.92 L406.79 110.60 L409.74 104.63 L412.59 101.55 L415.73 99.72 L418.78 96.59 L421.82 93.06 L424.77 94.86 L427.71 96.11 L430.76 89.05 L433.71 86.18 L436.65 86.27 L439.40 84.67 L442.65 82.97 L445.59 80.51 L448.34 79.56 L451.59 78.85 L454.53 78.48 L457.68 77.12 L460.62 79.66 L463.47 76.62 L466.62 78.23 L469.56 75.80 L472.71 78.81 L475.16 80.13 L478.50 79.38 L481.35 84.49 L484.49 84.19 L487.44 89.33 L490.29 85.24 L493.53 87.74 L496.48 93.81 L499.52 90.06 L502.47 85.24 L505.32 87.64 L508.56 83.53 L511.31 85.49 L514.36 83.78 L517.11 82.93 L520.35 83.67 L523.30 80.24 L526.34 78.03 L529.39 79.78 L532.24 82.41 L535.38 84.21 L538.33 78.98 L541.08 75.80 L544.42 75.93 L547.27 73.27 L550.02 71.37 L553.26 73.58 L556.30 70.86 L559.05 69.90 L562.30 68.71 L565.24 67.32 L568.29 66.00 L571.33 67.34 L574.18 64.88 L577.23 66.54 L580.37 64.86 L583.12 65.11 L586.17 67.28 L589.11 66.94 L592.06 63.52 L595.11 60.75 L598.15 60.09 L601.00 58.33 L604.14 56.32 L607.19 55.10 L609.94 54.97 L613.08 54.02 L616.13 52.56 L618.88 51.57 L622.02 55.46 L624.97 50.07 L627.82 47.36 L630.96 47.59 L634.01 48.01 L637.05 46.22 L640.00 47.09" vector-effect="non-scaling-stroke"/><path class="bm bm-spy" d="M0.00 168.00 L3.14 168.27 L6.19 172.60 L8.94 179.49 L12.08 174.64 L15.03 168.90 L17.88 165.46 L21.02 165.50 L24.07 161.14 L27.11 158.94 L30.06 156.83 L33.01 158.01 L36.05 154.38 L39.00 152.65 L41.95 155.48 L44.70 153.62 L47.94 150.04 L50.89 149.11 L53.64 154.12 L56.88 157.34 L59.83 153.34 L62.97 156.13 L65.92 150.93 L68.76 148.66 L71.91 148.66 L74.85 144.75 L78.00 143.34 L80.75 141.27 L83.79 141.27 L86.64 139.54 L89.79 140.22 L92.73 141.25 L95.58 142.48 L98.82 145.90 L101.77 150.26 L104.82 143.98 L107.76 144.23 L110.61 143.30 L113.85 140.85 L116.70 138.28 L119.65 136.36 L122.70 136.77 L125.74 140.52 L128.59 138.11 L131.73 137.40 L134.78 135.90 L137.53 134.38 L140.77 135.49 L143.72 135.15 L146.47 135.63 L149.81 131.59 L152.56 130.82 L155.31 128.56 L158.55 127.41 L161.60 125.99 L164.35 126.81 L167.59 123.76 L170.54 125.60 L173.58 123.71 L176.63 120.97 L179.48 119.20 L182.52 117.94 L185.66 119.82 L188.41 117.13 L191.46 116.63 L194.41 116.21 L197.35 114.82 L200.40 113.58 L203.44 114.40 L206.29 112.05 L209.44 112.89 L212.48 111.48 L215.23 109.84 L218.38 109.39 L221.42 111.82 L224.17 108.50 L227.32 109.46 L230.26 108.87 L233.11 108.10 L236.25 109.34 L239.30 107.99 L242.35 111.80 L245.29 113.36 L248.24 108.42 L251.28 108.20 L254.23 108.64 L257.18 112.35 L260.22 112.40 L263.27 108.45 L266.12 108.21 L269.26 107.19 L272.21 106.98 L275.06 104.81 L278.30 104.74 L281.25 104.73 L284.29 105.79 L287.24 103.60 L290.09 102.16 L293.33 101.31 L295.69 98.91 L299.13 98.90 L301.88 98.30 L305.12 97.45 L308.06 97.07 L311.11 95.83 L314.16 95.66 L317.00 94.45 L320.15 93.04 L323.09 91.21 L325.94 90.48 L329.18 87.16 L331.94 89.41 L334.78 91.09 L337.93 90.78 L340.87 88.95 L343.82 88.97 L346.97 86.77 L350.01 84.87 L352.76 84.51 L356.00 88.85 L358.95 87.73 L361.70 93.85 L365.04 88.65 L367.79 86.72 L370.64 85.63 L373.78 83.20 L376.83 87.20 L379.58 83.12 L382.82 82.21 L385.77 83.23 L388.81 82.07 L391.86 80.74 L394.71 78.59 L397.75 77.00 L400.90 76.88 L403.65 81.87 L406.79 89.96 L409.74 82.71 L412.59 79.89 L415.73 78.83 L418.78 75.36 L421.82 71.27 L424.77 73.58 L427.71 75.11 L430.76 68.86 L433.71 66.96 L436.65 67.27 L439.40 65.61 L442.65 62.92 L445.59 59.80 L448.34 59.40 L451.59 58.06 L454.53 56.60 L457.68 54.82 L460.62 57.71 L463.47 53.60 L466.62 54.09 L469.56 51.20 L472.71 54.63 L475.16 56.29 L478.50 54.21 L481.35 59.78 L484.49 59.64 L487.44 64.86 L490.29 59.52 L493.53 62.04 L496.48 67.92 L499.52 63.19 L502.47 59.91 L505.32 63.35 L508.56 59.81 L511.31 61.35 L514.36 59.15 L517.11 58.19 L520.35 57.91 L523.30 54.10 L526.34 52.15 L529.39 53.14 L532.24 56.09 L535.38 57.42 L538.33 52.12 L541.08 49.24 L544.42 48.46 L547.27 45.38 L550.02 43.43 L553.26 45.92 L556.30 42.93 L559.05 40.83 L562.30 40.10 L565.24 38.70 L568.29 37.44 L571.33 37.99 L574.18 34.48 L577.23 35.73 L580.37 34.35 L583.12 35.12 L586.17 38.59 L589.11 39.12 L592.06 35.43 L595.11 32.39 L598.15 31.01 L601.00 29.78 L604.14 27.66 L607.19 26.23 L609.94 26.11 L613.08 25.62 L616.13 25.18 L618.88 25.71 L622.02 28.77 L624.97 22.72 L627.82 19.61 L630.96 20.24 L634.01 20.22 L637.05 18.62 L640.00 18.82" vector-effect="non-scaling-stroke"/></g>
+<g class="p-lbl" text-anchor="end"><text x="-12" y="6">$16</text><text x="-12" y="54">$8</text><text x="-12" y="103">$4</text><text x="-12" y="151">$2</text><text x="-12" y="199">$1</text></g>
+<text class="p-lbl strong" x="910" y="28">SPY $11.73</text><text class="p-lbl strong t-vt" x="910" y="66">VT $7.36</text><text class="p-lbl strong t-bova" x="910" y="145">BOVA11 $2.18</text>
+<g class="p-lbl" text-anchor="middle"><text x="0" y="270">2008</text><text x="206" y="270">2013</text><text x="406" y="270">2017</text><text x="608" y="270">2021</text><text x="896" y="270">2026</text></g></svg></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Walk-forward and Monte Carlo: Loli (2026a, 2026b); benchmark prices: Yahoo Finance (2026)</span>
+    <span>08 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">The last decision is how to test the strategy, in three ways. First, a walk-forward backtest: at each rebalance the optimizer only sees data that was public that day, and I score the quarter that follows. The strict version uses 46 months where holdings come straight from SEC filings; the extended version covers ten years, including 2018, 2020 and 2022. Second, a Monte Carlo simulation: 60,000 ten-year paths built from random six-month blocks of past returns, with the same trading rules for every strategy on the same paths, and a stress case with three times the trading costs. Third, three benchmarks a Brazilian investor could buy instead: SPY for the U.S., VT for the world and BOVA11 for Brazil.</aside>
+</section>
+
+<!-- SLIDE 09 RECOMMENDED -->
+<section class="slide" aria-labelledby="s9r" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Recommended portfolio</span>
+  </header>
+  <h2 id="s9r">The recommended portfolio holds <em>21 long-only ETFs</em>, and its largest exposures still sit inside every cap</h2>
+  <div class="body">
+    <div class="rec3">
+      <div class="split-card ink rec-kpi">
+        <div class="h-ico"><span class="ico-badge dark"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg></span><h3>The portfolio</h3></div>
+        <div class="kpis">
+          <div><b>21</b><span>ETFs across three tiers</span></div>
+          <div><b>100%</b><span>long, no shorts chosen</span></div>
+          <div><b>0</b><span>policy breaches</span></div>
+        </div>
+        <div class="r-mix"><span class="lab">Asset mix</span>
+          <div class="mixbar"><i style="width:92.4%"></i><i class="g" style="width:7.0%"></i><i class="c" style="width:2%"></i></div>
+          <div class="mixkey"><span><i></i>Equity 92%</span><span><i class="g"></i>Gold 7%</span><span><i class="c"></i>Bitcoin 0.6%</span></div>
+        </div>
+        <div class="r-mix"><span class="lab">Capital by tier</span>
+          <div class="ruler sm"><span class="r1" style="width:70%">70%</span><span class="r2" style="width:25%">25%</span><span class="r3" style="width:5%"></span></div>
+          <div class="mixkey"><span><i class="t1"></i>Structural, 9 ETFs</span><span><i class="t2"></i>Trends, 8</span><span><i class="t3"></i>Recent, 8</span></div>
+        </div>
+      </div>
+      <div class="split-card rec-etf">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span><h3>Weight by ETF</h3></div>
+        <ol class="etf-bars"><li><span class="e-tk">EWL</span><span class="e-ds">Switzerland</span><span class="e-tr"><i class="sg t1" style="width:100.00%"></i></span><span class="e-v">14.0%</span></li><li><span class="e-tk">EWT</span><span class="e-ds">Taiwan</span><span class="e-tr"><i class="sg t1" style="width:100.00%"></i></span><span class="e-v">14.0%</span></li><li><span class="e-tk">BBH</span><span class="e-ds">Biotech</span><span class="e-tr"><i class="sg t1" style="width:89.25%"></i><i class="sg t3" style="width:7.14%"></i></span><span class="e-v">13.5%</span></li><li><span class="e-tk">SMH</span><span class="e-ds">Semiconductors</span><span class="e-tr"><i class="sg t1" style="width:53.84%"></i><i class="sg t2" style="width:34.09%"></i></span><span class="e-v">12.3%</span></li><li><span class="e-tk">QQQ</span><span class="e-ds">Nasdaq-100</span><span class="e-tr"><i class="sg t1" style="width:68.84%"></i></span><span class="e-v">9.6%</span></li><li><span class="e-tk">IAU</span><span class="e-ds">Gold</span><span class="e-tr"><i class="sg t1" style="width:50.00%"></i></span><span class="e-v">7.0%</span></li><li><span class="e-tk">GREK</span><span class="e-ds">Greece</span><span class="e-tr"><i class="sg t2" style="width:35.71%"></i><i class="sg t3" style="width:7.14%"></i></span><span class="e-v">6.0%</span></li><li><span class="e-tk">EWP</span><span class="e-ds">Spain</span><span class="e-tr"><i class="sg t2" style="width:35.71%"></i></span><span class="e-v">5.0%</span></li><li><span class="e-tk">EPU</span><span class="e-ds">Peru</span><span class="e-tr"><i class="sg t2" style="width:22.42%"></i><i class="sg t3" style="width:0.24%"></i></span><span class="e-v">3.2%</span></li><li><span class="e-tk">XLE</span><span class="e-ds">U.S. energy</span><span class="e-tr"><i class="sg t2" style="width:21.95%"></i></span><span class="e-v">3.1%</span></li><li><span class="e-tk">GDX</span><span class="e-ds">Gold miners</span><span class="e-tr"><i class="sg t2" style="width:19.75%"></i></span><span class="e-v">2.8%</span></li><li><span class="e-tk">VGT</span><span class="e-ds">U.S. technology</span><span class="e-tr"><i class="sg t1" style="width:19.52%"></i></span><span class="e-v">2.7%</span></li><li><span class="e-tk">ITA</span><span class="e-ds">Aerospace and defense</span><span class="e-tr"><i class="sg t1" style="width:17.48%"></i></span><span class="e-v">2.4%</span></li><li><span class="e-tk">EPOL</span><span class="e-ds">Poland</span><span class="e-tr"><i class="sg t3" style="width:7.14%"></i></span><span class="e-v">1.0%</span></li><li><span class="e-tk">EWO</span><span class="e-ds">Austria</span><span class="e-tr"><i class="sg t3" style="width:5.79%"></i></span><span class="e-v">0.8%</span></li><li><span class="e-tk">TUR</span><span class="e-ds">Turkey</span><span class="e-tr"><i class="sg t2" style="width:4.83%"></i></span><span class="e-v">0.7%</span></li><li><span class="e-tk">GBTC</span><span class="e-ds">Bitcoin</span><span class="e-tr"><i class="sg t2" style="width:4.10%"></i></span><span class="e-v">0.6%</span></li><li><span class="e-tk">IHAK</span><span class="e-ds">Cybersecurity</span><span class="e-tr"><i class="sg t3" style="width:3.77%"></i></span><span class="e-v">0.5%</span></li><li><span class="e-tk">ICOW</span><span class="e-ds">Global cash cows</span><span class="e-tr"><i class="sg t3" style="width:2.99%"></i></span><span class="e-v">0.4%</span></li><li><span class="e-tk">IBB</span><span class="e-ds">Biotech</span><span class="e-tr"><i class="sg t3" style="width:1.51%"></i></span><span class="e-v">0.2%</span></li><li><span class="e-tk">EWC</span><span class="e-ds">Canada</span><span class="e-tr"><i class="sg t1" style="width:1.07%"></i></span><span class="e-v">0.2%</span></li></ol>
+      </div>
+      <div class="split-card rec-cap">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Exposures vs. caps</h3></div>
+        <ol class="cap-bars"><li><div class="c-h"><span class="lab">Country</span><b>United States</b><span class="c-v">44.3% <em>of 50% cap</em></span></div><div class="c-tr"><i style="width:88.7%"></i></div></li><li><div class="c-h"><span class="lab">Currency</span><b>U.S. dollar</b><span class="c-v">49.1% <em>of 50% cap</em></span></div><div class="c-tr"><i style="width:98.3%"></i></div></li><li><div class="c-h"><span class="lab">Industry</span><b>Semiconductors</b><span class="c-v">21.6% <em>of 25% cap</em></span></div><div class="c-tr"><i style="width:86.3%"></i></div></li><li><div class="c-h"><span class="lab">Single ETF</span><b>EWL Switzerland</b><span class="c-v">14.0% <em>of 20% cap</em></span></div><div class="c-tr"><i style="width:70.0%"></i></div></li><li><div class="c-h"><span class="lab">Company</span><b>TSMC</b><span class="c-v">4.0% <em>of 10% cap</em></span></div><div class="c-tr"><i style="width:39.8%"></i></div></li></ol>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Weights as of November 30, 2026; exposures look through ETF holdings from SEC filings</span>
+    <span>09 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">Here is the portfolio the process recommends today. It holds 21 ETFs, all long, with no policy breach. About 92 percent is equity, 7 percent gold and under 1 percent bitcoin. The largest positions are Switzerland, Taiwan, biotech, semiconductors and the Nasdaq-100. On the right, the largest look-through exposures: the United States is 44 percent against a 50 percent cap, the dollar 49 percent, semiconductors 22 percent against 25, and the largest company, TSMC, only 4 percent against 10. The caps bind, which is why the portfolio is more global than SPY.</aside>
+</section>
+
+<!-- SLIDE 10 RESULTS -->
+<section class="slide" aria-labelledby="s10r" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Validation results</span>
+  </header>
+  <h2 id="s10r">Out of sample the portfolio <em>beats BOVA11 at half the drawdown</em>, but trails SPY with U.S. exposure capped at 50%</h2>
+  <div class="body">
+    <div class="res-grid">
+      <div class="split-card res-c">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><h3>Strict backtest, 46 months</h3></div>
+        <figure class="res-fig"><svg viewBox="0 0 920 250" role="img"><path class="p-grid" d="M44 197.6H770"/><text class="p-lbl" x="36" y="202.6" text-anchor="end">$1</text><path class="p-grid" d="M44 102.8H770"/><text class="p-lbl" x="36" y="107.8" text-anchor="end">$1.5</text><path class="p-base" d="M44 197.6H770"/><path class="wl" style="stroke:#C97A2C;stroke-width:2" d="M44 197.6 L59.8 215.4 L75.6 216.4 L91.3 208.2 L107.1 203.3 L122.9 179.6 L138.7 166.7 L154.5 184.3 L170.3 188.7 L186.0 195.4 L201.8 164.7 L217.6 148.7 L233.4 166.1 L249.2 164.6 L265.0 167.2 L280.7 176.0 L296.5 185.8 L312.3 194.0 L328.1 192.0 L343.9 179.2 L359.7 178.5 L375.4 193.7 L391.2 207.6 L407.0 220.0 L422.8 202.3 L438.6 205.7 L454.3 192.0 L470.1 180.4 L485.9 178.4 L501.7 168.3 L517.5 181.5 L533.3 161.3 L549.0 149.6 L564.8 147.0 L580.6 130.3 L596.4 136.7 L612.2 84.1 L628.0 69.0 L643.7 78.2 L659.5 63.3 L675.3 88.8 L691.1 99.2 L706.9 83.0 L722.7 90.0 L738.4 74.9 L754.2 116.0 L770.0 107.7"/><path class="wl" style="stroke:#5A7A8E;stroke-width:2" d="M44 197.6 L59.8 203.6 L75.6 198.4 L91.3 195.7 L107.1 198.0 L122.9 187.0 L138.7 179.6 L154.5 185.5 L170.3 194.1 L186.0 199.7 L201.8 182.8 L217.6 172.3 L233.4 172.3 L249.2 162.6 L265.0 155.5 L280.7 163.8 L296.5 153.5 L312.3 149.8 L328.1 145.1 L343.9 139.5 L359.7 134.0 L375.4 139.5 L391.2 129.3 L407.0 136.9 L422.8 129.2 L438.6 130.3 L454.3 139.3 L470.1 137.9 L485.9 123.4 L501.7 111.1 L517.5 108.1 L533.3 99.9 L549.0 90.2 L564.8 84.2 L580.6 83.5 L596.4 80.7 L612.2 71.2 L628.0 66.0 L643.7 86.0 L659.5 57.9 L675.3 42.9 L691.1 44.2 L706.9 46.6 L722.7 36.3 L738.4 41.3 L754.2 46.8 L770.0 56.5"/><path class="wl" style="stroke:var(--nx-ink);stroke-width:2" d="M44 197.6 L59.8 202.3 L75.6 195.5 L91.3 192.4 L107.1 191.5 L122.9 178.9 L138.7 172.1 L154.5 175.5 L170.3 185.6 L186.0 190.0 L201.8 171.9 L217.6 162.1 L233.4 158.5 L249.2 146.6 L265.0 138.8 L280.7 148.8 L296.5 136.7 L312.3 127.9 L328.1 124.7 L343.9 118.6 L359.7 113.0 L375.4 115.4 L391.2 99.2 L407.0 106.2 L422.8 98.6 L438.6 102.3 L454.3 118.1 L470.1 120.5 L485.9 103.7 L501.7 89.2 L517.5 82.3 L533.3 76.0 L549.0 65.0 L564.8 57.3 L580.6 56.6 L596.4 56.4 L612.2 51.5 L628.0 54.4 L643.7 70.8 L659.5 37.6 L675.3 19.2 L691.1 23.0 L706.9 22.9 L722.7 13.1 L738.4 14.3 L754.2 17.7 L770.0 28.9"/><path class="wl" style="stroke:var(--nx-accent);stroke-width:3.4" d="M44 197.6 L59.8 199.7 L75.6 191.0 L91.3 188.1 L107.1 189.3 L122.9 182.9 L138.7 177.0 L154.5 182.6 L170.3 192.7 L186.0 197.8 L201.8 178.3 L217.6 166.8 L233.4 163.8 L249.2 160.7 L265.0 155.0 L280.7 165.6 L296.5 153.5 L312.3 153.9 L328.1 150.7 L343.9 150.9 L359.7 147.9 L375.4 153.8 L391.2 149.7 L407.0 159.1 L422.8 150.3 L438.6 154.4 L454.3 162.7 L470.1 157.6 L485.9 141.3 L501.7 122.1 L517.5 118.5 L533.3 113.7 L549.0 97.9 L564.8 81.8 L580.6 87.5 L596.4 82.9 L612.2 62.4 L628.0 56.8 L643.7 78.4 L659.5 40.5 L675.3 13.5 L691.1 14.0 L706.9 32.3 L722.7 10.0 L738.4 11.0 L754.2 28.4 L770.0 49.3"/><text class="p-lbl strong" x="780" y="33.9" style="fill:var(--nx-ink)">SPY 18.1%</text><text class="p-lbl strong" x="780" y="55.9" style="fill:var(--nx-accent)">Portfolio 16.3%</text><text class="p-lbl strong" x="780" y="77.9" style="fill:#5A7A8E">VT 15.6%</text><text class="p-lbl strong" x="780" y="112.7" style="fill:#C97A2C">BOVA11 10.7%</text><text class="p-lbl" x="44" y="244">2023</text><text class="p-lbl" x="770" y="244" text-anchor="end">2026</text></svg></figure>
+        <div class="dd-wrap"><span class="lab">Max drawdown</span><dl class="dd-row"><div><dt style="color:var(--nx-accent)">Portfolio</dt><dd>-10.4%</dd></div><div><dt style="color:var(--nx-ink)">SPY</dt><dd>-8.3%</dd></div><div><dt style="color:#5A7A8E">VT</dt><dd>-9.7%</dd></div><div><dt style="color:#C97A2C">BOVA11</dt><dd>-29.9%</dd></div></dl></div>
+      </div>
+      <div class="split-card res-c">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><h3>Extended backtest, 10 years</h3></div>
+        <figure class="res-fig"><svg viewBox="0 0 920 250" role="img"><path class="p-grid" d="M44 203.9H770"/><text class="p-lbl" x="36" y="208.9" text-anchor="end">$1</text><path class="p-grid" d="M44 139.0H770"/><text class="p-lbl" x="36" y="144.0" text-anchor="end">$2</text><path class="p-grid" d="M44 74.0H770"/><text class="p-lbl" x="36" y="79.0" text-anchor="end">$3</text><path class="p-base" d="M44 203.9H770"/><path class="wl" style="stroke:#C97A2C;stroke-width:2" d="M44 203.9 L50.1 195.8 L56.2 191.7 L62.3 195.9 L68.4 196.2 L74.5 200.8 L80.6 201.3 L86.7 195.5 L92.8 189.6 L98.9 186.5 L105.0 189.0 L111.1 190.6 L117.2 187.3 L123.3 174.5 L129.4 175.9 L135.5 178.0 L141.6 180.8 L147.7 196.1 L153.8 202.2 L159.9 193.8 L166.0 203.5 L172.1 199.0 L178.2 185.6 L184.3 186.8 L190.4 188.9 L196.5 175.4 L202.6 178.7 L208.7 182.6 L214.8 182.7 L220.9 182.8 L227.0 175.7 L233.1 174.2 L239.2 183.1 L245.3 179.9 L251.4 174.1 L257.5 177.7 L263.6 167.6 L269.7 174.9 L275.8 186.8 L281.9 220.0 L288.0 215.9 L294.1 211.9 L300.2 206.8 L306.3 198.4 L312.4 203.9 L318.5 209.7 L324.6 211.4 L330.7 196.9 L336.8 188.3 L342.9 194.5 L349.0 199.0 L355.1 197.7 L361.2 190.4 L367.3 184.1 L373.4 178.9 L379.5 184.5 L385.6 188.3 L391.7 196.9 L397.8 204.2 L403.9 204.6 L410.1 204.2 L416.2 195.2 L422.3 191.1 L428.4 180.2 L434.5 192.2 L440.6 186.3 L446.7 201.8 L452.8 198.7 L458.9 193.2 L465.0 196.7 L471.1 191.2 L477.2 193.4 L483.3 195.2 L489.4 190.3 L495.5 197.7 L501.6 198.1 L507.7 194.7 L513.8 192.7 L519.9 182.8 L526.0 177.5 L532.1 184.8 L538.2 186.6 L544.3 189.4 L550.4 176.6 L556.5 170.0 L562.6 177.2 L568.7 176.6 L574.8 177.7 L580.9 181.3 L587.0 185.4 L593.1 188.8 L599.2 188.0 L605.3 182.6 L611.4 182.3 L617.5 188.7 L623.6 194.4 L629.7 199.6 L635.8 192.2 L641.9 193.6 L648.0 187.9 L654.1 183.1 L660.2 182.3 L666.3 178.1 L672.4 183.6 L678.5 175.2 L684.6 170.3 L690.7 169.3 L696.8 162.3 L702.9 165.0 L709.0 143.2 L715.1 136.9 L721.2 140.7 L727.3 134.5 L733.4 145.1 L739.5 149.4 L745.6 142.7 L751.7 145.6 L757.8 139.3 L763.9 156.4 L770.0 153.0"/><path class="wl" style="stroke:#5A7A8E;stroke-width:2" d="M44 203.9 L50.1 202.0 L56.2 200.2 L62.3 199.2 L68.4 198.0 L74.5 196.7 L80.6 196.2 L86.7 194.3 L92.8 194.0 L98.9 192.4 L105.0 190.8 L111.1 189.3 L117.2 188.0 L123.3 183.6 L129.4 187.4 L135.5 188.4 L141.6 188.1 L147.7 187.6 L153.8 188.1 L159.9 185.8 L166.0 185.1 L172.1 185.0 L178.2 191.6 L184.3 190.2 L190.4 195.9 L196.5 190.1 L202.6 187.9 L208.7 187.0 L214.8 184.2 L220.9 189.2 L227.0 184.1 L233.1 184.1 L239.2 185.9 L245.3 184.0 L251.4 181.7 L257.5 179.4 L263.6 176.3 L269.7 177.8 L275.8 184.4 L281.9 196.8 L288.0 189.4 L294.1 185.2 L300.2 182.7 L306.3 178.1 L312.4 172.6 L318.5 175.5 L324.6 177.4 L330.7 166.1 L336.8 161.0 L342.9 161.2 L349.0 158.4 L355.1 155.2 L361.2 150.5 L367.3 148.6 L373.4 147.2 L379.5 146.5 L385.6 143.7 L391.7 148.8 L397.8 142.7 L403.9 146.0 L410.1 141.3 L416.2 147.1 L422.3 150.5 L428.4 148.3 L434.5 158.0 L440.6 157.5 L446.7 166.5 L452.8 159.4 L458.9 163.8 L465.0 173.8 L471.1 167.8 L477.2 159.4 L483.3 164.3 L489.4 156.3 L495.5 159.8 L501.6 156.7 L507.7 155.1 L513.8 156.5 L519.9 150.0 L526.0 145.5 L532.1 149.1 L538.2 154.2 L544.3 157.5 L550.4 147.5 L556.5 141.2 L562.6 141.2 L568.7 135.5 L574.8 131.2 L580.9 136.2 L587.0 130.0 L593.1 127.8 L599.2 125.0 L605.3 121.7 L611.4 118.5 L617.5 121.7 L623.6 115.6 L629.7 120.1 L635.8 115.6 L641.9 116.2 L648.0 121.6 L654.1 120.8 L660.2 112.2 L666.3 104.9 L672.4 103.1 L678.5 98.1 L684.6 92.4 L690.7 88.8 L696.8 88.4 L702.9 86.8 L709.0 81.1 L715.1 78.0 L721.2 89.9 L727.3 73.2 L733.4 64.3 L739.5 65.0 L745.6 66.5 L751.7 60.4 L757.8 63.3 L763.9 66.6 L770.0 72.4"/><path class="wl" style="stroke:var(--nx-ink);stroke-width:2" d="M44 203.9 L50.1 202.8 L56.2 200.2 L62.3 200.1 L68.4 199.4 L74.5 198.4 L80.6 198.0 L86.7 196.5 L92.8 196.3 L98.9 194.8 L105.0 193.1 L111.1 190.8 L117.2 189.8 L123.3 185.4 L129.4 188.4 L135.5 190.6 L141.6 190.2 L147.7 188.3 L153.8 187.8 L159.9 184.8 L166.0 182.1 L172.1 181.6 L178.2 187.7 L184.3 186.2 L190.4 193.4 L196.5 187.4 L202.6 184.8 L208.7 183.2 L214.8 179.7 L220.9 185.4 L227.0 179.6 L233.1 178.3 L239.2 179.8 L245.3 178.0 L251.4 176.0 L257.5 172.7 L263.6 169.9 L269.7 169.9 L275.8 177.8 L281.9 189.1 L288.0 179.0 L294.1 174.7 L300.2 173.1 L306.3 167.4 L312.4 160.3 L318.5 164.4 L324.6 167.0 L330.7 155.9 L336.8 151.7 L342.9 152.9 L349.0 149.7 L355.1 144.3 L361.2 137.7 L367.3 136.8 L373.4 133.9 L379.5 130.6 L385.6 126.5 L391.7 133.1 L397.8 123.6 L403.9 124.7 L410.1 118.1 L416.2 126.0 L422.3 130.2 L428.4 125.0 L434.5 137.7 L440.6 137.4 L446.7 148.2 L452.8 137.1 L458.9 142.5 L465.0 154.2 L471.1 144.8 L477.2 137.9 L483.3 145.5 L489.4 137.7 L495.5 141.0 L501.6 136.3 L507.7 134.2 L513.8 133.5 L519.9 124.8 L526.0 120.0 L532.1 122.5 L538.2 129.4 L544.3 132.4 L550.4 120.0 L556.5 113.2 L562.6 110.7 L568.7 102.4 L574.8 97.0 L580.9 103.9 L587.0 95.6 L593.1 89.5 L599.2 87.3 L605.3 83.0 L611.4 79.1 L617.5 80.8 L623.6 69.6 L629.7 74.4 L635.8 69.2 L641.9 71.7 L648.0 82.7 L654.1 84.3 L660.2 72.7 L666.3 62.6 L672.4 57.9 L678.5 53.6 L684.6 45.9 L690.7 40.6 L696.8 40.1 L702.9 40.0 L709.0 36.6 L715.1 38.6 L721.2 50.0 L727.3 27.0 L733.4 14.2 L739.5 16.8 L745.6 16.8 L751.7 10.0 L757.8 10.9 L763.9 13.2 L770.0 20.9"/><path class="wl" style="stroke:var(--nx-accent);stroke-width:3.4" d="M44 203.9 L50.1 203.1 L56.2 200.8 L62.3 199.7 L68.4 198.5 L74.5 198.0 L80.6 196.7 L86.7 194.3 L92.8 192.3 L98.9 191.7 L105.0 192.4 L111.1 192.4 L117.2 192.2 L123.3 187.5 L129.4 190.7 L135.5 191.5 L141.6 192.2 L147.7 191.8 L153.8 192.4 L159.9 189.9 L166.0 189.6 L172.1 190.2 L178.2 197.2 L184.3 195.7 L190.4 198.7 L196.5 193.8 L202.6 192.4 L208.7 191.4 L214.8 189.9 L220.9 193.6 L227.0 189.6 L233.1 190.0 L239.2 191.2 L245.3 189.6 L251.4 188.5 L257.5 187.5 L263.6 184.4 L269.7 184.1 L275.8 190.1 L281.9 202.4 L288.0 195.7 L294.1 191.6 L300.2 188.8 L306.3 183.7 L312.4 181.4 L318.5 183.0 L324.6 183.4 L330.7 173.8 L336.8 167.5 L342.9 164.5 L349.0 165.7 L355.1 165.4 L361.2 161.0 L367.3 161.9 L373.4 157.8 L379.5 158.6 L385.6 156.4 L391.7 162.5 L397.8 156.0 L403.9 159.6 L410.1 156.7 L416.2 163.3 L422.3 165.1 L428.4 161.1 L434.5 170.2 L440.6 170.1 L446.7 179.3 L452.8 171.8 L458.9 176.2 L465.0 184.5 L471.1 179.3 L477.2 173.6 L483.3 178.8 L489.4 171.6 L495.5 176.0 L501.6 171.2 L507.7 170.2 L513.8 170.1 L519.9 165.1 L526.0 162.1 L532.1 164.6 L538.2 169.2 L544.3 172.1 L550.4 162.6 L556.5 156.6 L562.6 155.3 L568.7 153.2 L574.8 150.0 L580.9 155.5 L587.0 149.3 L593.1 148.6 L599.2 147.1 L605.3 147.1 L611.4 145.7 L617.5 148.8 L623.6 147.1 L629.7 151.1 L635.8 146.5 L641.9 148.3 L648.0 152.5 L654.1 149.2 L660.2 141.1 L666.3 132.8 L672.4 131.3 L678.5 128.2 L684.6 119.9 L690.7 111.5 L696.8 114.4 L702.9 111.9 L709.0 101.4 L715.1 98.8 L721.2 110.8 L727.3 90.6 L733.4 76.4 L739.5 76.5 L745.6 86.3 L751.7 73.6 L757.8 74.3 L763.9 84.8 L770.0 94.5"/><text class="p-lbl strong" x="780" y="25.9" style="fill:var(--nx-ink)">SPY 14.5%</text><text class="p-lbl strong" x="780" y="77.4" style="fill:#5A7A8E">VT 11.8%</text><text class="p-lbl strong" x="780" y="99.5" style="fill:var(--nx-accent)">Portfolio 10.5%</text><text class="p-lbl strong" x="780" y="158.0" style="fill:#C97A2C">BOVA11 6.0%</text><text class="p-lbl" x="44" y="244">2017</text><text class="p-lbl" x="770" y="244" text-anchor="end">2026</text></svg></figure>
+        <div class="dd-wrap"><span class="lab">Max drawdown</span><dl class="dd-row"><div><dt style="color:var(--nx-accent)">Portfolio</dt><dd>-25.3%</dd></div><div><dt style="color:var(--nx-ink)">SPY</dt><dd>-23.9%</dd></div><div><dt style="color:#5A7A8E">VT</dt><dd>-25.5%</dd></div><div><dt style="color:#C97A2C">BOVA11</dt><dd>-51.7%</dd></div></dl></div>
+      </div>
+      <div class="split-card res-c res-wide">
+        <div class="h-ico"><span class="ico-badge"><svg class="lucide" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17B030" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/></svg></span><h3>Monte Carlo, 10 years</h3></div>
+        <div class="mc-txt"><p class="step-msg">US$1 becomes <strong>$2.72 in the median path</strong>, with a 1.4% chance of ending below US$1</p>
+          <p class="mc-note"><strong>Stressed costs:</strong> the same portfolio rerun with trading at 30 bps instead of 10 and shorts at 5% a year instead of 2%</p></div>
+        <figure class="res-fig mc-fig"><svg viewBox="0 0 1120 262" role="img" aria-label="Ten-year Monte Carlo ending wealth per dollar and chance of loss"><text class="p-lbl hd" x="250" y="14">Ending value of US$1: 5th to 95th percentile, dot at median</text><text class="p-lbl hd" x="1120" y="14" text-anchor="end">Chance of loss</text><path class="p-grid" d="M250 26V226"/><text class="p-lbl" x="250" y="252" text-anchor="middle">$0</text><path class="p-grid" d="M332 26V226"/><text class="p-lbl" x="332" y="252" text-anchor="middle">$1</text><path class="p-grid" d="M414 26V226"/><text class="p-lbl" x="414" y="252" text-anchor="middle">$2</text><path class="p-grid" d="M496 26V226"/><text class="p-lbl" x="496" y="252" text-anchor="middle">$3</text><path class="p-grid" d="M578 26V226"/><text class="p-lbl" x="578" y="252" text-anchor="middle">$4</text><path class="p-grid" d="M660 26V226"/><text class="p-lbl" x="660" y="252" text-anchor="middle">$5</text><path class="p-grid" d="M742 26V226"/><text class="p-lbl" x="742" y="252" text-anchor="middle">$6</text><path class="p-grid" d="M824 26V226"/><text class="p-lbl" x="824" y="252" text-anchor="middle">$7</text><path class="p-grid" d="M906 26V226"/><text class="p-lbl" x="906" y="252" text-anchor="middle">$8</text><path class="p-cap1" d="M332 22V228"/><text class="p-lbl strong" x="0" y="58">Portfolio</text><path d="M356.3 52H711.3" style="stroke:var(--nx-accent);stroke-width:12;stroke-linecap:round;opacity:.35"/><circle cx="473.0" cy="52" r="8" style="fill:var(--nx-accent)"/><text class="p-lbl strong" x="487.0" y="42">$2.72</text><text class="p-lbl strong mono" x="1120" y="58" text-anchor="end" style="fill:var(--nx-ink)">1.4%</text><text class="p-lbl" x="0" y="98">Portfolio, stressed costs</text><path d="M350.9 92H691.2" style="stroke:rgba(23,176,48,0.55);stroke-width:12;stroke-linecap:round;opacity:.35"/><circle cx="462.4" cy="92" r="8" style="fill:rgba(23,176,48,0.55)"/><text class="p-lbl strong" x="476.4" y="82">$2.59</text><text class="p-lbl strong mono" x="1120" y="98" text-anchor="end" style="fill:var(--nx-ink)">1.8%</text><text class="p-lbl" x="0" y="138">SPY</text><path d="M417.2 132H837.9" style="stroke:var(--nx-ink);stroke-width:12;stroke-linecap:round;opacity:.35"/><circle cx="570.5" cy="132" r="8" style="fill:var(--nx-ink)"/><text class="p-lbl strong" x="584.5" y="122">$3.91</text><text class="p-lbl strong mono" x="1120" y="138" text-anchor="end" style="fill:var(--nx-ink)">0.1%</text><text class="p-lbl" x="0" y="178">VT</text><path d="M377.8 172H729.2" style="stroke:#5A7A8E;stroke-width:12;stroke-linecap:round;opacity:.35"/><circle cx="503.3" cy="172" r="8" style="fill:#5A7A8E"/><text class="p-lbl strong" x="517.3" y="162">$3.09</text><text class="p-lbl strong mono" x="1120" y="178" text-anchor="end" style="fill:var(--nx-ink)">0.4%</text><text class="p-lbl" x="0" y="218">BOVA11</text><path d="M286.2 212H781.6" style="stroke:#C97A2C;stroke-width:12;stroke-linecap:round;opacity:.35"/><circle cx="400.8" cy="212" r="8" style="fill:#C97A2C"/><text class="p-lbl strong" x="414.8" y="202">$1.84</text><text class="p-lbl strong mono" x="1120" y="218" text-anchor="end" style="fill:var(--nx-danger)">23.3%</text></svg></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Strict: Feb 2023 to Nov 2026 with SEC holdings; extended: Jan 2017 to Nov 2026; Monte Carlo: 60,000 paths from 6-month blocks</span>
+    <span>10 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">Now the results. In the strict 46-month test, using only holdings that were public at the time, the portfolio compounded 16.3% a year, ahead of VT and BOVA11 but behind SPY, with a maximum drawdown of -10.4%. Over ten years, including 2018, 2020 and 2022, it earned 10.5% a year: well ahead of BOVA11, with half its drawdown, but behind SPY and VT, mostly because the 50 percent U.S. cap kept it out of the strongest market of the decade. In 60,000 simulated ten-year paths, the median dollar grows to 2.72, the chance of losing money is about 1.4%, and even with stressed costs, 30 basis points per trade and 5 percent on shorts, the median is 2.59.</aside>
+</section>
+
+<!-- SLIDE 11 RECOMMENDATION -->
+<section class="slide" aria-labelledby="s11r" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">Management recommendation</span>
+  </header>
+  <h2 id="s11r">Use the strategy for personal wealth now, and <em>paper-trade it for 12 months</em> before launching any fund</h2>
+  <div class="body">
+    <div class="mg">
+      <div class="mg-row"><div class="split-card mg-c"><span class="lab">Start a firm now?</span><b>No</b><p>Paper-trade 12 months before risking US$50k or more</p></div><div class="split-card mg-c"><span class="lab">My role</span><b>Researcher</b><p>Own the model and partner with an existing platform</p></div><div class="split-card mg-c"><span class="lab">Fees</span><b>≤ 0.35%</b><p>2 and 20 is too costly for an ETF portfolio</p></div><div class="split-card mg-c pos"><span class="lab">Invest personally?</span><b>Yes</b><p>After the paper trial, as my global growth sleeve</p></div></div>
+      <div class="split-card ink mg-next">
+        <span class="lab">Next 12 months</span>
+        <ol><li><b>1</b>Paper-trade each quarter on Day 15</li><li><b>2</b>Track fills, costs and taxes</li><li><b>3</b>Launch a low-fee product only if results hold</li></ol>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>Cost estimates: startup US$50k to 100k, operations about US$120k a year; the recommended ETFs cost 0.41% a year, weighted (0.08% to 1.50%)</span>
+    <span>11 / 12</span>
+  </footer>
+  <aside class="notes-open" hidden aria-label="Speaker notes">My recommendation is simple. Should I start a firm now? No. Startup costs of fifty to a hundred thousand dollars and around 120 thousand a year to operate do not make sense before the model is proven live. My role is the quant researcher and portfolio architect, ideally partnering with an existing platform. On fees, 2 and 20 is not fair on top of ETFs that already cost about 0.4 percent a year; a low-fee wrapper only works at fifty million dollars or more. Would I invest my own money? Yes, after a 12-month paper trial that checks fills, costs, taxes and Day 15 timing. Thank you.</aside>
+</section>
+
+<!-- SLIDE 12 CLOSE -->
+<section class="slide cover" aria-label="Thank you" hidden>
+  <header class="slide-head">
+    <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>Global ETF Optimizer</span>
+    <span class="label">MSDS 451 Final Presentation</span>
+  </header>
+  <div class="content" style="align-self:center;">
+    <p class="thanks">Thank <em>you</em></p>
+  </div>
+  <footer class="slide-foot">
+    <span>Leandro Loli, Northwestern University, Fall 2026</span>
+    <span>12 / 12</span>
+  </footer>
+</section>
+
+</main>
+<nav aria-label="Presentation controls">
+  <button type="button" id="back">Previous</button>
+  <output id="position" aria-live="polite"></output>
+  <button type="button" id="forward">Next</button>
+  <button type="button" id="notes" aria-pressed="false">Notes (N)</button>
+  <button type="button" id="hide-bar">Hide bar (H)</button>
+  <button type="button" id="print">Print / PDF</button>
+</nav>
+<button type="button" id="show-bar" aria-label="Show navigation bar">Show bar (H)</button>
+<script>
+const viewport = document.querySelector('.viewport');
+const slides = Array.from(document.querySelectorAll('.slide'));
+const back = document.querySelector('#back');
+const forward = document.querySelector('#forward');
+const notes = document.querySelector('#notes');
+const position = document.querySelector('#position');
+let index = 0;
+let notesOpen = false;
+let swipeStart = null;
+function resize() {
+  const scale = Math.min(viewport.clientWidth / 1920, viewport.clientHeight / 1080);
+  const slide = slides[index];
+  const note = slide.querySelector('aside');
+  slide.style.zoom = scale;
+  if (note) {
+    note.style.zoom = scale > 0 ? 1 / scale : 1;
+    note.style.bottom = window.innerHeight - viewport.getBoundingClientRect().bottom + 12 + 'px';
+  }
+}
+function show(target) {
+  index = Math.max(0, Math.min(slides.length - 1, target));
+  slides.forEach((slide, number) => {
+    slide.hidden = number !== index;
+    const note = slide.querySelector('aside');
+    if (note) note.hidden = number !== index || !notesOpen;
+  });
+  position.textContent = (index + 1) + ' / ' + slides.length;
+  back.setAttribute('aria-disabled', index === 0);
+  forward.setAttribute('aria-disabled', index === slides.length - 1);
+  notes.setAttribute('aria-pressed', notesOpen);
+  history.replaceState(null, '', '#' + (index + 1));
+  resize();
+}
+function toggleNotes() { notesOpen = !notesOpen; show(index); }
+function toggleBar() { document.body.classList.toggle('bar-hidden'); resize(); }
+back.addEventListener('click', () => show(index - 1));
+forward.addEventListener('click', () => show(index + 1));
+notes.addEventListener('click', toggleNotes);
+document.querySelector('#hide-bar').addEventListener('click', toggleBar);
+document.querySelector('#show-bar').addEventListener('click', toggleBar);
+document.querySelector('#print').addEventListener('click', () => window.print());
+new ResizeObserver(resize).observe(viewport);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  const targets = { ArrowLeft: index - 1, PageUp: index - 1, ArrowRight: index + 1, PageDown: index + 1, ' ': index + 1, Home: 0, End: slides.length - 1 };
+  if (event.key in targets) { event.preventDefault(); show(targets[event.key]); }
+  else if (event.key.toLowerCase() === 'n' && !event.repeat) toggleNotes();
+  else if (event.key.toLowerCase() === 'h' && !event.repeat) toggleBar();
+});
+viewport.addEventListener('click', event => {
+  if (event.target.closest('aside')) return;
+  show(index + (event.clientX < window.innerWidth / 3 ? -1 : 1));
+});
+viewport.addEventListener('touchstart', event => { swipeStart = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+viewport.addEventListener('touchend', event => {
+  if (swipeStart === null) return;
+  const distance = event.changedTouches[0].clientX - swipeStart;
+  swipeStart = null;
+  if (Math.abs(distance) >= 48) show(index + (distance < 0 ? 1 : -1));
+});
+const start = parseInt(location.hash.replace('#', ''), 10);
+show(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+ticker,name,asset_class
+AAXJ,iShares MSCI All Country Asia ex Japan ETF,Equity
+ACWD,State Street SPDR MSCI All Country World UCITS ETF,Equity
+ACWI,iShares MSCI ACWI ETF,Equity
+AGG,iShares Core U.S. Aggregate Bond ETF,Fixed income
+ARKF,ARK Fintech Innovation ETF,Equity
+ARKG,ARK Genomic Revolution ETF,Equity
+ARKK,ARK Innovation ETF,Equity
+ARKQ,ARK Autonomous Technology & Robotics ETF,Equity
+ARKW,ARK Next Generation Internet ETF,Equity
+BBH,VanEck Biotech ETF,Equity
+BND,Vanguard Total Bond Market ETF,Fixed income
+BNDX,Vanguard Total International Bond ETF,Fixed income
+BOND,PIMCO Active Bond Exchange-Traded Fund,Fixed income
+BOTZ,Global X Robotics & Artificial Intelligence ETF,Equity
+BUG,Global X Cybersecurity ETF,Equity
+BWX,SPDR Bloomberg International Treasury Bond ETF,Fixed income
+CLOU,Global X Cloud Computing ETF,Equity
+CQQQ,Invesco China Technology ETF,Equity
+DGRA,WisdomTree US Quality Dividend Growth UCITS ETF,Equity
+DRIV,Global X Autonomous & Electric Vehicles ETF,Equity
+DVYE,iShares Emerging Markets Dividend ETF,Equity
+EIDO,iShares MSCI Indonesia ETF,Equity
+EMB,iShares J.P. Morgan USD Emerging Markets Bond ETF,Fixed income
+EMLC,VanEck J.P. Morgan EM Local Currency Bond ETF,Fixed income
+EMUU,iShares MSCI EMU USD Hedged UCITS ETF,Equity
+EMVL,iShares Edge MSCI Emerging Markets Value Factor UCITS ETF,Equity
+EMXC,Amundi MSCI Emerging Ex China UCITS ETF,Equity
+ESGD,iShares ESG Aware MSCI EAFE ETF,Equity
+ESGU,iShares ESG Aware MSCI USA ETF,Equity
+ESGV,Vanguard ESG U.S. Stock ETF,Equity
+ESPO,VanEck Video Gaming and eSports ETF,Equity
+EWN,iShares MSCI Netherlands ETF,Equity
+FINX,Global X FinTech ETF,Equity
+FLOT,iShares Floating Rate Bond ETF,Fixed income
+FLTR,VanEck IG Floating Rate ETF,Fixed income
+FMUL,iShares MSCI EMU USD Hedged UCITS ETF,Equity
+FTEC,Fidelity MSCI Information Technology Index ETF,Equity
+GDX,VanEck Gold Miners ETF,Equity
+GDXJ,VanEck Junior Gold Miners ETF,Equity
+GOVT,iShares U.S. Treasury Bond ETF,Fixed income
+GRNB,VanEck Green Bond ETF,Fixed income
+HYEM,VanEck Emerging Markets High Yield Bond ETF,Fixed income
+IBB,iShares Biotechnology ETF,Equity
+IBUY,Amplify Online Retail ETF,Equity
+ICLN,iShares Global Clean Energy ETF,Equity
+IEFA,iShares Core MSCI EAFE ETF,Equity
+IGSB,iShares 1-5 Year Investment Grade Corporate Bond ETF,Fixed income
+IGV,iShares Expanded Tech-Software Sector ETF,Equity
+IHAK,iShares Cybersecurity and Tech ETF,Equity
+IHI,iShares U.S. Medical Devices ETF,Equity
+IJH,iShares Core S&P Mid-Cap ETF,Equity
+IJPD,iShares MSCI Japan USD Hedged UCITS ETF,Equity
+ISFD,iShares Core FTSE 100 USD Hedged UCITS ETF,Equity
+ITA,iShares U.S. Aerospace & Defense ETF,Equity
+ITB,iShares U.S. Home Construction ETF,Equity
+IUVL,iShares Edge MSCI USA Value Factor UCITS ETF,Equity
+IVLU,iShares MSCI Intl Value Factor ETF,Equity
+IWF,iShares Russell 1000 Growth ETF,Equity
+IWVL,iShares Edge MSCI World Value Factor UCITS ETF,Equity
+IXG,iShares Global Financials ETF,Equity
+IXJ,iShares Global Healthcare ETF,Equity
+IXUS,iShares Core MSCI Total International Stock ETF,Equity
+IYT,iShares U.S. Transportation ETF,Equity
+KBE,SPDR S&P Bank ETF,Equity
+KWEB,KraneShares CSI China Internet ETF,Equity
+LIT,Global X Lithium & Battery Tech ETF,Equity
+MCHI,iShares MSCI China ETF,Equity
+MEUS,Amundi Core STOXX Europe 600 UCITS ETF,Equity
+MOAT,VanEck Morningstar Wide Moat ETF,Equity
+MOO,VanEck Agribusiness ETF,Equity
+MORT,VanEck Mortgage REIT Income ETF,Equity
+PHO,Invesco Water Resources ETF,Equity
+PPH,VanEck Pharmaceutical ETF,Equity
+QQQM,Invesco NASDAQ 100 ETF,Equity
+R2US,State Street SPDR Russell 2000 US Small Cap UCITS ETF,Equity
+REM,iShares Mortgage Real Estate ETF,Equity
+SAEM,iShares MSCI EM IMI Screened UCITS ETF,Equity
+SGOL,abrdn Physical Gold Shares ETF,Gold
+SLV,iShares Silver Trust,Silver
+SMH,VanEck Semiconductor ETF,Equity
+SPYM,State Street SPDR Portfolio S&P 500 ETF,Equity
+THD,iShares MSCI Thailand ETF,Equity
+VAPU,Vanguard FTSE Developed Asia Pacific ex Japan UCITS ETF,Equity
+VBK,Vanguard Small-Cap Growth ETF,Equity
+VFEA,Vanguard FTSE Emerging Markets UCITS ETF,Equity
+VGK,Vanguard FTSE Europe ETF,Equity
+VGT,Vanguard Information Technology ETF,Equity
+VIS,Vanguard Industrials ETF,Equity
+VJPA,Vanguard FTSE Japan UCITS ETF,Equity
+VOT,Vanguard Mid-Cap Growth ETF,Equity
+VPL,Vanguard FTSE Pacific ETF,Equity
+VWCG,Vanguard FTSE Developed Europe UCITS ETF,Equity
+XDEW,Xtrackers S&P 500 Equal Weight UCITS ETF,Equity
+XEOU,Xtrackers MSCI Europe UCITS ETF USD Hedged,Equity
+XLF,Financial Select Sector SPDR Fund,Equity
+XLK,Technology Select Sector SPDR Fund,Equity
+XT,iShares Exponential Technologies ETF,Equity

@@ -1,0 +1,188 @@
+      <section class="chapter" id="timing" aria-labelledby="timing-heading">
+        <div class="chapter-heading"><span class="chapter-index">04</span><h2 id="timing-heading">Rebalance timing</h2></div>
+        <p><strong>Why quarterly instead of monthly?</strong> When tested monthly inside the optimizer, annual turnover jumps to <strong>369%/yr</strong> versus <strong>225%/yr</strong> quarterly (+144 pp/yr of extra trading) for virtually the same net return before taxes and slippage. Fixing a <strong>quarterly</strong> cadence keeps transaction drag under control.</p>
+        <p><strong>Isolating the pure calendar effect first:</strong> Testing rebalance months and trading days directly inside the optimizer conflates calendar seasonality with model-specific weight shifts (such as Bayes-Stein and Ledoit-Wolf shrinkage). To pick the quarter and trade day cleanly without overfitting the optimizer, we first run an <strong>optimizer-agnostic 1/N equal-weight test</strong> across all eligible ETFs over 10 years (2017–2026) and 20 years (2006–2026), and then apply the chosen rule to our 3-tier optimizer.</p>
+        <div id="study-timing-insight" class="study-insight"></div>
+        <div class="study-figures-2">
+          <figure class="study-figure"><svg id="study-cadence-chart" viewBox="0 0 360 205" role="img" aria-label="Pure 1/N equal-weight quarterly schedules versus monthly CAGR and turnover"></svg><figcaption><strong>Pure 1/N test (no optimizer, 10y):</strong> Quarterly phases vs. monthly (Day 15). Bars show CAGR; labels show turnover.</figcaption></figure>
+          <figure class="study-figure"><svg id="study-execday-chart" viewBox="0 0 360 205" role="img" aria-label="Pure 1/N equal-weight CAGR across all 21 trading days of the month over 10y and 20y"></svg><figcaption><strong>Pure 1/N test (no optimizer, D1 to D21):</strong> 10y (solid) and 20y (dashed) equal-weight CAGR by execution day.</figcaption></figure>
+        </div>
+        <div class="method" id="timing-tables">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-calendar-clock"></use></svg>Pure calendar test &amp; optimizer confirmation</h3>
+          <h4>1. Pure 1/N calendar test (no optimizer, 10y &amp; 20y)</h4>
+          <div id="study-pure-phase-table" class="study-table-wrap"></div>
+          <div id="study-pure-day-table" class="study-table-wrap"></div>
+          <h4>2. Applied to the 3-tier optimizer (confirmation)</h4>
+          <div id="study-cadence-table" class="study-table-wrap"></div>
+          <div id="study-execday-table" class="study-table-wrap"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="results" aria-labelledby="results-heading">
+        <div class="chapter-heading"><span class="chapter-index">05</span><h2 id="results-heading">Frontiers and validation</h2></div>
+        <p>Using the Feb/May/Aug/Nov Day 15 calendar from <a href="#timing">Section 04</a>, this chapter tests whether the 3-tier optimizer holds up after costs. We first inspect how DEA selects the core portfolio across three risk frontiers, then verify out-of-sample results in 46-month and 10-year walk-forward tests and 60,000 paired Monte Carlo paths.</p>
+        <div id="study-kpis" class="study-kpis"></div>
+        <div class="method" id="risk-frontiers">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-chart-no-axes-combined"></use></svg>Three growth–risk frontiers (Tier 1: 20-year core)</h3>
+          <p>Each dot is a feasible 20-year portfolio obeying all 13 policy caps, zoomed to the high-Sharpe region. The line marks the highest compound growth at each risk level. Because <strong>Selected (DEA)</strong> (diamond) sits right next to <strong>Max Sharpe</strong> (ring) on all three curves, it captures top growth without taking extra tail or drawdown risk.</p>
+          <div class="study-figures" id="study-frontiers"></div>
+        </div>
+
+        <div class="method" id="dea-explorer">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg>DEA candidate screening</h3>
+          <p id="study-selected" class="study-insight" aria-live="polite"></p>
+          <div class="study-controls">
+            <fieldset><legend>Risk inputs</legend><label><input type="checkbox" data-risk="1" checked> Volatility</label><label><input type="checkbox" data-risk="2" checked> Expected shortfall</label><label><input type="checkbox" data-risk="3" checked> Drawdown risk</label></fieldset>
+            <label for="study-floor">Sharpe floor <output id="study-floor-label">90%</output><input id="study-floor" type="range" min="50" max="100" value="90"></label>
+            <label for="study-candidate-filter">Candidates<select id="study-candidate-filter"><option value="all">All</option><option value="pass">Meet Sharpe floor</option><option value="dea">DEA efficient</option><option value="short">With short positions</option></select></label>
+            <label for="study-candidate-sort">Sort by<select id="study-candidate-sort"><option value="dea" selected>DEA score</option><option value="growth">Compound growth</option><option value="sharpe">Sharpe</option><option value="risk">Volatility</option></select></label>
+          </div>
+          <p id="study-point" class="note" aria-live="polite">Select any portfolio ID below to inspect its ETF weights.</p>
+          <div class="study-table-wrap"><table aria-label="Candidate portfolio metrics sorted by DEA score"><thead><tr id="study-candidate-head"><th>Portfolio</th><th data-sort="growth">Growth</th><th data-sort="risk">Volatility</th><th>Shortfall</th><th>Drawdown risk</th><th data-sort="sharpe">Sharpe</th><th data-sort="dea" class="study-sort-col">DEA ↓</th><th>Short</th></tr></thead><tbody id="study-candidate-table"></tbody></table></div>
+          <div class="study-paging"><button type="button" id="study-candidate-prev">Previous</button><span id="study-candidate-page"></span><button type="button" id="study-candidate-next">Next</button></div>
+        </div>
+
+        <div class="method" id="historical-backtest">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>Walk-forward backtest</h3>
+          <ol class="study-flow"><li><b>Estimate</b> Fit all three tiers (70% 20y, 25% 5y, 5% 2y) using past returns and public filings.</li><li><b>Rebalance</b> Review quarterly (Feb, May, Aug, Nov) and trade on Day 15 if weights pass the ±3% band or a policy cap.</li><li><b>Measure</b> Track daily USD prices minus 10 bps trade and 2%/yr borrow costs.</li></ol>
+
+          <h4>1. Strict SEC audit (46 months, 2023–2026)</h4>
+          <div id="study-backtest-summary" class="study-insight"></div>
+          <figure class="study-figure"><svg id="study-wealth" viewBox="0 0 720 320" role="img" aria-label="Out-of-sample cumulative wealth for Selected DEA, Max Sharpe, SPY, VT, and BOVA11"></svg><figcaption>Growth of $1 in USD over the 46-month SEC audit (Feb/May/Aug/Nov, Day 15).</figcaption></figure>
+          <div id="study-benchmark-table" class="study-table-wrap"></div>
+
+          <h4>2. Extended 10-year test (2017–2026, includes 2018, 2020 &amp; 2022)</h4>
+          <div id="study-backtest-ext-summary" class="study-insight"></div>
+          <figure class="study-figure"><svg id="study-wealth-ext" viewBox="0 0 720 320" role="img" aria-label="Ten-year extended walk-forward cumulative wealth"></svg><figcaption>Growth of $1 in USD over 10 years. Prices and volume stay point-in-time; holdings before Aug 2022 use the earliest SEC filing as a proxy.</figcaption></figure>
+          <div id="study-benchmark-ext-table" class="study-table-wrap"></div>
+        </div>
+
+        <div class="method" id="monte-carlo">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-dices"></use></svg>Monte Carlo scenarios</h3>
+          <p>Simulates 60,000 future paths by drawing random 6-month blocks from past returns. <strong>Extended 10y (2017–2026)</strong> includes the 2020 crash and 2022 bear market (more realistic). <strong>Strict SEC 46m (2023–2026)</strong> samples only the recent bull-market audit window.</p>
+          <p id="study-mc-compare" class="study-insight"></p>
+          <div class="study-controls">
+            <label for="study-mc-sample">Return sample<select id="study-mc-sample"><option value="extended" selected>Extended 10y (full cycle: 2017–2026)</option><option value="strict">Strict SEC 46m (recent bull: 2023–2026)</option></select></label>
+            <label for="study-mc-horizon">Horizon<select id="study-mc-horizon"><option value="12">1 year</option><option value="36">3 years</option><option value="60">5 years</option><option value="120" selected>10 years</option></select></label>
+            <span id="study-mc-paths"></span>
+          </div>
+          <figure class="study-figure"><svg id="study-mc-dist" viewBox="0 0 720 330" role="img" aria-label="Monte Carlo ending wealth probability distributions for each portfolio"></svg><figcaption>Empirical ending-wealth distributions of US$1 across 60,000 paired paths. Dashed vertical line = $1.00 break-even (area to the left is a loss); solid ticks = median outcome.</figcaption></figure>
+          <div id="study-mc-table" class="study-table-wrap"></div>
+        </div>
+      </section>
+
+      <section class="chapter" id="recommendation" aria-labelledby="recommendation-heading">
+        <div class="chapter-heading"><span class="chapter-index">06</span><h2 id="recommendation-heading">Recommendation</h2></div>
+
+        <div class="method" id="recommended-portfolio">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-pie-chart"></use></svg>Recommended portfolio allocation</h3>
+          <p id="study-recommendation" class="study-insight"></p>
+          <div id="study-allocation-mix" class="study-kpis"></div>
+
+        <figure class="study-figure" id="allocation-visual"><svg id="study-weights-chart" viewBox="0 0 720 440" role="img" aria-label="Consolidated ETF weights stacked by maturity tier"></svg><figcaption>Consolidated ETF weights stacked by maturity tier (Tier 1 Structural, Tier 2 Trends, Tier 3 Recent).</figcaption></figure>
+
+          <h4>Allocation by maturity tier (70%, 25%, 5%)</h4>
+          <div id="study-tiers" class="study-table-wrap"></div>
+          <h4>Complete consolidated global portfolio</h4>
+          <div id="study-weights" class="study-table-wrap"></div>
+          <h4>Underlying exposures vs. policy caps</h4>
+          <p id="study-limits" class="note"></p>
+          <div id="study-exposure" class="study-grid study-exposure"></div>
+        </div>
+
+        <div class="method" id="recent-events">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-activity"></use></svg>Recent market events (Q4 2026)</h3>
+          <p id="study-recent-summary" class="study-insight"></p>
+          <p id="study-recent-drivers" class="note"></p>
+          <figure class="study-figure"><svg id="study-recent-chart" viewBox="0 0 720 170" role="img" aria-label="Q4 2026 return and drawdown comparison"></svg><figcaption>Q4 2026 realized USD return vs. worst intra-quarter drawdown (Sep 30 to Dec 4, 2026).</figcaption></figure>
+          <div id="study-recent-table" class="study-table-wrap"></div>
+        </div>
+
+        <div class="method" id="management-recommendation">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-briefcase"></use></svg>Management recommendation</h3>
+          <p class="study-insight">Decision: postpone a commercial fund launch and run a 12-month paper trial first. Startup ($50k–$100k) and operating (~$120k/yr) costs make a 2%/20% fee uncompetitive on ETFs, while the portfolio already works well for personal long-term wealth in BRL.</p>
+          <div class="study-mgmt-grid">
+            <article>
+              <h4>1. Start a firm now?</h4>
+              <p><strong>No. Paper-trade for 12 months first</strong> to confirm live fills, tax drag, and Day-15 timing before risking $50k–$100k in startup capital.</p>
+            </article>
+            <article>
+              <h4>2. My role</h4>
+              <p><strong>Quant Researcher / Portfolio Architect.</strong> Focus on data pipelines, policy rules, and backtesting; partner with an existing platform instead of solo CEO.</p>
+            </article>
+            <article>
+              <h4>3. Fee alignment</h4>
+              <p><strong>Reject 2% / 20%.</strong> The recommended ETFs already cost 0.41% a year on a weighted basis (0.08% to 1.50%); only a low-cost wrapper (≤0.35%) at ≥$50M scale serves clients fairly.</p>
+            </article>
+            <article>
+              <h4>4. Invest personally?</h4>
+              <p><strong>Yes, after paper testing.</strong> Fits a BRL-spending investor seeking global compounding with strict ≤50% country/FX caps and half of BOVA11's drawdowns.</p>
+            </article>
+          </div>
+          <div class="study-table-wrap">
+            <table aria-label="Fund fee structures and breakeven AUM">
+              <thead><tr><th>Model</th><th>Fees</th><th>Rev @ $10M</th><th>Rev @ $50M</th><th>Breakeven AUM</th><th class="study-wrap">Takeaway</th></tr></thead>
+              <tbody>
+                <tr><td>Hedge fund (2 &amp; 20)</td><td>2.0% + 20% &gt; SPY</td><td>$200k</td><td>$1.00M</td><td>~$8M–$10M</td><td class="study-wrap">Too expensive: 2% drag erodes ETF returns.</td></tr>
+                <tr><td>Low-fee ETF / RIA</td><td>0.30% mgmt</td><td>$30k</td><td>$150k</td><td>~$50M–$60M</td><td class="study-wrap">Client-aligned, but needs institutional scale.</td></tr>
+                <tr><td>Personal / paper trial</td><td>0% external fee</td><td>N/A</td><td>N/A</td><td>Immediate</td><td class="study-wrap">Best path now: verify live execution first.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="chapter" id="etf-appendix" aria-labelledby="appendix-heading">
+        <details class="appendix-toggle">
+          <summary><div class="chapter-heading"><span class="chapter-index">A</span><h2 id="appendix-heading">ETF research universe</h2><svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></div></summary>
+          <p id="study-catalog-summary"></p>
+          <div class="study-controls">
+            <label for="study-catalog-search">Search ETFs<input id="study-catalog-search" type="search" placeholder="Ticker, exchange or name"></label>
+            <label for="study-catalog-class">Asset class<select id="study-catalog-class"><option value="all">All</option></select></label>
+            <label for="study-catalog-broker">Broker evidence<select id="study-catalog-broker"><option value="all">All</option><option value="Avenue">Avenue</option><option value="Revolut">Revolut</option></select></label>
+            <label for="study-catalog-coverage">Coverage<select id="study-catalog-coverage"><option value="all">All</option><option value="eligible">Current price screen + positions</option><option value="public">Public SEC filing dates</option><option value="missing">Holdings missing</option></select></label>
+          </div>
+          <div class="study-table-wrap"><table aria-label="ETF candidates, fees, liquidity, coverage and broker listing"><thead><tr><th>ETF</th><th>Exchange, currency</th><th>Annual fee</th><th>6m trading value</th><th>Holdings</th><th>Broker listing</th></tr></thead><tbody id="study-catalog-table"></tbody></table></div>
+          <div class="study-paging"><button type="button" id="study-catalog-prev">Previous</button><span id="study-catalog-page"></span><button type="button" id="study-catalog-next">Next</button></div>
+          <p class="note">Bars show median daily USD volume on a log scale. Broker tags show listings seen in Avenue or Revolut screenshots.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="repo-appendix" aria-labelledby="repo-heading">
+        <details class="appendix-toggle">
+          <summary><div class="chapter-heading"><span class="chapter-index">B</span><h2 id="repo-heading">Repository structure</h2><svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></div></summary>
+          <p>Folders follow the exact order of the study, from raw data ingestion to final deliverables.</p>
+          <pre class="repo-tree" aria-label="Git repository tree"><span class="rt-dir">msds-451-module-10/</span>
+├── README.md                          <span class="rt-note"># Project overview, reproduction steps, GenAI log</span>
+├── <span class="rt-dir">00_shared/</span>
+│   ├── <span class="rt-dir">pipeline/</span>                      <span class="rt-note"># SEC/CVM/Yahoo collectors, GICS map, study runner</span>
+│   ├── <span class="rt-dir">data/</span>                          <span class="rt-note"># Cleaned USD prices, reference rates, catalog, provenance</span>
+│   ├── <span class="rt-dir">figures/</span>                       <span class="rt-note"># Static 2x PNG charts (01 to 07)</span>
+│   └── <span class="rt-dir">resources/</span>                     <span class="rt-note"># Assignment brief and GenAI usage log</span>
+├── <span class="rt-dir">01_mandate/</span>                        <span class="rt-note"># Household blocks (Reserve, Protection, Growth)</span>
+├── <span class="rt-dir">02_investment_policy/</span>              <span class="rt-note"># Eligibility screens and 13 look-through policy caps</span>
+├── <span class="rt-dir">03_portfolio_construction/</span>
+│   ├── portfolio_math.py              <span class="rt-note"># Bayes-Stein, Ledoit-Wolf, HiGHS/SLSQP, ES95, CED90, DEA</span>
+│   ├── portfolio-candidates.csv       <span class="rt-note"># Generated feasible candidates (Tier 1)</span>
+│   └── current-results.json           <span class="rt-note"># Tier weights, consolidated ETFs, exposure checks</span>
+├── <span class="rt-dir">04_portfolio_operation/</span>
+│   ├── cost-inputs.csv                <span class="rt-note"># Research cost assumptions (10 bps / 2%) and broker fees</span>
+│   ├── rebalance_day_study.py         <span class="rt-note"># Pure calendar and intra-month execution day study</span>
+│   └── rebalance-*.csv                <span class="rt-note"># Cadence and trading-day study outputs</span>
+├── <span class="rt-dir">05_validation/</span>
+│   ├── validation.py                  <span class="rt-note"># Walk-forward engine and 60k paired Monte Carlo simulator</span>
+│   ├── <span class="rt-dir">01_backtest/</span>                   <span class="rt-note"># 46m strict SEC and 10y extended returns + decision log</span>
+│   ├── <span class="rt-dir">02_monte_carlo/</span>                <span class="rt-note"># 60,000-path scenarios (46m and 10y samples)</span>
+│   └── <span class="rt-dir">03_results/</span>                    <span class="rt-note"># study-summary.txt and validation-results.json</span>
+├── <span class="rt-dir">06_report/</span>
+│   ├── Loli-MSDS451-Final-Term-Project.html  <span class="rt-note"># Standalone interactive prospectus</span>
+│   ├── Loli-MSDS451-Final-Term-Project.pdf   <span class="rt-note"># Print-ready PDF prospectus</span>
+│   └── build_report.py / export_static_artifacts.py
+├── <span class="rt-dir">07_presentation/</span>
+│   └── Loli-MSDS451-Final-Presentation.html  <span class="rt-note"># 12-slide deck with speaker notes</span>
+└── <span class="rt-dir">08_video/</span>
+    └── Loli-MSDS451-Final-Presentation.mp4   <span class="rt-note"># Recorded presentation, about 6 minutes</span></pre>
+          <p class="note">Full setup and reproduction steps are documented in <code>README.md</code>.</p>
+        </details>
+      </section>

@@ -1,0 +1,135 @@
+broker,ticker,listing,display_currency,observed_on,access_evidence,short_access
+Avenue,ACWD,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,CSPX,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,DGRA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,EIMI,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,EMUU,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,EMVL,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,EMXC,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,FMUL,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IEFA,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IEMG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IJH,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IJPA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IJPD,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,ISFD,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IUVL,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IVV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IWDA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IWF,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,IWVL,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,MEUS,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,QQQ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,QQQM,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,R2US,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,SAEM,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,SCHD,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,SPY,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,SPYM,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VAPU,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VEA,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VFEA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VGT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VHYA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VIG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VJPA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VOO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VTI,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VTV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VUAA,London,USD,2026-12-06,buy_button_observed,unverified
+Avenue,VUG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VWCG,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VWO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VWRA,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,VXUS,United States,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,XDEW,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,XEOU,London,USD,2026-12-06,listed_in_user_app,unverified
+Avenue,XLK,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,AAXJ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ACWI,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,AGG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ARKF,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ARKG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ARKK,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ARKQ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ARKW,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BBH,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BND,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BNDX,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BOND,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BOTZ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BUG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,BWX,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,CLOU,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,CQQQ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,DRIV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,DVY,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,DVYE,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,EIDO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,EMB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,EMLC,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ESGD,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ESGU,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ESGV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ESPO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,EWN,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,FINX,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,FLOT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,FLTR,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,FTEC,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,GDX,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,GDXJ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,GLD,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,GOVT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,GRNB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,HYEM,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IBB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IBUY,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ICLN,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IEF,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IEFA,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IGSB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IGV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IHAK,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IHI,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ITA,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,ITB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IVLU,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IVV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IXG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IXJ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IXUS,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,IYT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,KBE,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,KWEB,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,LIT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,MCHI,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,MOAT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,MOO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,MORT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,PHO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,PPH,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,QQQ,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,REM,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,SGOL,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,SLV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,SMH,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,SPY,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,THD,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,TLT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VBK,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VBR,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VEA,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VGK,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VIS,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VOO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VOT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VPL,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VT,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VTI,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VTV,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VUG,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VWO,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,VYM,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,XLF,United States,USD,2026-12-06,listed_in_user_app,unverified
+Revolut,XT,United States,USD,2026-12-06,listed_in_user_app,unverified

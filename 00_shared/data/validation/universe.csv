@@ -1,0 +1,290 @@
+ticker,symbol,listing,domicile,quote_currency,asset_class,metadata_source,name,isin,roster_origin,exposure_group,region,sleeve
+0050,0050.TW,Taiwan,Taiwan,TWD,Equity,https://www.yuantafunds.com/myfund/information/1066?tab=4,FTSE TWSE Taiwan 50 Index,TW0000050004,expansion,,,
+1306,1306.T,Tokyo,Japan,JPY,Equity,https://nextfunds.jp/lineup/1306/,TOPIX Total Return,JP3027630007,expansion,,,
+2800,2800.HK,Hong Kong,Hong Kong,HKD,Equity,https://www.trahk.com.hk/en-hk/trahk-fund/fund-information/?FundClass=NA&FundUnit=NA,Hang Seng Index,HK2800008867,expansion,,,
+2821,2821.HK,Hong Kong,Singapore,USD,Fixed income,https://www.ssga.com/sg/en/institutional/etfs/abf-pan-asia-bond-index-fund-2821-hk,iBoxx ABF Pan-Asia Index,SG9999002026,expansion,,,
+AAXJ,AAXJ,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI All Country Asia ex Japan ETF,,broker,,,
+ACWD,ACWD.L,London,,USD,Equity,Broker listing observed in user app,State Street SPDR MSCI All Country World UCITS ETF,,broker,,,
+ACWI,ACWI,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI ACWI ETF,,broker,,,
+ACWI11,ACWI11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Trend, broad global equity",,checkpoint,world_acwi,World,"Foreign, in reais"
+ACWX,ACWX,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares MSCI ACWI ex U.S. ETF,,checkpoint,international,World ex-US,International
+AGG,AGG,United States,United States,USD,Fixed income,Broker listing observed in user app,iShares Core U.S. Aggregate Bond ETF,,broker,,,
+AGGU,AGGU.L,London,Ireland,USD,Fixed income,https://www.ishares.com/uk/individual/en/products/291772/ishares-core-global-aggregate-bond-ucits-etf-aggu-hedged,Bloomberg Global Aggregate Bond Index (USD hedged share class),IE00BZ043R46,expansion,,,
+ARGT,ARGT,United States,United States,USD,Equity,Major-country equity market ETF expansion,Global X MSCI Argentina ETF,,checkpoint,country_argentina,Argentina,Country
+ARKB,ARKB,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,ARK 21Shares Bitcoin ETF,,checkpoint,bitcoin_spot,Global,Bitcoin spot
+ARKF,ARKF,United States,United States,USD,Equity,Broker listing observed in user app,ARK Fintech Innovation ETF,,broker,,,
+ARKG,ARKG,United States,United States,USD,Equity,Broker listing observed in user app,ARK Genomic Revolution ETF,,broker,,,
+ARKK,ARKK,United States,United States,USD,Equity,Broker listing observed in user app,ARK Innovation ETF,,broker,,,
+ARKQ,ARKQ,United States,United States,USD,Equity,Broker listing observed in user app,ARK Autonomous Technology & Robotics ETF,,broker,,,
+ARKW,ARKW,United States,United States,USD,Equity,Broker listing observed in user app,ARK Next Generation Internet ETF,,broker,,,
+AUVP11,AUVP11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Teva Ações Fundamentos. History from September 2025,,checkpoint,br_quality,Brazil,Quality
+AVDV,AVDV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Avantis International Small Cap Value ETF,,checkpoint,small-cap_value,Developed ex-US,Small-cap value
+AVEM,AVEM,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Avantis Emerging Markets Equity ETF,,checkpoint,factor_core,Emerging markets,Factor core
+AVLV,AVLV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Avantis U.S. Large Cap Value ETF,,checkpoint,value,United States,Value
+AVUV,AVUV,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Avantis U.S. Small Cap Value,,checkpoint,us_small_value,United States,Small-cap value
+AVWS,AVWS.DE,Xetra,Ireland,EUR,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Avantis Global Small Cap Value, accumulating. Xetra line. History from September 2024",,checkpoint,world_small_value,World,Small-cap value
+BBH,BBH,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Biotech ETF,,broker,,,
+BBOV11,BBOV11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,BB Ibovespa,,checkpoint,br_ibovespa,Brazil,Broad market
+BBSD11,BBSD11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,BB S&P Dividendos Brasil,,checkpoint,br_dividend,Brazil,Dividend
+BEST11,BEST11.SA,B3,Brazil,BRL,Equity,https://www.investoetf.com/como-investir/,Investo MarketVector Brazil BESST Quality,,checkpoint,br_quality,Brazil,Quality
+BIL,BIL,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,SPDR Bloomberg 1-3 Month T-Bill ETF,,checkpoint,t-bills,United States,T-Bills
+BITB,BITB,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,Bitwise Bitcoin ETF,,checkpoint,bitcoin_spot,Global,Bitcoin spot
+BITO,BITO,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,ProShares Bitcoin ETF,,checkpoint,bitcoin_futures,Global,Bitcoin futures
+BND,BND,United States,United States,USD,Fixed income,Broker listing observed in user app,Vanguard Total Bond Market ETF,,broker,,,
+BNDX,BNDX,United States,United States,USD,Fixed income,Broker listing observed in user app,Vanguard Total International Bond ETF,,broker,,,
+BOND,BOND,United States,United States,USD,Fixed income,Broker listing observed in user app,PIMCO Active Bond Exchange-Traded Fund,,broker,,,
+BOTZ,BOTZ,United States,United States,USD,Equity,Broker listing observed in user app,Global X Robotics & Artificial Intelligence ETF,,broker,,,
+BOVA11,BOVA11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Ibovespa,,checkpoint,br_ibovespa,Brazil,Broad market
+BOVV11,BOVV11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,IT Now Ibovespa,,checkpoint,br_ibovespa,Brazil,Broad market
+BRAX11,BRAX11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares IBrX-100,,checkpoint,br_ibrx100,Brazil,Broad market
+BUG,BUG,United States,United States,USD,Equity,Broker listing observed in user app,Global X Cybersecurity ETF,,broker,,,
+BWX,BWX,United States,United States,USD,Fixed income,Broker listing observed in user app,SPDR Bloomberg International Treasury Bond ETF,,broker,,,
+CLOU,CLOU,United States,United States,USD,Equity,Broker listing observed in user app,Global X Cloud Computing ETF,,broker,,,
+CNDX,CNDX.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Nasdaq-100, accumulating",,checkpoint,us_nasdaq100,United States,Broad market
+COLO,COLO,United States,United States,USD,Equity,Major-country equity market ETF expansion,Global X MSCI Colombia ETF,,checkpoint,country_colombia,Colombia,Country
+COPX,COPX,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Global X Copper Miners ETF,,checkpoint,copper_miners,World,Copper miners
+COWZ,COWZ,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Pacer US Cash Cows 100 ETF,,checkpoint,cash_flow_factor,United States,Cash flow factor
+CQQQ,CQQQ,United States,United States,USD,Equity,Broker listing observed in user app,Invesco China Technology ETF,,broker,,,
+CSPX,CSPX.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Core S&P 500, accumulating",,checkpoint,us_sp500,United States,Broad market
+DFAC,DFAC,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Dimensional U.S. Core Equity 2 ETF,,checkpoint,factor_core,United States,Factor core
+DFAE,DFAE,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Dimensional Emerging Core Equity Market ETF,,checkpoint,factor_core,Emerging markets,Factor core
+DFAI,DFAI,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Dimensional International Core Equity Market ETF,,checkpoint,factor_core,Developed ex-US,Factor core
+DFIV,DFIV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Dimensional International Value ETF,,checkpoint,value,Developed ex-US,Value
+DFSV,DFSV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Dimensional US Small Cap Value ETF,,checkpoint,small-cap_value,United States,Small-cap value
+DGRA,DGRA.L,London,,USD,Equity,Broker listing observed in user app,WisdomTree US Quality Dividend Growth UCITS ETF,,broker,,,
+DGRO,DGRO,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Core Dividend Growth,,checkpoint,us_dividend_growth,United States,Dividend
+DIA,DIA,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,SPDR Dow Jones Industrial Average ETF Trust,,checkpoint,broad_market,United States,Broad market
+DIVO11,DIVO11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,IT Now IDIV,,checkpoint,br_dividend,Brazil,Dividend
+DRIV,DRIV,United States,United States,USD,Equity,Broker listing observed in user app,Global X Autonomous & Electric Vehicles ETF,,broker,,,
+DVY,DVY,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Select Dividend,,checkpoint,us_dividend_growth,United States,Dividend
+DVYE,DVYE,United States,United States,USD,Equity,Broker listing observed in user app,iShares Emerging Markets Dividend ETF,,broker,,,
+ECH,ECH,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Chile ETF,,checkpoint,country_chile,Chile,Country
+EDEN,EDEN,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Denmark ETF,,checkpoint,country_denmark,Denmark,Country
+EEM,EEM,United States,United States,USD,Equity,Checkpoint C research-inputs,iShares MSCI Emerging Markets ETF,,checkpoint,,Emerging markets,
+EEMV,EEMV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares MSCI Emerging Markets Min Vol Factor ETF,,checkpoint,minimum_volatility,Emerging markets,Minimum volatility
+EFA,EFA,United States,United States,USD,Equity,Checkpoint C research-inputs,iShares MSCI EAFE ETF,,checkpoint,,Developed markets ex US and Canada,
+EFAV,EFAV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares MSCI EAFE Min Vol Factor ETF,,checkpoint,minimum_volatility,Developed ex-US,Minimum volatility
+EFNL,EFNL,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Finland ETF,,checkpoint,country_finland,Finland,Country
+EIDO,EIDO,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI Indonesia ETF,,broker,,,
+EIMI,EIMI.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Core MSCI Emerging Markets IMI, accumulating",,checkpoint,emerging,Emerging markets,Broad market
+EIRL,EIRL,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Ireland ETF,,checkpoint,country_ireland,Ireland,Country
+EIS,EIS,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Israel ETF,,checkpoint,country_israel,Israel,Country
+EMB,EMB,United States,United States,USD,Fixed income,Broker listing observed in user app,iShares J.P. Morgan USD Emerging Markets Bond ETF,,broker,,,
+EMLC,EMLC,United States,United States,USD,Fixed income,Broker listing observed in user app,VanEck J.P. Morgan EM Local Currency Bond ETF,,broker,,,
+EMUU,EMUU.L,London,,USD,Equity,Broker listing observed in user app,iShares MSCI EMU USD Hedged UCITS ETF,,broker,,,
+EMVL,EMVL.L,London,,USD,Equity,Broker listing observed in user app,iShares Edge MSCI Emerging Markets Value Factor UCITS ETF,,broker,,,
+EMXC,EMXC.L,London,,USD,Equity,Broker listing observed in user app,Amundi MSCI Emerging Ex China UCITS ETF,,broker,,,
+ENOR,ENOR,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Norway ETF,,checkpoint,country_norway,Norway,Country
+ENZL,ENZL,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI New Zealand ETF,,checkpoint,country_new_zealand,New Zealand,Country
+EPHE,EPHE,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Philippines ETF,,checkpoint,country_philippines,Philippines,Country
+EPOL,EPOL,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Poland ETF,,checkpoint,country_poland,Poland,Country
+EPU,EPU,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Peru and Global Exposure ETF,,checkpoint,country_peru,Peru,Country
+ES3,ES3.SI,Singapore,Singapore,SGD,Equity,https://www.ssga.com/sg/en/individual/etfs/state-street-spdr-straits-times-index-etf-es3,Straits Times Index,SG1W45939194,expansion,,,
+ESGD,ESGD,United States,United States,USD,Equity,Broker listing observed in user app,iShares ESG Aware MSCI EAFE ETF,,broker,,,
+ESGU,ESGU,United States,United States,USD,Equity,Broker listing observed in user app,iShares ESG Aware MSCI USA ETF,,broker,,,
+ESGV,ESGV,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard ESG U.S. Stock ETF,,broker,,,
+ESPO,ESPO,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Video Gaming and eSports ETF,,broker,,,
+ETHA,ETHA,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,iShares Ethereum Trust ETF,,checkpoint,ethereum_spot,Global,Ethereum spot
+EWA,EWA,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Australia ETF,,checkpoint,country_australia,Australia,Country
+EWC,EWC,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Canada ETF,,checkpoint,country_canada,Canada,Country
+EWD,EWD,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Sweden ETF,,checkpoint,country_sweden,Sweden,Country
+EWG,EWG,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Germany ETF,,checkpoint,country_germany,Germany,Country
+EWH,EWH,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Hong Kong ETF,,checkpoint,country_hong_kong,Hong Kong,Country
+EWI,EWI,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Italy ETF,,checkpoint,country_italy,Italy,Country
+EWJ,EWJ,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Japan ETF,,checkpoint,country_japan,Japan,Country
+EWK,EWK,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Belgium ETF,,checkpoint,country_belgium,Belgium,Country
+EWL,EWL,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Switzerland ETF,,checkpoint,country_switzerland,Switzerland,Country
+EWM,EWM,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Malaysia ETF,,checkpoint,country_malaysia,Malaysia,Country
+EWN,EWN,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI Netherlands ETF,,broker,,,
+EWO,EWO,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Austria ETF,,checkpoint,country_austria,Austria,Country
+EWP,EWP,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Spain ETF,,checkpoint,country_spain,Spain,Country
+EWQ,EWQ,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI France ETF,,checkpoint,country_france,France,Country
+EWS,EWS,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Singapore ETF,,checkpoint,country_singapore,Singapore,Country
+EWT,EWT,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Taiwan ETF,,checkpoint,country_taiwan,Taiwan,Country
+EWU,EWU,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI United Kingdom ETF,,checkpoint,country_united_kingdom,United Kingdom,Country
+EWW,EWW,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Mexico ETF,,checkpoint,country_mexico,Mexico,Country
+EWY,EWY,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI South Korea ETF,,checkpoint,country_south_korea,South Korea,Country
+EWZ,EWZ,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Brazil ETF,,checkpoint,country_brazil,Brazil,Country
+EXUS,EXUS.DE,Xetra,Ireland,EUR,Equity,https://etf.dws.com/download/asset/7abc744c-aaf2-48f8-8e28-6384d2233cc8#page=1,MSCI World ex USA,IE0006WW1TQ4,expansion,,,
+EZA,EZA,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI South Africa ETF,,checkpoint,country_south_africa,South Africa,Country
+FBTC,FBTC,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,Fidelity Wise Origin Bitcoin Fund,,checkpoint,bitcoin_spot,Global,Bitcoin spot
+FETH,FETH,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,Fidelity Ethereum Fund,,checkpoint,ethereum_spot,Global,Ethereum spot
+FIND11,FIND11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,IT Now financials,,checkpoint,br_financials,Brazil,Sector
+FINX,FINX,United States,United States,USD,Equity,Broker listing observed in user app,Global X FinTech ETF,,broker,,,
+FLOT,FLOT,United States,United States,USD,Fixed income,Broker listing observed in user app,iShares Floating Rate Bond ETF,,broker,,,
+FLTR,FLTR,United States,United States,USD,Fixed income,Broker listing observed in user app,VanEck IG Floating Rate ETF,,broker,,,
+FMUL,FMUL.L,London,,USD,Equity,Broker listing observed in user app,iShares MSCI EMU USD Hedged UCITS ETF,,broker,,,
+FTEC,FTEC,United States,United States,USD,Equity,Broker listing observed in user app,Fidelity MSCI Information Technology Index ETF,,broker,,,
+FXI,FXI,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares China Large-Cap ETF,,checkpoint,country_china,China,Country
+GBTC,GBTC,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,Grayscale Bitcoin Trust ETF,,checkpoint,bitcoin_spot,Global,Bitcoin spot
+GDX,GDX,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Gold Miners ETF,,broker,,,
+GDXJ,GDXJ,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Junior Gold Miners ETF,,broker,,,
+GLD,GLD,United States,United States,USD,Gold,Checkpoint C resilience-defensive,SPDR Gold Shares,,checkpoint,,Global,
+GOVE11,GOVE11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"IGCT, corporate governance",,checkpoint,br_governance,Brazil,Quality
+GOVT,GOVT,United States,United States,USD,Fixed income,Broker listing observed in user app,iShares U.S. Treasury Bond ETF,,broker,,,
+GREK,GREK,United States,United States,USD,Equity,Major-country equity market ETF expansion,Global X MSCI Greece ETF,,checkpoint,country_greece,Greece,Country
+GRNB,GRNB,United States,United States,USD,Fixed income,Broker listing observed in user app,VanEck Green Bond ETF,,broker,,,
+GUNR,GUNR,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,FlexShares Global Upstream Natural Resources Index Fund,,checkpoint,natural_resources,World,Natural resources
+HYEM,HYEM,United States,United States,USD,Fixed income,Broker listing observed in user app,VanEck Emerging Markets High Yield Bond ETF,,broker,,,
+HYG,HYG,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares iBoxx $ High Yield Corporate Bond ETF,,checkpoint,high_yield,United States,High Yield
+IAU,IAU,United States,United States,USD,Gold,Institutional model portfolio & crypto ETF expansion,iShares Gold Trust,,checkpoint,gold,Global,Gold
+IBB,IBB,United States,United States,USD,Equity,Broker listing observed in user app,iShares Biotechnology ETF,,broker,,,
+IBIT,IBIT,United States,United States,USD,Crypto,Institutional model portfolio & crypto ETF expansion,iShares Bitcoin Trust ETF,,checkpoint,bitcoin_spot,Global,Bitcoin spot
+IBUY,IBUY,United States,United States,USD,Equity,Broker listing observed in user app,Amplify Online Retail ETF,,broker,,,
+ICLN,ICLN,United States,United States,USD,Equity,Broker listing observed in user app,iShares Global Clean Energy ETF,,broker,,,
+ICOW,ICOW,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Pacer Developed Markets International Cash Cows 100 ETF,,checkpoint,cash_flow_factor,Developed ex-US,Cash flow factor
+IEF,IEF,United States,United States,USD,Fixed income,Checkpoint C resilience-defensive,iShares 7-10 Year Treasury Bond ETF,,checkpoint,,United States,
+IEFA,IEFA,United States,United States,USD,Equity,Broker listing observed in user app,iShares Core MSCI EAFE ETF,,broker,,,
+IEMG,IEMG,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Core MSCI Emerging Markets,,checkpoint,emerging,Emerging markets,Emerging
+IGF,IGF,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares Global Infrastructure ETF,,checkpoint,infrastructure,World,Infrastructure
+IGSB,IGSB,United States,United States,USD,Fixed income,Broker listing observed in user app,iShares 1-5 Year Investment Grade Corporate Bond ETF,,broker,,,
+IGV,IGV,United States,United States,USD,Equity,Broker listing observed in user app,iShares Expanded Tech-Software Sector ETF,,broker,,,
+IHAK,IHAK,United States,United States,USD,Equity,Broker listing observed in user app,iShares Cybersecurity and Tech ETF,,broker,,,
+IHI,IHI,United States,United States,USD,Equity,Broker listing observed in user app,iShares U.S. Medical Devices ETF,,broker,,,
+IJH,IJH,United States,United States,USD,Equity,Broker listing observed in user app,iShares Core S&P Mid-Cap ETF,,broker,,,
+IJPA,IJPA.L,London,Ireland,USD,Equity,https://www.ishares.com/uk/professionals/en/products/251867/sjpa,MSCI Japan IMI,IE00B4L5YX21,expansion,,,
+IJPD,IJPD.L,London,,USD,Equity,Broker listing observed in user app,iShares MSCI Japan USD Hedged UCITS ETF,,broker,,,
+IJR,IJR,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares Core S&P Small-Cap ETF,,checkpoint,small_cap,United States,Small cap
+IMID,IMID.L,London,Ireland,USD,Equity,https://www.ssga.com/uk/en_gb/intermediary/etfs/state-street-spdr-msci-all-country-world-investable-market-ucits-etf-acc-spyi-gy,MSCI ACWI IMI,IE00B3YLTY66,expansion,,,
+INDA,INDA,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI India ETF,,checkpoint,country_india,India,Country
+ISAC,ISAC.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares MSCI ACWI, accumulating",,checkpoint,world_acwi,World,Broad market
+ISFD,ISFD.L,London,,USD,Equity,Broker listing observed in user app,iShares Core FTSE 100 USD Hedged UCITS ETF,,broker,,,
+ITA,ITA,United States,United States,USD,Equity,Broker listing observed in user app,iShares U.S. Aerospace & Defense ETF,,broker,,,
+ITB,ITB,United States,United States,USD,Equity,Broker listing observed in user app,iShares U.S. Home Construction ETF,,broker,,,
+ITOT,ITOT,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Core S&P Total U.S. Stock Market,,checkpoint,us_total,United States,Broad market
+IUVL,IUVL.L,London,,USD,Equity,Broker listing observed in user app,iShares Edge MSCI USA Value Factor UCITS ETF,,broker,,,
+IVLU,IVLU,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI Intl Value Factor ETF,,broker,,,
+IVV,IVV,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares Core S&P 500,,checkpoint,us_sp500,United States,Broad market
+IVVB11,IVVB11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,S&P 500,,checkpoint,us_sp500,United States,"Foreign, in reais"
+IWDA,IWDA.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Core MSCI World, accumulating",,checkpoint,developed_world,World,Broad market
+IWF,IWF,United States,United States,USD,Equity,Broker listing observed in user app,iShares Russell 1000 Growth ETF,,broker,,,
+IWM,IWM,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,iShares Russell 2000 ETF,,checkpoint,small_cap,United States,Small cap
+IWMO,IWMO.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Edge MSCI World Momentum Factor, accumulating",,checkpoint,world_momentum,World,Momentum
+IWQU,IWQU.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares Edge MSCI World Quality Factor, accumulating",,checkpoint,world_quality,World,Quality
+IWVL,IWVL.L,London,,USD,Equity,Broker listing observed in user app,iShares Edge MSCI World Value Factor UCITS ETF,,broker,,,
+IXG,IXG,United States,United States,USD,Equity,Broker listing observed in user app,iShares Global Financials ETF,,broker,,,
+IXJ,IXJ,United States,United States,USD,Equity,Broker listing observed in user app,iShares Global Healthcare ETF,,broker,,,
+IXUS,IXUS,United States,United States,USD,Equity,Broker listing observed in user app,iShares Core MSCI Total International Stock ETF,,broker,,,
+IYT,IYT,United States,United States,USD,Equity,Broker listing observed in user app,iShares U.S. Transportation ETF,,broker,,,
+JAAA,JAAA,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Janus Henderson AAA CLO ETF,,checkpoint,aaa_clo,United States,AAA CLO
+JEPI,JEPI,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,JPMorgan Equity Premium Income ETF,,checkpoint,equity_income,United States,Equity income
+JEPQ,JEPQ,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,JPMorgan Nasdaq Equity Premium Income ETF,,checkpoint,equity_income,United States,Equity income
+JNK,JNK,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,SPDR Bloomberg High Yield Bond ETF,,checkpoint,high_yield,United States,High Yield
+JPST,JPST,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,JPMorgan Ultra-Short Income ETF,,checkpoint,ultra-short,United States,Ultra-short
+JQUA,JQUA,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,JPMorgan U.S. Quality Factor,,checkpoint,us_quality,United States,Quality
+KBE,KBE,United States,United States,USD,Equity,Broker listing observed in user app,SPDR S&P Bank ETF,,broker,,,
+KSA,KSA,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Saudi Arabia ETF,,checkpoint,country_saudi_arabia,Saudi Arabia,Country
+KWEB,KWEB,United States,United States,USD,Equity,Broker listing observed in user app,KraneShares CSI China Internet ETF,,broker,,,
+LIT,LIT,United States,United States,USD,Equity,Broker listing observed in user app,Global X Lithium & Battery Tech ETF,,broker,,,
+LQD,LQD,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares iBoxx $ Investment Grade Corporate Bond ETF,,checkpoint,ig_corporate,United States,IG Corporate
+MBB,MBB,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares MBS ETF,,checkpoint,mbs,United States,MBS
+MCHI,MCHI,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI China ETF,,broker,,,
+MDY,MDY,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,SPDR S&P MidCap 400 ETF Trust,,checkpoint,mid_cap,United States,Mid cap
+MEUS,MEUS.L,London,,USD,Equity,Broker listing observed in user app,Amundi Core STOXX Europe 600 UCITS ETF,,broker,,,
+MOAT,MOAT,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Morningstar Wide Moat ETF,,broker,,,
+MOO,MOO,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Agribusiness ETF,,broker,,,
+MORT,MORT,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Mortgage REIT Income ETF,,broker,,,
+MTUM,MTUM,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares MSCI USA Momentum Factor,,checkpoint,us_momentum,United States,Momentum
+MUB,MUB,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares National Muni Bond ETF,,checkpoint,municipal,United States,Municipal
+NASD11,NASD11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Nasdaq-100,,checkpoint,us_nasdaq100,United States,"Foreign, in reais"
+NIFTYBEES,NIFTYBEES.NS,NSE India,India,INR,Equity,https://mf.nipponindiaim.com/FundsAndPerformance/Presentation/NipponIndia-ETF-Nifty-50-BeES-Sep-2026.pdf#page=67,Nifty 50 TRI,INF204KB14I2,expansion,,,
+PAVE,PAVE,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Global X U.S. Infrastructure Development ETF,,checkpoint,infrastructure,United States,Infrastructure
+PHO,PHO,United States,United States,USD,Equity,Broker listing observed in user app,Invesco Water Resources ETF,,broker,,,
+PIBB11,PIBB11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,IT Now IBrX-50,,checkpoint,br_ibrx50,Brazil,Broad market
+PPH,PPH,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Pharmaceutical ETF,,broker,,,
+QAT,QAT,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Qatar ETF,,checkpoint,country_qatar,Qatar,Country
+QQQ,QQQ,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Invesco QQQ, Nasdaq-100",,checkpoint,us_nasdaq100,United States,Broad market
+QQQM,QQQM,United States,United States,USD,Equity,Broker listing observed in user app,Invesco NASDAQ 100 ETF,,broker,,,
+QUAL,QUAL,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares MSCI USA Quality Factor,,checkpoint,us_quality,United States,Quality
+R2US,R2US.L,London,,USD,Equity,Broker listing observed in user app,State Street SPDR Russell 2000 US Small Cap UCITS ETF,,broker,,,
+REM,REM,United States,United States,USD,Equity,Broker listing observed in user app,iShares Mortgage Real Estate ETF,,broker,,,
+RSP,RSP,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Invesco S&P 500 Equal Weight ETF,,checkpoint,equal_weight,United States,Equal weight
+SAEM,SAEM.L,London,,USD,Equity,Broker listing observed in user app,iShares MSCI EM IMI Screened UCITS ETF,,broker,,,
+SCHA,SCHA,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab U.S. Small-Cap ETF,,checkpoint,small_cap,United States,Small cap
+SCHB,SCHB,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab U.S. Broad Market ETF,,checkpoint,broad_market,United States,Broad market
+SCHD,SCHD,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Schwab U.S. Dividend Equity,,checkpoint,us_dividend_growth,United States,Dividend
+SCHE,SCHE,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab Emerging Markets Equity ETF,,checkpoint,emerging,Emerging markets,Emerging
+SCHF,SCHF,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab International Equity ETF,,checkpoint,broad_market,Developed ex-US,Broad market
+SCHG,SCHG,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab U.S. Large-Cap Growth ETF,,checkpoint,growth,United States,Growth
+SCHH,SCHH,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab U.S. REIT ETF,,checkpoint,reits,United States,REITs
+SCHP,SCHP,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Schwab U.S. TIPS ETF,,checkpoint,inflation-linked,United States,Inflation-linked
+SCHV,SCHV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Schwab U.S. Large-Cap Value ETF,,checkpoint,value,United States,Value
+SGOL,SGOL,United States,United States,USD,Gold,Broker listing observed in user app,abrdn Physical Gold Shares ETF,,broker,,,
+SGOV,SGOV,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares 0-3 Month Treasury Bond ETF,,checkpoint,t-bills,United States,T-Bills
+SHY,SHY,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares 1-3 Year Treasury Bond ETF,,checkpoint,short_treasury,United States,Short Treasury
+SLV,SLV,United States,United States,USD,Silver,Broker listing observed in user app,iShares Silver Trust,,broker,,,
+SMAL11,SMAL11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Small caps, SMLL",,checkpoint,br_small,Brazil,Broad market
+SMH,SMH,United States,United States,USD,Equity,Broker listing observed in user app,VanEck Semiconductor ETF,,broker,,,
+SPHQ,SPHQ,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Invesco S&P 500 Quality,,checkpoint,us_quality,United States,Quality
+SPY,SPY,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,SPDR S&P 500,,checkpoint,us_sp500,United States,Broad market
+SPYM,SPYM,United States,United States,USD,Equity,Broker listing observed in user app,State Street SPDR Portfolio S&P 500 ETF,,broker,,,
+STIP,STIP,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares 0-5 Year TIPS Bond ETF,,checkpoint,inflation-linked,United States,Inflation-linked
+THD,THD,United States,United States,USD,Equity,Broker listing observed in user app,iShares MSCI Thailand ETF,,broker,,,
+TIP,TIP,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,iShares TIPS Bond ETF,,checkpoint,inflation-linked,United States,Inflation-linked
+TLT,TLT,United States,United States,USD,Fixed income,Checkpoint C resilience-defensive,iShares 20+ Year Treasury Bond ETF,,checkpoint,,United States,
+TUR,TUR,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI Turkey ETF,,checkpoint,country_turkey,Turkey,Country
+UAE,UAE,United States,United States,USD,Equity,Major-country equity market ETF expansion,iShares MSCI UAE ETF,,checkpoint,country_united_arab_emirates,United Arab Emirates,Country
+URA,URA,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Global X Uranium ETF,,checkpoint,uranium,World,Uranium
+USMV,USMV,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,iShares MSCI USA Min Vol Factor,,checkpoint,us_minvol,United States,Minimum volatility
+VAPU,VAPU.L,London,,USD,Equity,Broker listing observed in user app,Vanguard FTSE Developed Asia Pacific ex Japan UCITS ETF,,broker,,,
+VB,VB,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Small-Cap,,checkpoint,us_small,United States,Broad market
+VBK,VBK,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard Small-Cap Growth ETF,,broker,,,
+VBR,VBR,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Small-Cap Value,,checkpoint,us_small_value,United States,Small-cap value
+VCIT,VCIT,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Intermediate-Term Corporate Bond ETF,,checkpoint,ig_corporate,United States,IG Corporate
+VCLT,VCLT,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Long-Term Corporate Bond ETF,,checkpoint,long_ig_corporate,United States,Long IG Corporate
+VCSH,VCSH,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Short-Term Corporate Bond ETF,,checkpoint,short_ig_corporate,United States,Short IG Corporate
+VEA,VEA,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard FTSE Developed Markets,,checkpoint,developed_exus,Developed ex-US,International
+VFEA,VFEA.L,London,,USD,Equity,Broker listing observed in user app,Vanguard FTSE Emerging Markets UCITS ETF,,broker,,,
+VGIT,VGIT,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Intermediate-Term Treasury ETF,,checkpoint,intermediate_treasury,United States,Intermediate Treasury
+VGK,VGK,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard FTSE Europe ETF,,broker,,,
+VGSH,VGSH,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Short-Term Treasury ETF,,checkpoint,short_treasury,United States,Short Treasury
+VGT,VGT,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard Information Technology ETF,,broker,,,
+VHVE,VHVE.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard FTSE Developed World, accumulating",,checkpoint,developed_world,World,Broad market
+VHYA,VHYA.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard FTSE All-World High Dividend Yield, accumulating",,checkpoint,world_dividend,World,Dividend
+VHYL,VHYL.L,London,Ireland,GBP,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard FTSE All-World High Dividend Yield, distributing",,checkpoint,world_dividend,World,Dividend
+VIG,VIG,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Dividend Appreciation,,checkpoint,us_dividend_growth,United States,Dividend
+VIS,VIS,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard Industrials ETF,,broker,,,
+VJPA,VJPA.L,London,,USD,Equity,Broker listing observed in user app,Vanguard FTSE Japan UCITS ETF,,broker,,,
+VNM,VNM,United States,United States,USD,Equity,Major-country equity market ETF expansion,VanEck Vietnam ETF,,checkpoint,country_vietnam,Vietnam,Country
+VNQ,VNQ,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Vanguard Real Estate ETF,,checkpoint,reits,United States,REITs
+VNQI,VNQI,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Vanguard Global ex-U.S. Real Estate ETF,,checkpoint,reits,World ex-US,REITs
+VO,VO,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Vanguard Mid-Cap ETF,,checkpoint,mid_cap,United States,Mid cap
+VOO,VOO,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard S&P 500,,checkpoint,us_sp500,United States,Broad market
+VOOG,VOOG,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard S&P 500 Growth,,checkpoint,us_sp500_growth,United States,Growth
+VOT,VOT,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard Mid-Cap Growth ETF,,broker,,,
+VPL,VPL,United States,United States,USD,Equity,Broker listing observed in user app,Vanguard FTSE Pacific ETF,,broker,,,
+VT,VT,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard Total World, FTSE Global All Cap",,checkpoint,world_allcap,World,Broad market
+VTEB,VTEB,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Tax-Exempt Bond ETF,,checkpoint,municipal,United States,Municipal
+VTI,VTI,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Total Stock Market,,checkpoint,us_total,United States,Broad market
+VTIP,VTIP,United States,United States,USD,Fixed income,Institutional model portfolio & crypto ETF expansion,Vanguard Short-Term Inflation-Protected Securities ETF,,checkpoint,inflation-linked,United States,Inflation-linked
+VTV,VTV,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Value,,checkpoint,us_value,United States,Broad market
+VUAA,VUAA.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard S&P 500, accumulating",,checkpoint,us_sp500,United States,Broad market
+VUG,VUG,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard Growth,,checkpoint,us_growth,United States,Broad market
+VUSA,VUSA.L,London,Ireland,GBP,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard S&P 500, distributing",,checkpoint,us_sp500,United States,Broad market
+VWCG,VWCG.L,London,,USD,Equity,Broker listing observed in user app,Vanguard FTSE Developed Europe UCITS ETF,,broker,,,
+VWO,VWO,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard FTSE Emerging Markets,,checkpoint,emerging,Emerging markets,Emerging
+VWRA,VWRA.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard FTSE All-World, accumulating",,checkpoint,world_allworld,World,Broad market
+VWRA11,VWRA11.SA,B3,Brazil,BRL,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Investo feeder of VWRA, FTSE All-World. History from 30 September 2025",,checkpoint,world_allworld,World,"Foreign, in reais"
+VWRD,VWRD.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard FTSE All-World, distributing",,checkpoint,world_allworld,World,Broad market
+VXF,VXF,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Vanguard Extended Market ETF,,checkpoint,mid/small_cap,United States,Mid/Small cap
+VXUS,VXUS,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"Vanguard Total International Stock, world outside the US",,checkpoint,world_exus,World ex-US,International
+VYM,VYM,United States,United States,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,Vanguard High Dividend Yield,,checkpoint,us_dividend_high,United States,Dividend
+WEBN,WEBN.DE,Xetra,Ireland,EUR,Equity,https://www.amundietf.lu/pdfDocuments/monthly-factsheet/IE0003XJA0J9/ENG/LUX/INSTITUTIONNEL/ETF/20251231#page=3,Solactive GBS Global Markets Large & Mid Cap,IE0003XJA0J9,expansion,,,
+WRLD11,WRLD11.SA,B3,Brazil,BRL,Equity,https://www.investoetf.com/etf/wrld11/,Investo FTSE Global Equities; feeder of VT / FTSE Global All Cap,,checkpoint,world_allcap,World,"Foreign, in reais"
+WSML,WSML.L,London,Ireland,USD,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"iShares MSCI World Small Cap, accumulating",,checkpoint,world_small,World,Small cap
+XDEW,XDEW.L,London,,USD,Equity,Broker listing observed in user app,Xtrackers S&P 500 Equal Weight UCITS ETF,,broker,,,
+XEOU,XEOU.L,London,,USD,Equity,Broker listing observed in user app,Xtrackers MSCI Europe UCITS ETF USD Hedged,,broker,,,
+XLB,XLB,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Materials Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLC,XLC,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Communication Services Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLE,XLE,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Energy Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLF,XLF,United States,United States,USD,Equity,Broker listing observed in user app,Financial Select Sector SPDR Fund,,broker,,,
+XLI,XLI,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Industrial Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLK,XLK,United States,United States,USD,Equity,Broker listing observed in user app,Technology Select Sector SPDR Fund,,broker,,,
+XLP,XLP,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Consumer Staples Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLRE,XLRE,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Real Estate Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLU,XLU,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Utilities Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLV,XLV,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Health Care Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XLY,XLY,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,Consumer Discretionary Select Sector SPDR Fund,,checkpoint,sector,United States,Sector
+XME,XME,United States,United States,USD,Equity,Institutional model portfolio & crypto ETF expansion,SPDR S&P Metals & Mining ETF,,checkpoint,metals_&_mining,United States,Metals & mining
+XT,XT,United States,United States,USD,Equity,Broker listing observed in user app,iShares Exponential Technologies ETF,,broker,,,
+ZPRV,ZPRV.DE,Xetra,Ireland,EUR,Equity,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection,"SPDR MSCI USA Small Cap Value Weighted, accumulating. Xetra line",,checkpoint,us_small_value,United States,Small-cap value

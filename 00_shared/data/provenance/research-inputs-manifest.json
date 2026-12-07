@@ -1,0 +1,80 @@
+{
+  "retrieved_at": "2026-11-16T00:40:05.504775+00:00",
+  "cutoff": "2026-09-30",
+  "records": [
+    {
+      "file": "EFA-raw.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=0&period2=1790812800&interval=1d",
+      "sha256": "6727d3ea5f89372bba4941c9e8f46712087db182ea128e164efa3a1416d95a51",
+      "rows": 6310,
+      "status": "downloaded"
+    },
+    {
+      "file": "EEM-raw.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=0&period2=1790812800&interval=1d",
+      "sha256": "d60de1ddfd2c485e05fc897ee44eff729a6ab6bc215afa3e6a5ac14c2920ddd0",
+      "rows": 5904,
+      "status": "downloaded"
+    },
+    {
+      "file": "ipca-1998-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01%2F01%2F1998&dataFinal=31%2F12%2F2007",
+      "sha256": "b79dea6b730449ca1c716593ea20673d1f2095b1bc46bcd948e23e0b5fef1478",
+      "rows": 120,
+      "status": "downloaded"
+    },
+    {
+      "file": "ipca-2008-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01%2F01%2F2008&dataFinal=31%2F12%2F2017",
+      "sha256": "1ab0022e5c3f7f5a80c640869285d793c7f31d1af4d49b9ca6f4df8eeb02788c",
+      "rows": 120,
+      "status": "downloaded"
+    },
+    {
+      "file": "ipca-2018-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01%2F01%2F2018&dataFinal=30%2F09%2F2026",
+      "sha256": "cd51e0a5653c9ac40c47bf02b02fc9fe043145e5f54516a1770bee574ad83019",
+      "rows": 105,
+      "status": "downloaded"
+    },
+    {
+      "file": "cdi-1998-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01%2F01%2F1998&dataFinal=31%2F12%2F2007",
+      "sha256": "5be37b9f8003c1914aeddd379042d3e1f3363166917c0f5a7d0328f1a6089997",
+      "rows": 2507,
+      "status": "downloaded"
+    },
+    {
+      "file": "cdi-2008-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01%2F01%2F2008&dataFinal=31%2F12%2F2017",
+      "sha256": "2c55bf0befd24e0377bbe8135826293884796445fc8f5bce15772890963b43e8",
+      "rows": 2513,
+      "status": "downloaded"
+    },
+    {
+      "file": "cdi-2018-raw.json",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01%2F01%2F2018&dataFinal=30%2F09%2F2026",
+      "sha256": "948e88fd6be9f62b781eca87a227eb26b411e68412f4dc5eac5e15f2ebe3b5dc",
+      "rows": 2197,
+      "status": "downloaded"
+    },
+    {
+      "file": "holdings-holdings.csv",
+      "source": "C:\\studing\\msds-451-module-6\\data\\holdings\\holdings.csv",
+      "sha256": "31793c33e773eb75c1c11bd487c68705c2fd3d2a0a6fd5c98335804fcc5c1532",
+      "status": "copied_read_only_source"
+    },
+    {
+      "file": "holdings-coverage.csv",
+      "source": "C:\\studing\\msds-451-module-6\\data\\holdings\\coverage.csv",
+      "sha256": "c7b2cfa40d25ac3e1f4194f38420c992286e0416b34bc524f67b253f0ebf0322",
+      "status": "copied_read_only_source"
+    },
+    {
+      "file": "holdings-manifest.json",
+      "source": "C:\\studing\\msds-451-module-6\\data\\holdings\\manifest.json",
+      "sha256": "3cc193e4d1191fa9de7190e4a08fab9cddd278c52ea6dd1bab45cc323c30bdbc",
+      "status": "copied_read_only_source"
+    }
+  ]
+}

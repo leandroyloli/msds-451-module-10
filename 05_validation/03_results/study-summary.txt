@@ -1,0 +1,84 @@
+MSDS 451 FINAL TERM PROJECT — QUANTITATIVE STUDY SUMMARY
+================================================================
+As of: 2026-12-06 | Eligible ETFs: 245
+Architecture: 3 Maturity Tiers (70% 20y · 25% 5y · 5% 2y) | Rebalance: Quarterly (Feb/May/Aug/Nov), Trading Day 15 (+/-3% band)
+
+1. MATURITY TIER PORTFOLIOS
+----------------------------------------------------------------
+  Tier 1 · Structural (20y) (70%, 2006-2026, 87 ETFs): CAGR 6.16% | Vol 15.23% | Sharpe 0.40 | EWL 20.0%, EWT 20.0%, BBH 17.9%, QQQ 13.8%, SMH 10.8%, IAU 10.0%
+  Tier 2 · Trends (5y) (25%, 2021-2026, 238 ETFs): CAGR 14.63% | Vol 17.80% | Sharpe 0.64 | EWP 20.0%, GREK 20.0%, SMH 19.1%, EPU 12.6%, XLE 12.3%, GDX 11.1%
+  Tier 3 · Recent (2y) (5%, 2024-2026, 245 ETFs): CAGR 19.06% | Vol 10.18% | Sharpe 1.39 | BBH 20.0%, EPOL 20.0%, GREK 20.0%, EWO 16.2%, IHAK 10.5%, ICOW 8.4%
+
+2. CONSOLIDATED GLOBAL PORTFOLIO
+----------------------------------------------------------------
+  EWL       14.00%  iShares MSCI Switzerland ETF
+  EWT       14.00%  iShares MSCI Taiwan ETF
+  BBH       13.50%  VanEck Biotech ETF
+  SMH       12.31%  VanEck Semiconductor ETF
+  QQQ        9.64%  Invesco QQQ, Nasdaq-100
+  IAU        7.00%  iShares Gold Trust
+  GREK       6.00%  Global X MSCI Greece ETF
+  EWP        5.00%  iShares MSCI Spain ETF
+  EPU        3.17%  iShares MSCI Peru and Global Exposure ETF
+  XLE        3.07%  Energy Select Sector SPDR Fund
+  GDX        2.76%  VanEck Gold Miners ETF
+  VGT        2.73%  Vanguard Information Technology ETF
+  ITA        2.45%  iShares U.S. Aerospace & Defense ETF
+  EPOL       1.00%  iShares MSCI Poland ETF
+  EWO        0.81%  iShares MSCI Austria ETF
+  TUR        0.68%  iShares MSCI Turkey ETF
+  GBTC       0.57%  Grayscale Bitcoin Trust ETF
+  IHAK       0.53%  iShares Cybersecurity and Tech ETF
+  ICOW       0.42%  Pacer Developed Markets International Cash Cows 100 ETF
+  IBB        0.21%  iShares Biotechnology ETF
+  EWC        0.15%  iShares MSCI Canada ETF
+  Max policy constraint breach: 0.0000%
+
+3. STRICT SEC WALK-FORWARD (46m: 2023-02-28 to 2026-11-30)
+----------------------------------------------------------------
+  Selected (DEA)   CAGR  16.28% | Vol 15.21% | Sharpe  0.77 | MaxDD -10.42% | End $1.78
+  Max Sharpe       CAGR  16.71% | Vol 13.35% | Sharpe  0.89 | MaxDD  -9.28% | End $1.81
+  SPY              CAGR  18.07% | Vol 12.42% | Sharpe  1.04 | MaxDD  -8.33% | End $1.89
+  VT               CAGR  15.62% | Vol 11.93% | Sharpe  0.90 | MaxDD  -9.69% | End $1.74
+  BOVA11           CAGR  10.66% | Vol 24.41% | Sharpe  0.35 | MaxDD -29.92% | End $1.47
+
+4. REBALANCE CADENCE & EARNINGS-SEASON PHASE CHECK (TRADING DAY 15)
+----------------------------------------------------------------
+  Quarterly · Feb/May/Aug/Nov (primary)  CAGR  16.28% | Sharpe  0.77 | MaxDD -10.42% | Turnover   225%/yr
+  Quarterly · Mar/Jun/Sep/Dec            CAGR  15.93% | Sharpe  0.76 | MaxDD -12.28% | Turnover   249%/yr
+  Quarterly · Jan/Apr/Jul/Oct            CAGR  17.14% | Sharpe  0.82 | MaxDD -10.67% | Turnover   211%/yr
+  Monthly                                CAGR  16.53% | Sharpe  0.80 | MaxDD -10.82% | Turnover   369%/yr
+
+4B. INTRA-MONTH EXECUTION DAY STUDY (STRICT 46m / EXTENDED 10y)
+----------------------------------------------------------------
+  Day 1 (turn-of-month)                  46m: 15.72% (   +0 bps, Sh 0.72) | 10y: 10.39% (   +0 bps, Sh 0.55)
+  Day 3 (post turn-of-month)             46m: 16.28% (  +56 bps, Sh 0.76) | 10y: 10.26% (  -13 bps, Sh 0.54)
+  Day 5 (~end of week 1)                 46m: 16.38% (  +65 bps, Sh 0.76) | 10y: 10.21% (  -18 bps, Sh 0.54)
+  Day 10 (~mid-month)                    46m: 15.67% (   -5 bps, Sh 0.72) | 10y:  9.99% (  -40 bps, Sh 0.53)
+  Day 15 (~options expiration · primary) 46m: 16.28% (  +56 bps, Sh 0.77) | 10y: 10.47% (   +8 bps, Sh 0.56)
+  Last trading day (month-end)           46m: 16.71% (  +99 bps, Sh 0.79) | 10y:  9.90% (  -48 bps, Sh 0.53)
+
+5. EXTENDED 10-YEAR WALK-FORWARD PROXY (119m: 2017-01-31 to 2026-11-30)
+----------------------------------------------------------------
+  Selected (DEA)   CAGR  10.47% | Vol 16.19% | Sharpe  0.56 | MaxDD -25.26% | End $2.68
+  Max Sharpe       CAGR   9.64% | Vol 13.54% | Sharpe  0.58 | MaxDD -19.92% | End $2.49
+  SPY              CAGR  14.46% | Vol 15.42% | Sharpe  0.81 | MaxDD -23.93% | End $3.82
+  VT               CAGR  11.81% | Vol 14.92% | Sharpe  0.67 | MaxDD -25.51% | End $3.02
+  BOVA11           CAGR   6.01% | Vol 31.35% | Sharpe  0.28 | MaxDD -51.70% | End $1.78
+
+6. MONTE CARLO 10-YEAR MEDIAN OUTCOMES (60,000 PAIRED PATHS)
+----------------------------------------------------------------
+  [Strict SEC 46m sample]
+    SPY                          Med $ 5.29 (p05 $3.24, p95 $ 8.53) | CAGR 18.13% | MedMaxDD  -11.7% | P(loss)  0.0%
+    VT                           Med $ 4.30 (p05 $2.64, p95 $ 6.82) | CAGR 15.70% | MedMaxDD  -12.1% | P(loss)  0.0%
+    BOVA11                       Med $ 2.75 (p05 $0.89, p95 $ 8.57) | CAGR 10.63% | MedMaxDD  -37.1% | P(loss)  7.0%
+    Selected (DEA)               Med $ 4.52 (p05 $2.24, p95 $ 9.13) | CAGR 16.29% | MedMaxDD  -15.8% | P(loss)  0.0%
+    Max Sharpe                   Med $ 4.68 (p05 $2.36, p95 $ 9.34) | CAGR 16.70% | MedMaxDD  -13.6% | P(loss)  0.0%
+    Selected (DEA) cost stress   Med $ 4.32 (p05 $2.14, p95 $ 8.74) | CAGR 15.75% | MedMaxDD  -16.2% | P(loss)  0.0%
+  [Extended 10y sample (incl. 2020 & 2022)]
+    SPY                          Med $ 3.91 (p05 $2.04, p95 $ 7.17) | CAGR 14.60% | MedMaxDD  -20.4% | P(loss)  0.1%
+    VT                           Med $ 3.09 (p05 $1.56, p95 $ 5.84) | CAGR 11.94% | MedMaxDD  -22.8% | P(loss)  0.4%
+    BOVA11                       Med $ 1.84 (p05 $0.44, p95 $ 6.48) | CAGR  6.29% | MedMaxDD  -54.8% | P(loss) 23.3%
+    Selected (DEA)               Med $ 2.72 (p05 $1.30, p95 $ 5.63) | CAGR 10.52% | MedMaxDD  -24.0% | P(loss)  1.4%
+    Max Sharpe                   Med $ 2.50 (p05 $1.33, p95 $ 4.80) | CAGR  9.61% | MedMaxDD  -20.8% | P(loss)  0.9%
+    Selected (DEA) cost stress   Med $ 2.59 (p05 $1.23, p95 $ 5.38) | CAGR  9.98% | MedMaxDD  -24.5% | P(loss)  1.8%

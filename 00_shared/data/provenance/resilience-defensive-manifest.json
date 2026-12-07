@@ -1,0 +1,44 @@
+{
+  "retrieved_at": "2026-11-16T03:30:28.664708+00:00",
+  "records": [
+    {
+      "ticker": "IEF",
+      "group": "UST",
+      "name": "7\u201310 year US Treasury ETF",
+      "cap": 0.25,
+      "source": "https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=0&period2=1793404800&interval=1d",
+      "file": "IEF.csv",
+      "sha256": "91c679ac38c5b27da1c13e9dd4e126b6f314fed0acf45e6607a7a1f7046b7709",
+      "raw_sha256": "68d111304e60f88ce5d6e41ab3f496bae5381478f04bc478704a2a6b83e7425b",
+      "first": "2002-07-30",
+      "last": "2026-10-30"
+    },
+    {
+      "ticker": "TLT",
+      "group": "UST",
+      "name": "20+ year US Treasury ETF",
+      "cap": 0.2,
+      "source": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=0&period2=1793404800&interval=1d",
+      "file": "TLT.csv",
+      "sha256": "5210f62a4d3861cc6ea9be6b3196216739399fa30738c7ef5996f5cb5aadd15e",
+      "raw_sha256": "3a0f953ca212280754cacb4fc8c5adeb09fcdb8fde0f8e0485f9b10804c6f028",
+      "first": "2002-07-30",
+      "last": "2026-10-30"
+    },
+    {
+      "ticker": "GLD",
+      "group": "GOLD",
+      "name": "Physical gold trust",
+      "cap": 0.2,
+      "source": "https://www.spdrgoldshares.com/usa/",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=0&period2=1793404800&interval=1d",
+      "file": "GLD.csv",
+      "sha256": "1b6cf2d5a2a0a040459e142f6a8dd9db20bc99aae97c4bf265df06fa12b87743",
+      "raw_sha256": "933113b235f83f659d86bff76ff951e48e59198bd1492b7a00244dc6ba321017",
+      "first": "2004-11-18",
+      "last": "2026-10-30"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.matplotlib/
+tmp/
+.local-history/
+dist/
+.env
+.env.*
+# Raw 150 MB SEC N-PORT positions cache (exceeds GitHub 100 MB file limit);
+# reproduced deterministically by `python 00_shared/pipeline/collect_sec_holdings.py`.
+00_shared/data/validation/sec-holdings.csv.gz

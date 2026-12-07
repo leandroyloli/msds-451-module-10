@@ -1,0 +1,13 @@
+component,scope,rate_or_terms,status,source
+execution,research base,0.10% of traded USD notional,model assumption,05_validation/README.md
+execution,research stress,0.30% of traded USD notional,model assumption,05_validation/README.md
+short borrow,research base,2% annualized of short notional,model assumption,05_validation/README.md
+short borrow,research stress,5% annualized of short notional,model assumption,05_validation/README.md
+short collateral,research base,0% interest credited,model assumption,05_validation/README.md
+commission,Avenue self-directed UCITS,0.25% per order with USD 5 minimum,current published schedule,https://avenue.us/duvidas/qual-o-custo-de-corretagem-para-negociar-ucits-etfs/
+commission,Revolut Brazil standard plans outside allowance,0.25% per order with USD 1 minimum,current published schedule,https://www.revolut.com/en-BR/legal/trading-fees-disclosure/
+exchange charges,B3 cash equity and ETF market,Schedule varies with order category and trading volume,current published schedule,https://www.b3.com.br/pt_br/produtos-e-servicos/tarifas/listados-a-vista-e-derivativos/renda-variavel/tarifas-de-acoes-e-fundos-de-investimento/a-vista/
+borrow and availability,B3 ETFs,Venue service and tariff rules. Check dated quotes and broker eligibility.,source recorded,https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/mercado-de-acoes/operacoes-com-emprestimo-de-ativos-acoes-e-etf.htm
+income tax,Brazil-resident individual using foreign investments,Rules effective from 2024. Tax event ledger and credit need verification.,source recorded,https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm
+USD withholding,Ordinary US-source dividends to nonresident aliens,30% statutory unless reduced by treaty or exemption,source recorded,https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens
+income tax,Brazil exchange-traded investments,Separate local rules. Distinguish common trades and day trades.,source recorded,https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/bolsa-de-valores

@@ -1,0 +1,2974 @@
+{
+  "cutoff": "2026-12-06",
+  "retrieved_utc": "2026-12-06T21:22:01.144886+00:00",
+  "sources": {
+    "BRL=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "919a9e2321419e8defc34096f1b30910ca61e6b85ddba4751af6f26b8cdcebc8",
+      "currency": "BRL",
+      "rows": 5554,
+      "first": "2003-12-01",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "EURUSD=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4247ebbd39bfa5f460e4daa11fa46d983d3388febb25a469a5a677f0d69f1b87",
+      "currency": "USD",
+      "rows": 5972,
+      "first": "2003-12-01",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "GBPUSD=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GBPUSD=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ac958bf2e666c5621841e7c4dbb6acea6f2c4ffbda0e15f21cd3c61738ef7d8e",
+      "currency": "USD",
+      "rows": 5984,
+      "first": "2003-12-01",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "JPY=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JPY=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "267b38dbd2be95c24a28a8320030cc9780784b4e076c7038d832819fea186962",
+      "currency": "JPY",
+      "rows": 7513,
+      "first": "1998-01-01",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "HKD=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HKD=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6009149516d9a169a19c41a824f764bd064497f8420ed0a64b2424e07e4840f6",
+      "currency": "HKD",
+      "rows": 6430,
+      "first": "2001-07-16",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "TWD=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TWD=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1a7ec8f260d52f83eae39bac21cc33b7e96b3a63ed0e9beb8d928ca2da93d1be",
+      "currency": "TWD",
+      "rows": 5477,
+      "first": "2004-03-24",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "SGD=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SGD=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7e60996bfc53f78e24071e20f8c15e1aa92e7e5023ba9e2685a5dc1661a61420",
+      "currency": "SGD",
+      "rows": 5984,
+      "first": "2003-12-01",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "INR=X": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INR=X?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5388ff7df9457a8d8dd02c3ad84539bf5638f2d5c49157dbac8199c8848d4da4",
+      "currency": "INR",
+      "rows": 5969,
+      "first": "2003-12-01",
+      "last": "2026-12-06",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "0050.TW": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/0050.TW?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "236aaa1b76d554c6fd79329adefcfccd8cb23aa95c72d98be2cedcbe4be1c465",
+      "currency": "TWD",
+      "rows": 4387,
+      "first": "2009-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 25,
+      "split_events": 1
+    },
+    "1306.T": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/1306.T?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b0c32de33ca5a1940641c20a05cb8a8439462bc29de1ec20b44f3fe1c1331ec1",
+      "currency": "JPY",
+      "rows": 4399,
+      "first": "2009-01-05",
+      "last": "2026-12-04",
+      "dividend_events": 14,
+      "split_events": 1
+    },
+    "2800.HK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/2800.HK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8f0c8123db313cf3fa296bd58efa2d3ca092bf57a807ca33b6c1c93c9fca1b6d",
+      "currency": "HKD",
+      "rows": 4664,
+      "first": "2008-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 28,
+      "split_events": 0
+    },
+    "2821.HK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/2821.HK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1724215d5999c8892b1265c5998ef6f83f11c9d34422bb974d06c763bd41ae4f",
+      "currency": "USD",
+      "rows": 645,
+      "first": "2024-04-24",
+      "last": "2026-12-04",
+      "dividend_events": 8,
+      "split_events": 0
+    },
+    "AAXJ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAXJ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6c8440767662f050cb8b23ea00382752c22db0ae8ca770d26bb244ebd07cb6dd",
+      "currency": "USD",
+      "rows": 4605,
+      "first": "2008-08-15",
+      "last": "2026-12-04",
+      "dividend_events": 36,
+      "split_events": 0
+    },
+    "ACWD.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACWD.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "121c16c254a1bc02589f496ddf959e4f52bbf812456a84b9bb5ceda11ac68474",
+      "currency": "USD",
+      "rows": 3932,
+      "first": "2011-05-16",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ACWI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACWI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7ded45bdb42e53868b4aa0c6de8f54e034857059b44ba0fdccc3f20e671ed16c",
+      "currency": "USD",
+      "rows": 4703,
+      "first": "2008-03-28",
+      "last": "2026-12-04",
+      "dividend_events": 38,
+      "split_events": 0
+    },
+    "ACWI11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACWI11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f1193d9c97c68cd7d996ba35b1446941e2c4d302252d4a84d98e3d72cf94dad6",
+      "currency": "BRL",
+      "rows": 1458,
+      "first": "2021-01-29",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ACWX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACWX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ddd422ee5d3a6736bc7afab945763193a7c2f56e439811f69580b32800a7f5e1",
+      "currency": "USD",
+      "rows": 4701,
+      "first": "2008-04-01",
+      "last": "2026-12-04",
+      "dividend_events": 37,
+      "split_events": 0
+    },
+    "AGG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AGG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0968a1f1e280dbcdea4c576ffb82238bbe16f6d55f2648d3b4a8b1f580bfccae",
+      "currency": "USD",
+      "rows": 5834,
+      "first": "2003-09-29",
+      "last": "2026-12-04",
+      "dividend_events": 277,
+      "split_events": 0
+    },
+    "AGGU.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AGGU.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "068dac8290569ed2351d95062840a7fc51142154b88c662b296f17293b9c9099",
+      "currency": "USD",
+      "rows": 2284,
+      "first": "2017-11-21",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ARGT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARGT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4afb7a1a8521c9cae0d984396cb910e6b9658cdd8b71d4d3d8f1f883623bed65",
+      "currency": "USD",
+      "rows": 3964,
+      "first": "2011-03-03",
+      "last": "2026-12-04",
+      "dividend_events": 22,
+      "split_events": 1
+    },
+    "ARKB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c3048390a621914058630d0bfa11a955553487e547f540e52d67507f36f55456",
+      "currency": "USD",
+      "rows": 728,
+      "first": "2024-01-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "ARKF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "91dda97c838eef487cc47b9a69ec9d5273203e5b834e0a6e9ed957efd6b6dac7",
+      "currency": "USD",
+      "rows": 1971,
+      "first": "2019-02-04",
+      "last": "2026-12-04",
+      "dividend_events": 3,
+      "split_events": 0
+    },
+    "ARKG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8225a5b3ea09868d84eaf1395eccb9fb9c6e3d747e7cf4be7b0d6b5f07b52194",
+      "currency": "USD",
+      "rows": 3041,
+      "first": "2014-10-31",
+      "last": "2026-12-04",
+      "dividend_events": 5,
+      "split_events": 0
+    },
+    "ARKK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7b11c86d1593f1bb3edc7d73ed8d96d33e2301781abeec97575658b024d4148c",
+      "currency": "USD",
+      "rows": 3041,
+      "first": "2014-10-31",
+      "last": "2026-12-04",
+      "dividend_events": 7,
+      "split_events": 0
+    },
+    "ARKQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c546ab6afc84f5128ead10dc4953887e8fdd4c98fa134cb468ab795efaa63e09",
+      "currency": "USD",
+      "rows": 3064,
+      "first": "2014-09-30",
+      "last": "2026-12-04",
+      "dividend_events": 6,
+      "split_events": 0
+    },
+    "ARKW": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ARKW?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ee16f5733d2480c23dd5c02358913405fc496a65d18a73766ab830c7773b8819",
+      "currency": "USD",
+      "rows": 3064,
+      "first": "2014-09-30",
+      "last": "2026-12-04",
+      "dividend_events": 6,
+      "split_events": 0
+    },
+    "AUVP11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AUVP11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b2317b3fce09411c453ee87b281b910aac0698c15ef19219fbf1b3865df23881",
+      "currency": "BRL",
+      "rows": 299,
+      "first": "2025-09-22",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "AVDV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVDV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "452edee692a3bb625ebae33f0e45b66306a4a853e1c31b9a8a612bc73e71ca34",
+      "currency": "USD",
+      "rows": 1808,
+      "first": "2019-09-26",
+      "last": "2026-12-04",
+      "dividend_events": 16,
+      "split_events": 0
+    },
+    "AVEM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVEM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f0affe125132bafb625779f5e2d39c1464bb15f0b6310aaf862bfd7c3e5ffe8d",
+      "currency": "USD",
+      "rows": 1813,
+      "first": "2019-09-19",
+      "last": "2026-12-04",
+      "dividend_events": 16,
+      "split_events": 0
+    },
+    "AVLV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVLV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "31d2f880a19a49731f1582990c917ea7cb2bac756bb481d26181c3ed4e29e211",
+      "currency": "USD",
+      "rows": 1306,
+      "first": "2021-09-23",
+      "last": "2026-12-04",
+      "dividend_events": 20,
+      "split_events": 0
+    },
+    "AVUV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVUV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6a6c21800d80b755f76e8d212c0c6f20f045ec424422dfdbee1ec4be963867cf",
+      "currency": "USD",
+      "rows": 1808,
+      "first": "2019-09-26",
+      "last": "2026-12-04",
+      "dividend_events": 28,
+      "split_events": 0
+    },
+    "AVWS.DE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVWS.DE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1604c224f47cde7acc8c7709076f12c3e7bbe590528323f4aba15ac931a8a84c",
+      "currency": "EUR",
+      "rows": 542,
+      "first": "2024-10-14",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BBH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BBH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8e9f869bb03eb4a18b36e0ee68568c8ec101a0d834c88514cbfff5cf2f5f1143",
+      "currency": "USD",
+      "rows": 6799,
+      "first": "1999-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 33,
+      "split_events": 1
+    },
+    "BBOV11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BBOV11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "36bce9366903efdb616fa065687b7ef40ced20d24660880f0ec82adaf93bbe54",
+      "currency": "BRL",
+      "rows": 1529,
+      "first": "2020-10-13",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BBSD11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BBSD11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "95ae3cd86f9a1a79c9583b8b0dc3fd2c369dc51d0b63a7e74947cda833f6d59e",
+      "currency": "BRL",
+      "rows": 2987,
+      "first": "2014-12-01",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BEST11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BEST11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b90089cf509a6a26189b9f799132c033c55888ec7a79c1c598c197dd40d40eeb",
+      "currency": "BRL",
+      "rows": 275,
+      "first": "2025-10-27",
+      "last": "2026-12-04",
+      "dividend_events": 13,
+      "split_events": 0
+    },
+    "BIL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BIL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "47e0ce8f92afe93c2ef0aeba67d79fb13cf8a4857e997bfec7c43cf29b529b9c",
+      "currency": "USD",
+      "rows": 4912,
+      "first": "2007-05-30",
+      "last": "2026-12-04",
+      "dividend_events": 129,
+      "split_events": 1
+    },
+    "BITB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BITB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "44106fb214e9ced29540a5fdbafb86b30480e9e6f96f314d95237c6fb3e38431",
+      "currency": "USD",
+      "rows": 728,
+      "first": "2024-01-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BITO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BITO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "938bfabacc8432ed6eb1f1fa7eba9db47c13cdc210bef4f458f59e070a874618",
+      "currency": "USD",
+      "rows": 1287,
+      "first": "2021-10-20",
+      "last": "2026-12-04",
+      "dividend_events": 46,
+      "split_events": 1
+    },
+    "BND": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BND?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1e05f89ca3d7a15a3dc1dd13b2dbdcb9e475e52ce3d35915ab90611aeca4f8fa",
+      "currency": "USD",
+      "rows": 4947,
+      "first": "2007-04-10",
+      "last": "2026-12-04",
+      "dividend_events": 233,
+      "split_events": 0
+    },
+    "BNDX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BNDX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d853180931257905590f222aa5f03a1fba295787b9d136ae72db6bdd81570aee",
+      "currency": "USD",
+      "rows": 3398,
+      "first": "2013-06-04",
+      "last": "2026-12-04",
+      "dividend_events": 161,
+      "split_events": 0
+    },
+    "BOND": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOND?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6c617ec465a48bcb4c7bc7e2354dd00fa9a4fb32c0314b908d42bd7844f481db",
+      "currency": "USD",
+      "rows": 3713,
+      "first": "2012-03-01",
+      "last": "2026-12-04",
+      "dividend_events": 176,
+      "split_events": 0
+    },
+    "BOTZ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOTZ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6e5b85a97955f6396e56dd5ee3b717d64808bb23333f3881423955401a969a43",
+      "currency": "USD",
+      "rows": 2572,
+      "first": "2016-09-13",
+      "last": "2026-12-04",
+      "dividend_events": 14,
+      "split_events": 0
+    },
+    "BOVA11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOVA11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8d43a38f8aba61467e7396cd13b677dde5c107dfa8d0198047606f748d06bfd3",
+      "currency": "BRL",
+      "rows": 4473,
+      "first": "2008-11-28",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BOVV11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOVV11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ae57e5937bc5d0d187e18142f997ad9ce7a0fd0677410eebd08bfe28e566fe4c",
+      "currency": "BRL",
+      "rows": 2578,
+      "first": "2016-07-29",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BRAX11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRAX11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "eb7004b4d1bdaac24564b7febbf7fec7187d17824d659896e9033b4f9bf09b4d",
+      "currency": "BRL",
+      "rows": 4172,
+      "first": "2010-02-22",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "BUG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BUG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "01187edd1218a14925dd6c9e6aeccf7cebd38c20296567b1169f79e4764384b5",
+      "currency": "USD",
+      "rows": 1782,
+      "first": "2019-11-01",
+      "last": "2026-12-04",
+      "dividend_events": 8,
+      "split_events": 0
+    },
+    "BWX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BWX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "63bf6e15476ef573484c79f84b8bd45e5998edb0aaf9b928a6e8e1d21462709e",
+      "currency": "USD",
+      "rows": 4818,
+      "first": "2007-10-11",
+      "last": "2026-12-04",
+      "dividend_events": 172,
+      "split_events": 1
+    },
+    "CLOU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CLOU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f244f0d41dfeecfad82606e32d913363087ea2e7bf1ad001b6495833cdc3a6bd",
+      "currency": "USD",
+      "rows": 1921,
+      "first": "2019-04-16",
+      "last": "2026-12-04",
+      "dividend_events": 2,
+      "split_events": 0
+    },
+    "CNDX.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CNDX.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0fe8cf758fe984674c6035639c1c675ab1a03100d763a7328c19eeceae537f1d",
+      "currency": "USD",
+      "rows": 4093,
+      "first": "2010-09-15",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "COLO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/COLO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "155f6f38ea76ac6862f32691696e9b6da733c462ca119b10fe8bcfcb1135b671",
+      "currency": "USD",
+      "rows": 4484,
+      "first": "2009-02-09",
+      "last": "2026-12-04",
+      "dividend_events": 25,
+      "split_events": 2
+    },
+    "COPX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/COPX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "dc58f1d0d11889f29a11c84f929b070013b0617b773d2a75341f2712504e38a3",
+      "currency": "USD",
+      "rows": 4184,
+      "first": "2010-04-20",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 1
+    },
+    "COWZ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/COWZ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "67db6e804344e7d4850d15e9560b20b008efdde35001a821346d90b2bd4d0b60",
+      "currency": "USD",
+      "rows": 2501,
+      "first": "2016-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 39,
+      "split_events": 0
+    },
+    "CQQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CQQQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6bb93173d337496cd3a40de2c6b6859918ef50b8822e55853a557b8b88579a04",
+      "currency": "USD",
+      "rows": 4244,
+      "first": "2010-01-22",
+      "last": "2026-12-04",
+      "dividend_events": 15,
+      "split_events": 0
+    },
+    "CSPX.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CSPX.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "62cd9d5f9d289ffa88c32b66d66abb06893181b0eb3c2839c416956767506dac",
+      "currency": "USD",
+      "rows": 4098,
+      "first": "2010-09-15",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "DFAC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DFAC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7e726bf9525bd5d12df312e4f33eb1aeaa0b97f707ea33c79d7eb4e7a44430d7",
+      "currency": "USD",
+      "rows": 1377,
+      "first": "2021-06-14",
+      "last": "2026-12-04",
+      "dividend_events": 22,
+      "split_events": 0
+    },
+    "DFAE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DFAE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a428f72faf210355ec1e6d676d7102fff0a0c676efd285af3cb1e9cd17f64f70",
+      "currency": "USD",
+      "rows": 1508,
+      "first": "2020-12-03",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 0
+    },
+    "DFAI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DFAI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1867dd5abe8ed02c67f86794e6b8e0bfa906d18bb96386bfcdb922a8a0fae972",
+      "currency": "USD",
+      "rows": 1517,
+      "first": "2020-11-19",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 0
+    },
+    "DFIV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DFIV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a9dc2b4634aec5d49b07e965f5a877914e008156946185bdb650e9b57424f3f3",
+      "currency": "USD",
+      "rows": 1314,
+      "first": "2021-09-13",
+      "last": "2026-12-04",
+      "dividend_events": 21,
+      "split_events": 0
+    },
+    "DFSV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DFSV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "eb3e9d24c5cf4ff0c6bb9100818f842786e7bb1bc7d1b75a6552df6d25a28c45",
+      "currency": "USD",
+      "rows": 1200,
+      "first": "2022-02-24",
+      "last": "2026-12-04",
+      "dividend_events": 19,
+      "split_events": 0
+    },
+    "DGRA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DGRA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c57f469d933c1dd4889eef3e04094423ca545ebd4339daf982400223ba184cab",
+      "currency": "USD",
+      "rows": 2657,
+      "first": "2016-06-03",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "DGRO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DGRO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d89cd7f9a40efee3e577ca4149ebba48eb38de4bbecdccd4ae72b968a54a8997",
+      "currency": "USD",
+      "rows": 3140,
+      "first": "2014-06-12",
+      "last": "2026-12-04",
+      "dividend_events": 49,
+      "split_events": 0
+    },
+    "DIA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c3f8d5de8a0e9dc5554d51612f8140c7fe9d130337bd3cbd21b5d85342af8a14",
+      "currency": "USD",
+      "rows": 7265,
+      "first": "1998-01-20",
+      "last": "2026-12-04",
+      "dividend_events": 342,
+      "split_events": 0
+    },
+    "DIVO11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DIVO11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "e8fb3db9e3956bbd80474c86690d1e8650731e9cea1331eeab5ce592fcb52a52",
+      "currency": "BRL",
+      "rows": 3689,
+      "first": "2012-01-31",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "DRIV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DRIV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "86213a3c53281b57969889f639b0f8e76febc03b74ba676261f73ce743a96eb2",
+      "currency": "USD",
+      "rows": 2172,
+      "first": "2018-04-17",
+      "last": "2026-12-04",
+      "dividend_events": 16,
+      "split_events": 0
+    },
+    "DVY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DVY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f1b0d033fc86329e0e36f5f6d7e9c24df65ff2a03ef65898c54c23c4bffa7cd2",
+      "currency": "USD",
+      "rows": 5805,
+      "first": "2003-11-07",
+      "last": "2026-12-04",
+      "dividend_events": 92,
+      "split_events": 0
+    },
+    "DVYE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/DVYE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "30e660f62964a35cf5517f18b7366f68fa08a6ea41b765271b5a55b75c55cb8b",
+      "currency": "USD",
+      "rows": 3717,
+      "first": "2012-02-24",
+      "last": "2026-12-04",
+      "dividend_events": 61,
+      "split_events": 0
+    },
+    "ECH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ECH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d6b193786441e0dc340f7f7334af2f27c6c5cb7622bce2e5a7ec185cc73b3746",
+      "currency": "USD",
+      "rows": 4790,
+      "first": "2007-11-20",
+      "last": "2026-12-04",
+      "dividend_events": 43,
+      "split_events": 0
+    },
+    "EDEN": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EDEN?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f7606b75b5774ce3b7e9285f37247927c11b72b4925879601a675d0b98ef31e7",
+      "currency": "USD",
+      "rows": 3737,
+      "first": "2012-01-26",
+      "last": "2026-12-04",
+      "dividend_events": 27,
+      "split_events": 0
+    },
+    "EEM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "acfba3a742ac96ea55724c470de963ca30399130bcd0bb244a3bf6767a1bc0a0",
+      "currency": "USD",
+      "rows": 5950,
+      "first": "2003-04-14",
+      "last": "2026-12-04",
+      "dividend_events": 47,
+      "split_events": 2
+    },
+    "EEMV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEMV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "62ceeaea9f065c8857f282ff34b2c7b4df26b9c442941a55cc51e7baef125c71",
+      "currency": "USD",
+      "rows": 3803,
+      "first": "2011-10-20",
+      "last": "2026-12-04",
+      "dividend_events": 30,
+      "split_events": 0
+    },
+    "EFA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7c1042ae1c3c59ce18d19f9ce2b25b83b2b470adbddf0b479a3cbaa6fe64a4cc",
+      "currency": "USD",
+      "rows": 6356,
+      "first": "2001-08-27",
+      "last": "2026-12-04",
+      "dividend_events": 47,
+      "split_events": 1
+    },
+    "EFAV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFAV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8d0ed272b73e9e8dd2b54540f164b5e105e945b5cb05f435c66ceeba97103818",
+      "currency": "USD",
+      "rows": 3803,
+      "first": "2011-10-20",
+      "last": "2026-12-04",
+      "dividend_events": 29,
+      "split_events": 0
+    },
+    "EFNL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFNL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0ef9b731e1e609ead463d5d2cc5041bdf3ddc2d4ab764d4d6fa7b077a49c769b",
+      "currency": "USD",
+      "rows": 3737,
+      "first": "2012-01-26",
+      "last": "2026-12-04",
+      "dividend_events": 25,
+      "split_events": 0
+    },
+    "EIDO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EIDO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "cc18e8137a26e16cebd88c83895348c08e58ba0f222de76b4a262435c0131f8b",
+      "currency": "USD",
+      "rows": 4171,
+      "first": "2010-05-07",
+      "last": "2026-12-04",
+      "dividend_events": 36,
+      "split_events": 0
+    },
+    "EIMI.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EIMI.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b94d18ebc808c3486e1e9167146787421dcce6ca7398e22864b13698dcfed9c3",
+      "currency": "USD",
+      "rows": 3166,
+      "first": "2014-05-30",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "EIRL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EIRL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b198218f93c310dc14042188b9a347d9a83b1a9851904e4987ef5f13e394eecd",
+      "currency": "USD",
+      "rows": 4169,
+      "first": "2010-05-11",
+      "last": "2026-12-04",
+      "dividend_events": 32,
+      "split_events": 0
+    },
+    "EIS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EIS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8cc12fd6de775184ec54e01d29225de984e91caaf4f35f94b21feb4526dfd6ae",
+      "currency": "USD",
+      "rows": 4703,
+      "first": "2008-03-28",
+      "last": "2026-12-04",
+      "dividend_events": 35,
+      "split_events": 0
+    },
+    "EMB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EMB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "42aa250868b7d1282a1d05f453aca55caca0aceba96dcb5d8f521d8e69047225",
+      "currency": "USD",
+      "rows": 4770,
+      "first": "2007-12-19",
+      "last": "2026-12-04",
+      "dividend_events": 227,
+      "split_events": 0
+    },
+    "EMLC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EMLC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6813a82f60ada57ce3484a147c61e72611444b3a07e75d6da1d3c2a98de41d5d",
+      "currency": "USD",
+      "rows": 4118,
+      "first": "2010-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 195,
+      "split_events": 1
+    },
+    "EMUU.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EMUU.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "da83b9901ac6e818432b0914fa20e6d56f5d298755ba0f7597c7a508e21b0028",
+      "currency": "USD",
+      "rows": 2892,
+      "first": "2015-06-30",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "EMVL.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EMVL.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b31912eba510aa304b0921065ca85409976fa0be493a4ab7f1207fa16225dff9",
+      "currency": "USD",
+      "rows": 2014,
+      "first": "2018-12-06",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "EMXC.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EMXC.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8eb66674639f9b66cda56c6ebac50a8ed327b1d6cdc894a242e61ac01147e31f",
+      "currency": "USD",
+      "rows": 1887,
+      "first": "2019-06-20",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ENOR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ENOR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d9e38ee8511ac54532e273a34a6c847ad1c569a0482ba267008db4356c6c941f",
+      "currency": "USD",
+      "rows": 3739,
+      "first": "2012-01-24",
+      "last": "2026-12-04",
+      "dividend_events": 27,
+      "split_events": 0
+    },
+    "ENZL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ENZL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6841609fa5af8ec10f95a328885cb99adc6b6525145dacbba182f7703b400ced",
+      "currency": "USD",
+      "rows": 4089,
+      "first": "2010-09-02",
+      "last": "2026-12-04",
+      "dividend_events": 32,
+      "split_events": 0
+    },
+    "EPHE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EPHE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5c835e1a8fa082673e9e4257ed7a8b00c42305614f016e5f8e5d102ba615dccd",
+      "currency": "USD",
+      "rows": 4071,
+      "first": "2010-09-29",
+      "last": "2026-12-04",
+      "dividend_events": 32,
+      "split_events": 0
+    },
+    "EPOL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EPOL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5d08d44d973478c2f1da162e459773ecf5e0ddf9317d73348c4be61c85ca0197",
+      "currency": "USD",
+      "rows": 4158,
+      "first": "2010-05-26",
+      "last": "2026-12-04",
+      "dividend_events": 32,
+      "split_events": 0
+    },
+    "EPU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EPU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "14f1479bbe8ec44bdf9386c36ec094403454af2ad3e374ba9cc4e78a5bf6ff2a",
+      "currency": "USD",
+      "rows": 4392,
+      "first": "2009-06-22",
+      "last": "2026-12-04",
+      "dividend_events": 64,
+      "split_events": 0
+    },
+    "ES3.SI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ES3.SI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "27d59afe27d503dd432e4273c360fcf64135322dc58c36cd68074515df73cb56",
+      "currency": "SGD",
+      "rows": 4748,
+      "first": "2008-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 28,
+      "split_events": 1
+    },
+    "ESGD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ESGD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0c2dd8f6f7d7c24e51ede27cd2ba28e37cb0155c73ab800afd08912b3b6936e4",
+      "currency": "USD",
+      "rows": 2584,
+      "first": "2016-08-25",
+      "last": "2026-12-04",
+      "dividend_events": 21,
+      "split_events": 0
+    },
+    "ESGU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ESGU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "614fdd16236f0f04c9b616d5e029197df56b975f8040ece257d7915575d16a4c",
+      "currency": "USD",
+      "rows": 2513,
+      "first": "2016-12-06",
+      "last": "2026-12-04",
+      "dividend_events": 41,
+      "split_events": 0
+    },
+    "ESGV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ESGV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d5a46eeb08f2c33b994afa1ec8110d84102dd507ba5a3568b3879778f42e173d",
+      "currency": "USD",
+      "rows": 2063,
+      "first": "2018-09-20",
+      "last": "2026-12-04",
+      "dividend_events": 32,
+      "split_events": 0
+    },
+    "ESPO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ESPO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "33dc7a6062d691720eeffb663cc94dfb63c882ac583e0dbec36c8d3662379ee9",
+      "currency": "USD",
+      "rows": 2044,
+      "first": "2018-10-17",
+      "last": "2026-12-04",
+      "dividend_events": 8,
+      "split_events": 0
+    },
+    "ETHA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETHA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c1acd29cd6f2adc0ea5b889417b446c2292ae1293071f7252e6b33d0fda3180f",
+      "currency": "USD",
+      "rows": 596,
+      "first": "2024-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "EWA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6c0d95a11ac8332d7faa6f135948969c906c8d07222b7bc6ba2b50c55ce17dae",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 53,
+      "split_events": 0
+    },
+    "EWC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "dd0cd57b685544b73ad29f310b1dbc8fa807345cbe116be283b09634cd47a80f",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 0
+    },
+    "EWD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d34f5644db54fb79973a0634573679de96d65be687f2acd6d802aed7af38ea11",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 47,
+      "split_events": 0
+    },
+    "EWG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "acbf1207aee1776340ebfe02a492fc3c0df51f4c228cb2c703aef5e7d393b141",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 39,
+      "split_events": 0
+    },
+    "EWH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1469dc085db99a8079c658d42dac71ca53a1aaaa0a2c16bea1615e69f9c9b763",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 54,
+      "split_events": 0
+    },
+    "EWI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8007c1356e24fc676e0a2f7b32d7678d089506afc6eef566561436be590c3fc7",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 50,
+      "split_events": 1
+    },
+    "EWJ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWJ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "49ab0d844821b3a9fdfd6e8edb6598ac92a740133917cefb4f3ecb0a9a56f8d6",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 48,
+      "split_events": 1
+    },
+    "EWK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "e2033c7eb5e5ff9a7370b8206fae99e772e2999dbb82bce94f6a50be7f0addfa",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 50,
+      "split_events": 0
+    },
+    "EWL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a18d13e7c79101e1b67396d30c4017ecfccb752c0babe9fb3aad158dbef99221",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 38,
+      "split_events": 0
+    },
+    "EWM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "232690fc995a024918960719dcbf91ac2930efc6e1cde31e418c81d8bf8da19e",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 1
+    },
+    "EWN": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWN?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7f3cbcf9d7548eeed6050a4ecdb70b02295989f9c42e51ee6f2bd5fcc8fd78eb",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 51,
+      "split_events": 0
+    },
+    "EWO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "750de0ddc85f02a2442b344757cd104404c644212c6d0d9fef4a154da117b226",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 46,
+      "split_events": 0
+    },
+    "EWP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "83ad15a6b6764bf2ababe24a499099ebcf4016494d94e1d01c8aa6be02ac77c2",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 50,
+      "split_events": 0
+    },
+    "EWQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1c5211654ffc89dfabea923c14e3a4312f08b97cb9091555711c3be53a53473b",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 0
+    },
+    "EWS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "41692052a543990026f98210d5d9e4846ea4d24b872407496178834294a8a071",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 1
+    },
+    "EWT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3262854461b767b3db36b5cebba93b65a25d430f827a67ed82849638b2a31f48",
+      "currency": "USD",
+      "rows": 6652,
+      "first": "2000-06-23",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 1
+    },
+    "EWU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c18631682b74c835a046b99bf4e5dec9de2425daa72226b4f31de1e7f947b087",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 1
+    },
+    "EWW": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWW?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9493857a49f86daf25d4cf08535dd302be2b49e10483658f296a8a91989b068d",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 55,
+      "split_events": 0
+    },
+    "EWY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d4c9ead2f04d0361e55becf0fe5c1061fe2bb22b701cd251acff81abdbf88703",
+      "currency": "USD",
+      "rows": 6681,
+      "first": "2000-05-12",
+      "last": "2026-12-04",
+      "dividend_events": 29,
+      "split_events": 0
+    },
+    "EWZ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWZ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "110f05a3c004b0bb073fbffd878d6ad22aa6ee38c4af9c2c0c584ff101439455",
+      "currency": "USD",
+      "rows": 6638,
+      "first": "2000-07-14",
+      "last": "2026-12-04",
+      "dividend_events": 57,
+      "split_events": 0
+    },
+    "EXUS.DE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EXUS.DE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "499feb1fb445a6620bce69c0c3eae8c35d974b4d13c04a6ab4f5ddc333096742",
+      "currency": "EUR",
+      "rows": 695,
+      "first": "2024-03-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "EZA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/EZA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "991d07c37f453cfae40b8feb50150c6bca6a96592038b6d3838a6a67e8789ab6",
+      "currency": "USD",
+      "rows": 5995,
+      "first": "2003-02-07",
+      "last": "2026-12-04",
+      "dividend_events": 42,
+      "split_events": 1
+    },
+    "FBTC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FBTC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b4290ff433f5f6bc01e769013dae46b8cbe1e0c14114370e9aa5b8dd330501c3",
+      "currency": "USD",
+      "rows": 728,
+      "first": "2024-01-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "FETH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FETH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "37565b784b61b7e5a29e781712b89e930f6231d72e8f718fef0a94bc6a50a971",
+      "currency": "USD",
+      "rows": 596,
+      "first": "2024-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "FIND11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FIND11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4edeb3b8aec56afd0306a64ad6a3d228c42837b95f185bfb326863b79fdbbed7",
+      "currency": "BRL",
+      "rows": 3897,
+      "first": "2011-04-01",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "FINX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FINX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f320b434a95f8ba66a17b01fa6bfe008718d88aa25986dac90c030ea72533c19",
+      "currency": "USD",
+      "rows": 2572,
+      "first": "2016-09-13",
+      "last": "2026-12-04",
+      "dividend_events": 11,
+      "split_events": 0
+    },
+    "FLOT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FLOT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "e0262c17878da759a269d7c60c676c3e3a4d87d099b33e35d92dfd39c2872303",
+      "currency": "USD",
+      "rows": 3890,
+      "first": "2011-06-17",
+      "last": "2026-12-04",
+      "dividend_events": 183,
+      "split_events": 0
+    },
+    "FLTR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FLTR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ede3f7efde52bf44cd1f18cfc7c46ada338236587350cbbec988da81608b5f72",
+      "currency": "USD",
+      "rows": 3927,
+      "first": "2011-04-26",
+      "last": "2026-12-04",
+      "dividend_events": 185,
+      "split_events": 0
+    },
+    "FMUL.L": {
+      "error": "HTTP Error 404: Not Found"
+    },
+    "FTEC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FTEC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "50d3ba12410f73c59ed74e3f8784325bfc46310289357562fbf2620580b6f4b7",
+      "currency": "USD",
+      "rows": 3298,
+      "first": "2013-10-24",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 0
+    },
+    "FXI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/FXI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "efa5387f4843879c8d9608ca87231c18d7f78bd7afc27d778026620645a618e6",
+      "currency": "USD",
+      "rows": 5575,
+      "first": "2004-10-08",
+      "last": "2026-12-04",
+      "dividend_events": 40,
+      "split_events": 1
+    },
+    "GBTC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GBTC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5a04a5a697b97946f27590b731d1874813f82dd0e1989856a9bc519c2349a745",
+      "currency": "USD",
+      "rows": 2911,
+      "first": "2015-05-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "GDX": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GDX?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "e5e7e9d20e00ee7a299172e080095aa72efb93050e98b913013a4eede97b4614",
+      "currency": "USD",
+      "rows": 5168,
+      "first": "2006-05-22",
+      "last": "2026-12-04",
+      "dividend_events": 19,
+      "split_events": 0
+    },
+    "GDXJ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GDXJ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "bdcc016d58831a1c6abc75d87eac085420d81efc6f095345cad699cfe6ebbaa2",
+      "currency": "USD",
+      "rows": 4292,
+      "first": "2009-11-11",
+      "last": "2026-12-04",
+      "dividend_events": 15,
+      "split_events": 1
+    },
+    "GLD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1f4163da60729bdbe71c800291366b19d1fd2dd7533899a8d168759dd95fbfee",
+      "currency": "USD",
+      "rows": 5546,
+      "first": "2004-11-18",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "GOVE11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GOVE11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4f55979a1e98beca74f4f444ed5f228ccc727887a9ce49d2aae2f5a499dd1d33",
+      "currency": "BRL",
+      "rows": 3593,
+      "first": "2011-11-03",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "GOVT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GOVT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "670f30470a333e3bac9b3f6c13a62b022268c696c2337a7e63df0dcb8f6ff627",
+      "currency": "USD",
+      "rows": 3717,
+      "first": "2012-02-24",
+      "last": "2026-12-04",
+      "dividend_events": 173,
+      "split_events": 0
+    },
+    "GREK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GREK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6521ccbb6696b844bbf3193d06309830ad1db9a9e51d6a46d21847f4dfce928d",
+      "currency": "USD",
+      "rows": 3769,
+      "first": "2011-12-08",
+      "last": "2026-12-04",
+      "dividend_events": 22,
+      "split_events": 1
+    },
+    "GRNB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GRNB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "cdcf52d22eed89e5454ddbd7477558f149bad0777d2ca0320a9753d666e53c1a",
+      "currency": "USD",
+      "rows": 2452,
+      "first": "2017-03-07",
+      "last": "2026-12-04",
+      "dividend_events": 116,
+      "split_events": 0
+    },
+    "GUNR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GUNR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8c0714048ef8ea2f929702f66052564bee2ea5fa9d065a95a58857320fdf3623",
+      "currency": "USD",
+      "rows": 3823,
+      "first": "2011-09-22",
+      "last": "2026-12-04",
+      "dividend_events": 48,
+      "split_events": 0
+    },
+    "HYEM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HYEM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "014f62c7c875f8e91ccf5d2253ba053a084fa18290aa59079f870b57c54eee5e",
+      "currency": "USD",
+      "rows": 3662,
+      "first": "2012-05-14",
+      "last": "2026-12-04",
+      "dividend_events": 171,
+      "split_events": 0
+    },
+    "HYG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/HYG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "de3dd9ac43897627f7d07472500511ef6a31f84eac10575130bb1894fc640732",
+      "currency": "USD",
+      "rows": 4946,
+      "first": "2007-04-11",
+      "last": "2026-12-04",
+      "dividend_events": 234,
+      "split_events": 0
+    },
+    "IAU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IAU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2d96c0c3657d2601aa213667281ccf716ef62331595998a068c2e2035219aecb",
+      "currency": "USD",
+      "rows": 5498,
+      "first": "2005-01-28",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 2
+    },
+    "IBB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "720a2a62116a31d4a8c20b4a2663f60bafc22c31396dc2abddc89a3d1850f599",
+      "currency": "USD",
+      "rows": 6492,
+      "first": "2001-02-12",
+      "last": "2026-12-04",
+      "dividend_events": 56,
+      "split_events": 1
+    },
+    "IBIT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBIT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9c034bf6b1f342acfc1cec57f8f30d9cd62c42fba1422939e227c9d93459c2a8",
+      "currency": "USD",
+      "rows": 728,
+      "first": "2024-01-11",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IBUY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBUY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2caf11aac324999abd5b1a3bbf5752109ca687c05355cc01a66e9651c506168a",
+      "currency": "USD",
+      "rows": 2673,
+      "first": "2016-04-20",
+      "last": "2026-12-04",
+      "dividend_events": 1,
+      "split_events": 0
+    },
+    "ICLN": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ICLN?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "95ecd7e7a3dd2b608650607a84f42f1451cc2658c8cfb9f6e2f3e532e8cd3bc4",
+      "currency": "USD",
+      "rows": 4641,
+      "first": "2008-06-25",
+      "last": "2026-12-04",
+      "dividend_events": 39,
+      "split_events": 0
+    },
+    "ICOW": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ICOW?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "28c7b2da48fbb9673126bb5e3f9ee1091caa0ab1285c240b8f3a1cc892f24277",
+      "currency": "USD",
+      "rows": 2380,
+      "first": "2017-06-19",
+      "last": "2026-12-04",
+      "dividend_events": 36,
+      "split_events": 0
+    },
+    "IEF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "639d8288e184b3fccb382e694a556f80af2de9c11338061d41fc35c280d5e8e4",
+      "currency": "USD",
+      "rows": 6128,
+      "first": "2002-07-30",
+      "last": "2026-12-04",
+      "dividend_events": 292,
+      "split_events": 0
+    },
+    "IEFA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEFA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "39043160640b2cb673d605afec2575cb730ef506e33209d9ad220d3e1ce4c286",
+      "currency": "USD",
+      "rows": 3548,
+      "first": "2012-10-24",
+      "last": "2026-12-04",
+      "dividend_events": 29,
+      "split_events": 0
+    },
+    "IEMG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEMG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f17f71d6b775198b4caee95cab2bcad64047876768ed8a4a07599a9ee8939fa3",
+      "currency": "USD",
+      "rows": 3548,
+      "first": "2012-10-24",
+      "last": "2026-12-04",
+      "dividend_events": 29,
+      "split_events": 0
+    },
+    "IGF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IGF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "845008d6487e0ec44b81d04421aafed4bf7b05f582075c5bf6763772da72055a",
+      "currency": "USD",
+      "rows": 4775,
+      "first": "2007-12-12",
+      "last": "2026-12-04",
+      "dividend_events": 38,
+      "split_events": 0
+    },
+    "IGSB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IGSB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b0056e6458c521c1ec8ad4083be4073b434292b778d5bd6010d7aeaf3e750a03",
+      "currency": "USD",
+      "rows": 5007,
+      "first": "2007-01-11",
+      "last": "2026-12-04",
+      "dividend_events": 237,
+      "split_events": 1
+    },
+    "IGV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "bfdb629e7496f649e6b8dd3029a94baabd8583145120e22d3f9f3455b08ccd9b",
+      "currency": "USD",
+      "rows": 6385,
+      "first": "2001-07-17",
+      "last": "2026-12-04",
+      "dividend_events": 38,
+      "split_events": 1
+    },
+    "IHAK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IHAK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3eec9efce3736ae0e164b334729d6a81270551b353dc1dd1bbb75165938bee1a",
+      "currency": "USD",
+      "rows": 1880,
+      "first": "2019-06-14",
+      "last": "2026-12-04",
+      "dividend_events": 15,
+      "split_events": 0
+    },
+    "IHI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IHI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5eb8d5545797d456999a418b8e919e31a616c33a60008c67c83feec5fc543a77",
+      "currency": "USD",
+      "rows": 5179,
+      "first": "2006-05-05",
+      "last": "2026-12-04",
+      "dividend_events": 69,
+      "split_events": 1
+    },
+    "IJH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2f17f81868e9bd4068f0fdd41634f5e17a4644dc62bf2c80cc0ebeae285f2b4b",
+      "currency": "USD",
+      "rows": 6671,
+      "first": "2000-05-26",
+      "last": "2026-12-04",
+      "dividend_events": 108,
+      "split_events": 2
+    },
+    "IJPA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IJPA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "019e1d846b8419b8391c0c0b4395e0c7410546c80422ae78f167857455a0010a",
+      "currency": "USD",
+      "rows": 4345,
+      "first": "2009-09-25",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IJPD.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IJPD.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6761c472622c3c23dd688870f648389da184168a274726019f2c8a454ad23116",
+      "currency": "USD",
+      "rows": 3333,
+      "first": "2013-09-30",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IJR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IJR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c3ca6932d1a7ff9cd1582d9825e00466c15143470242b6636884b3edd2d28c92",
+      "currency": "USD",
+      "rows": 6671,
+      "first": "2000-05-26",
+      "last": "2026-12-04",
+      "dividend_events": 106,
+      "split_events": 2
+    },
+    "IMID.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IMID.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "fc6851c2b771c1c7b65ec9532fcf272611adff4ae8279b37d79aaffc1d631570",
+      "currency": "USD",
+      "rows": 3933,
+      "first": "2011-05-16",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "INDA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/INDA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c069ae7cc22a1df1e4c0e8c819cf50055e3c0eccd22f7c4c034e2cebdfb08f27",
+      "currency": "USD",
+      "rows": 3731,
+      "first": "2012-02-03",
+      "last": "2026-12-04",
+      "dividend_events": 22,
+      "split_events": 0
+    },
+    "ISAC.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISAC.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2de4a342926438010e5ad33a8a80d5b877fad8de64a18f8ece075f50c5fe2d65",
+      "currency": "USD",
+      "rows": 3821,
+      "first": "2011-10-21",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ISFD.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ISFD.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f6610c8aa4828ed1bd177202207712cbc6a1e6ab79d8a953979d09a52c04bc3b",
+      "currency": "USD",
+      "rows": 2307,
+      "first": "2017-10-19",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "ITA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ITA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f7ab87934e5e70e3d2c4016323f904a60feebf8a81c83f2b554c5e770ae90870",
+      "currency": "USD",
+      "rows": 5179,
+      "first": "2006-05-05",
+      "last": "2026-12-04",
+      "dividend_events": 82,
+      "split_events": 2
+    },
+    "ITB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ITB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9291d9331d902646f766821fe95a34da6079b516f8910a008938364e44a87b14",
+      "currency": "USD",
+      "rows": 5179,
+      "first": "2006-05-05",
+      "last": "2026-12-04",
+      "dividend_events": 82,
+      "split_events": 0
+    },
+    "ITOT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ITOT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b8ac217f5313ef17f431451c21f1ec27413350d3535d57044179ecb064d7bfd7",
+      "currency": "USD",
+      "rows": 5754,
+      "first": "2004-01-23",
+      "last": "2026-12-04",
+      "dividend_events": 93,
+      "split_events": 2
+    },
+    "IUVL.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IUVL.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d4f35b7a732dfa25528c072996b125293cfa5b845ce6b0b943be8b18c5cdf9a4",
+      "currency": "USD",
+      "rows": 2564,
+      "first": "2016-10-13",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IVLU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IVLU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "e58eb026622c2e5c5c32208cc14abb7cdd14b59654089464b6d1bf4c8698b263",
+      "currency": "USD",
+      "rows": 2866,
+      "first": "2015-07-15",
+      "last": "2026-12-04",
+      "dividend_events": 23,
+      "split_events": 0
+    },
+    "IVV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IVV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "45c70faadda99b38819a728a01c57d589a344404df76b5cd4f28d56955ad7d97",
+      "currency": "USD",
+      "rows": 6676,
+      "first": "2000-05-19",
+      "last": "2026-12-04",
+      "dividend_events": 108,
+      "split_events": 0
+    },
+    "IVVB11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IVVB11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "da76a76813b88ec6d33c6a9e4286601b468820f292734d9737ddc71725dd84e6",
+      "currency": "BRL",
+      "rows": 3136,
+      "first": "2014-04-29",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IWDA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWDA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0b3609f880875e955839d9d21bae6100c7cf92d827d6e33d7cb607f06038d15f",
+      "currency": "USD",
+      "rows": 4345,
+      "first": "2009-09-25",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IWF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3a85bf8448fc3b96d8570248110534b373490e85a6e4665b367125291365d172",
+      "currency": "USD",
+      "rows": 6671,
+      "first": "2000-05-26",
+      "last": "2026-12-04",
+      "dividend_events": 108,
+      "split_events": 1
+    },
+    "IWM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "db2abab2e67b7b9f021f15b38b229d109d1593a30dcf5de4b0dd59d517b825df",
+      "currency": "USD",
+      "rows": 6671,
+      "first": "2000-05-26",
+      "last": "2026-12-04",
+      "dividend_events": 107,
+      "split_events": 1
+    },
+    "IWMO.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWMO.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "bb393663a15cc093e31f8a0cf762a394976c62e72bf02a991293ee4bf4e2d483",
+      "currency": "USD",
+      "rows": 3076,
+      "first": "2014-10-06",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IWQU.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWQU.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1e619e35ccdf28780fc62d740e29a00b59ba2fbbe6b95682d3def858554e921f",
+      "currency": "USD",
+      "rows": 3076,
+      "first": "2014-10-06",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IWVL.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWVL.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "40730c9f3acf1a42725251b2d70347facc8bd7daeeb2fe8e271dc97189b962ed",
+      "currency": "USD",
+      "rows": 3076,
+      "first": "2014-10-06",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "IXG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IXG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "bea8c1b57d289c02c7cb3bdb3f460a01c2a181c6b51dad725ceb280ce4720398",
+      "currency": "USD",
+      "rows": 6297,
+      "first": "2001-11-26",
+      "last": "2026-12-04",
+      "dividend_events": 46,
+      "split_events": 0
+    },
+    "IXJ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IXJ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "44652ae7d7c3f051832c3de279efac5e06e41d829f431e0e9dda152fbe576dcb",
+      "currency": "USD",
+      "rows": 6297,
+      "first": "2001-11-26",
+      "last": "2026-12-04",
+      "dividend_events": 47,
+      "split_events": 1
+    },
+    "IXUS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IXUS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "011972e7886d26f17bbf8abf7ff299c4a2d911dbed3613602fd6a70ea44434c3",
+      "currency": "USD",
+      "rows": 3548,
+      "first": "2012-10-24",
+      "last": "2026-12-04",
+      "dividend_events": 29,
+      "split_events": 0
+    },
+    "IYT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IYT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8f4ee8f19c521524ee170a2eeec8478a0a69ffed6a3836c948d5bc95a6d97545",
+      "currency": "USD",
+      "rows": 5768,
+      "first": "2004-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 91,
+      "split_events": 1
+    },
+    "JAAA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JAAA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "70fa53bc030d7b0f3c7f6116b905fbf3db6745082d238116e4f80858bd9cb3a0",
+      "currency": "USD",
+      "rows": 1540,
+      "first": "2020-10-19",
+      "last": "2026-12-04",
+      "dividend_events": 72,
+      "split_events": 0
+    },
+    "JEPI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JEPI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6e9245781c5ed77dffc071287bf92934ffa43f2a7cbe89726fb6390312464e7b",
+      "currency": "USD",
+      "rows": 1644,
+      "first": "2020-05-21",
+      "last": "2026-12-04",
+      "dividend_events": 77,
+      "split_events": 0
+    },
+    "JEPQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JEPQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d3286e3dafcc0b8dad9e8822292f85c026399b58944640fc99a39524e8d00fe4",
+      "currency": "USD",
+      "rows": 1152,
+      "first": "2022-05-04",
+      "last": "2026-12-04",
+      "dividend_events": 54,
+      "split_events": 0
+    },
+    "JNK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JNK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f83fb3acf9c3c2696af383192ae45c033bd41a71b2e7f23607ef7ec30210b6c8",
+      "currency": "USD",
+      "rows": 4781,
+      "first": "2007-12-04",
+      "last": "2026-12-04",
+      "dividend_events": 227,
+      "split_events": 1
+    },
+    "JPST": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JPST?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a5dc38f68fa678807a483e0e97e5c437cfc2867a807b095ff664428f938e7121",
+      "currency": "USD",
+      "rows": 2400,
+      "first": "2017-05-19",
+      "last": "2026-12-04",
+      "dividend_events": 116,
+      "split_events": 0
+    },
+    "JQUA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/JQUA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4180002023858fd34d98faa24313d5489b0c033c7bb9efec948e5c215d17e6f9",
+      "currency": "USD",
+      "rows": 2279,
+      "first": "2017-11-09",
+      "last": "2026-12-04",
+      "dividend_events": 37,
+      "split_events": 0
+    },
+    "KBE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KBE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b335daf2db6ed5d95fc23f2b79a5485d5f2d891e3e25add79b4163cc20156578",
+      "currency": "USD",
+      "rows": 5296,
+      "first": "2005-11-15",
+      "last": "2026-12-04",
+      "dividend_events": 84,
+      "split_events": 0
+    },
+    "KSA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KSA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "72a574198051a4fd1b1ed6b72bd787b5925e4b864467523f5d337b9d6710024c",
+      "currency": "USD",
+      "rows": 2821,
+      "first": "2015-09-17",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 0
+    },
+    "KWEB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KWEB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a4534f24659a34d23ea2a711d2071ad1814a1f912c41cfaabaee15c0999eb5ea",
+      "currency": "USD",
+      "rows": 3357,
+      "first": "2013-08-01",
+      "last": "2026-12-04",
+      "dividend_events": 14,
+      "split_events": 0
+    },
+    "LIT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LIT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c127d47d60e88729e925614649213975050b72fec3e522bfb4403336aa4c6c19",
+      "currency": "USD",
+      "rows": 4118,
+      "first": "2010-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 1
+    },
+    "LQD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LQD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "85655cf66a48c8c254f6969dedfee78894d372f94f19b8e22539fb8aa7869b20",
+      "currency": "USD",
+      "rows": 6128,
+      "first": "2002-07-30",
+      "last": "2026-12-04",
+      "dividend_events": 291,
+      "split_events": 0
+    },
+    "MBB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MBB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d07d1713cbaf394f5448ef05ad884134afecdfb86a6e73c8d67dcdffc6f4c5a7",
+      "currency": "USD",
+      "rows": 4963,
+      "first": "2007-03-16",
+      "last": "2026-12-04",
+      "dividend_events": 228,
+      "split_events": 0
+    },
+    "MCHI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MCHI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ee6bae380f6820fb343f6505aaebe4fd486c23f39a7dc022f7604c206411c38e",
+      "currency": "USD",
+      "rows": 3944,
+      "first": "2011-03-31",
+      "last": "2026-12-04",
+      "dividend_events": 31,
+      "split_events": 0
+    },
+    "MDY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MDY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "56aa2276ab4b7281c3c0c298b8af85e1ea9886621707c0503e55d9e8b96f5bcb",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 116,
+      "split_events": 0
+    },
+    "MEUS.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MEUS.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a67542441df6470a2acb7d911b03af42b65124675401fec3ac9738d66a7eba8a",
+      "currency": "USD",
+      "rows": 660,
+      "first": "2024-04-29",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "MOAT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MOAT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "748600bf4ef7513ae1151bab2233f5f62516995fcfa518026c62397505d233cd",
+      "currency": "USD",
+      "rows": 3675,
+      "first": "2012-04-25",
+      "last": "2026-12-04",
+      "dividend_events": 14,
+      "split_events": 0
+    },
+    "MOO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MOO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4aa91530566de99785a5a00ec1c407ba9f0d8bf01fd30162e84c44c1d6993bd7",
+      "currency": "USD",
+      "rows": 4844,
+      "first": "2007-09-05",
+      "last": "2026-12-04",
+      "dividend_events": 20,
+      "split_events": 0
+    },
+    "MORT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MORT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "49ae29b17e31581f30833d3a913736aad27111c7c330b3081820982b787fb297",
+      "currency": "USD",
+      "rows": 3848,
+      "first": "2011-08-17",
+      "last": "2026-12-04",
+      "dividend_events": 60,
+      "split_events": 0
+    },
+    "MTUM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MTUM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "643f164ee0d9e5a10b5fa603a74a29e1959e5fe2ff1b957a92a8f649112360ee",
+      "currency": "USD",
+      "rows": 3430,
+      "first": "2013-04-18",
+      "last": "2026-12-04",
+      "dividend_events": 54,
+      "split_events": 1
+    },
+    "MUB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MUB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "daca604632c1cefcceb01ad3519908801f4125a5dfd585e4e3e949237be85182",
+      "currency": "USD",
+      "rows": 4841,
+      "first": "2007-09-10",
+      "last": "2026-12-04",
+      "dividend_events": 228,
+      "split_events": 0
+    },
+    "NASD11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NASD11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "89b55ad0bfdd4e1d88262817d2150fc032cad507305b977365dea834c3b2865c",
+      "currency": "BRL",
+      "rows": 1381,
+      "first": "2021-05-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "NIFTYBEES.NS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYBEES.NS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "aea19e824a2fc9dc0d8d57e96d10769434ee7d30a5f46ff01daba72727ae7f1e",
+      "currency": "INR",
+      "rows": 4417,
+      "first": "2009-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "PAVE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PAVE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "fd58585ac509310c9c20ba3bbe26dc9609d5277579f0d8a71e31a63873b283ee",
+      "currency": "USD",
+      "rows": 2451,
+      "first": "2017-03-08",
+      "last": "2026-12-04",
+      "dividend_events": 17,
+      "split_events": 0
+    },
+    "PHO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PHO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b2751a0e0c90721d5687da667cc3af4ee4e8620cd3913ba19a202130e55e1c04",
+      "currency": "USD",
+      "rows": 5282,
+      "first": "2005-12-06",
+      "last": "2026-12-04",
+      "dividend_events": 73,
+      "split_events": 0
+    },
+    "PIBB11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PIBB11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4140bf7864270da23778cb762b38aae531665089446678ce945b51e58e6d5382",
+      "currency": "BRL",
+      "rows": 4702,
+      "first": "2008-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "PPH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PPH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c72211b700fe3b901485ca00560db5a0fcb9a6017616a17e6ec3dbf5b2bec58d",
+      "currency": "USD",
+      "rows": 6752,
+      "first": "2000-02-01",
+      "last": "2026-12-04",
+      "dividend_events": 496,
+      "split_events": 1
+    },
+    "QAT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QAT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c8e717e7e2ab9cd0c5f11a44b90631fbf5efbbaf88b52e0f2a27786bd11e8254",
+      "currency": "USD",
+      "rows": 3169,
+      "first": "2014-05-01",
+      "last": "2026-12-04",
+      "dividend_events": 20,
+      "split_events": 0
+    },
+    "QQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "fc6349e4f2f67f493ef5126a99e540c08a4d3cbbd8ec5b5b1ef4b42ce470d378",
+      "currency": "USD",
+      "rows": 6979,
+      "first": "1999-03-10",
+      "last": "2026-12-04",
+      "dividend_events": 90,
+      "split_events": 1
+    },
+    "QQQM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d960bd944883ea8112a4afdae38c825bf9d058bc1a39afc2ac00ffa9fcf955b1",
+      "currency": "USD",
+      "rows": 1544,
+      "first": "2020-10-13",
+      "last": "2026-12-04",
+      "dividend_events": 24,
+      "split_events": 0
+    },
+    "QUAL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QUAL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "aff8e504dc65f82510e662967d63e4ae241976e9326aa76fb2b1e3a2a1d13ec5",
+      "currency": "USD",
+      "rows": 3367,
+      "first": "2013-07-18",
+      "last": "2026-12-04",
+      "dividend_events": 52,
+      "split_events": 1
+    },
+    "R2US.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/R2US.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c98696caf9a8e1b50a4e954ffc6bed75704b02c526328a1ff2517be56f5b5b12",
+      "currency": "USD",
+      "rows": 3144,
+      "first": "2014-06-30",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "REM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/REM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d13955c7d6c006ce473b09d511a40bbdb8a61b04686e7f4d3963ee13ac785abe",
+      "currency": "USD",
+      "rows": 4929,
+      "first": "2007-05-04",
+      "last": "2026-12-04",
+      "dividend_events": 79,
+      "split_events": 1
+    },
+    "RSP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "82da698552c3fa7daf118f7820d975ccd91bb509fa56d255ca8d236e1872ce84",
+      "currency": "USD",
+      "rows": 5938,
+      "first": "2003-05-01",
+      "last": "2026-12-04",
+      "dividend_events": 93,
+      "split_events": 1
+    },
+    "SAEM.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SAEM.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5f1df33482874fe38f395a7050d023338f8ac19ebfff1b9dd599bcd02bd2c683",
+      "currency": "USD",
+      "rows": 2054,
+      "first": "2018-10-19",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "SCHA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7a5f4cdf3bf488541c04afc808a121e7c538d68677b3a4cd5acf80b72a613f3f",
+      "currency": "USD",
+      "rows": 4298,
+      "first": "2009-11-03",
+      "last": "2026-12-04",
+      "dividend_events": 69,
+      "split_events": 2
+    },
+    "SCHB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ed4afd33c9a870edd9df313284f5e427fcc8276f9348a0183dd688aedbb3b5da",
+      "currency": "USD",
+      "rows": 4298,
+      "first": "2009-11-03",
+      "last": "2026-12-04",
+      "dividend_events": 69,
+      "split_events": 2
+    },
+    "SCHD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8bd39d2184ee9478facab843a6a2d34452d011cbdc6db6307c9277bbd87ad1d8",
+      "currency": "USD",
+      "rows": 3803,
+      "first": "2011-10-20",
+      "last": "2026-12-04",
+      "dividend_events": 60,
+      "split_events": 1
+    },
+    "SCHE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "566249c89004a891020d81464cf6aac87bd3d10690aef6b6a27a185dbf397f2b",
+      "currency": "USD",
+      "rows": 4249,
+      "first": "2010-01-14",
+      "last": "2026-12-04",
+      "dividend_events": 27,
+      "split_events": 0
+    },
+    "SCHF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "09d310502716c56a01a6453575b34babfeac4b355c989fb056d3dd0521af4be4",
+      "currency": "USD",
+      "rows": 4298,
+      "first": "2009-11-03",
+      "last": "2026-12-04",
+      "dividend_events": 26,
+      "split_events": 1
+    },
+    "SCHG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7322fc8f37c4b142970212190d8a93949190e89d240f221bd7257e6cb99b37b4",
+      "currency": "USD",
+      "rows": 4257,
+      "first": "2010-01-04",
+      "last": "2026-12-04",
+      "dividend_events": 70,
+      "split_events": 2
+    },
+    "SCHH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6d461c9a5d0cd8e47721f38bb0899c4771c7015713995fb044dcda55a3fc6097",
+      "currency": "USD",
+      "rows": 3997,
+      "first": "2011-01-13",
+      "last": "2026-12-04",
+      "dividend_events": 66,
+      "split_events": 1
+    },
+    "SCHP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5b460d9527543932221647240fe42ed033492cc085a59ad7c698d4a198fb5e9c",
+      "currency": "USD",
+      "rows": 4109,
+      "first": "2010-08-05",
+      "last": "2026-12-04",
+      "dividend_events": 133,
+      "split_events": 1
+    },
+    "SCHV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SCHV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "55c2fa8cbd3120d7d7ffb3bbf24a4838cb06f4b70c0f4cf1b28490ce1765df53",
+      "currency": "USD",
+      "rows": 4269,
+      "first": "2009-12-15",
+      "last": "2026-12-04",
+      "dividend_events": 68,
+      "split_events": 1
+    },
+    "SGOL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SGOL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6543ea245ae58b46f5fe3f40bf239bb78657a0132b7a5f8dde733fc6271b80c5",
+      "currency": "USD",
+      "rows": 4337,
+      "first": "2009-09-09",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "SGOV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SGOV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "982d175108e85c5372073d7d7928758ce7614c5e91eb1d5926f3e5c36913a056",
+      "currency": "USD",
+      "rows": 1638,
+      "first": "2020-06-01",
+      "last": "2026-12-04",
+      "dividend_events": 76,
+      "split_events": 0
+    },
+    "SHY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d7cadb319c1c0e200f7cb507fdc776b6ff2d505d59244afb7a3c170ad24d6b63",
+      "currency": "USD",
+      "rows": 6128,
+      "first": "2002-07-30",
+      "last": "2026-12-04",
+      "dividend_events": 291,
+      "split_events": 0
+    },
+    "SLV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SLV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a66f82d581126a6680094771f81251109d18c675b947f38a88a6bada7e63c8bf",
+      "currency": "USD",
+      "rows": 5184,
+      "first": "2006-04-28",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 1
+    },
+    "SMAL11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMAL11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ee8b8a72801b6d0bf005a5728005da3b779a3ce7c738840f2c97cae6bd1abd12",
+      "currency": "BRL",
+      "rows": 4473,
+      "first": "2008-11-28",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "SMH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "7c17ac6aa1a1775b628aeb951f6c247df23576c009c1e8cdffede1ff4ea272ff",
+      "currency": "USD",
+      "rows": 6666,
+      "first": "2000-06-05",
+      "last": "2026-12-04",
+      "dividend_events": 14,
+      "split_events": 1
+    },
+    "SPHQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPHQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5b4618e82df1c81bc05cb291157f401550b02dd828ea30d1fc24f24ac7562925",
+      "currency": "USD",
+      "rows": 5282,
+      "first": "2005-12-06",
+      "last": "2026-12-04",
+      "dividend_events": 62,
+      "split_events": 0
+    },
+    "SPY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4abea2fd942e16ba43e29d2a50d84174923ec54c58c0c5bbc3efc1bfbabc3c3f",
+      "currency": "USD",
+      "rows": 7276,
+      "first": "1998-01-02",
+      "last": "2026-12-04",
+      "dividend_events": 116,
+      "split_events": 0
+    },
+    "SPYM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPYM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "16f1ea53234293e1360d000caedb3eba578eddf7f54337d7683b979e74d0398d",
+      "currency": "USD",
+      "rows": 5296,
+      "first": "2005-11-15",
+      "last": "2026-12-04",
+      "dividend_events": 84,
+      "split_events": 1
+    },
+    "STIP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/STIP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "99b93a08cacb54cd6c74336799e68fc6d530734d18ce17c5dccc558b353f48bd",
+      "currency": "USD",
+      "rows": 4025,
+      "first": "2010-12-03",
+      "last": "2026-12-04",
+      "dividend_events": 121,
+      "split_events": 0
+    },
+    "THD": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/THD?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "53ad909d3039c828becbc3a5b037df1120c6b4e212bd9a93761973fb99c273f4",
+      "currency": "USD",
+      "rows": 4701,
+      "first": "2008-04-01",
+      "last": "2026-12-04",
+      "dividend_events": 37,
+      "split_events": 0
+    },
+    "TIP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TIP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0a90c41e901151b46c779e1c018768408b04b4485a4a3b7bdfb6046893e98a65",
+      "currency": "USD",
+      "rows": 5786,
+      "first": "2003-12-05",
+      "last": "2026-12-04",
+      "dividend_events": 203,
+      "split_events": 0
+    },
+    "TLT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6dfffa60bf6a7ebfd03a17c0ed4ee80d2266354e0b1e0798a433fa47b48144a3",
+      "currency": "USD",
+      "rows": 6128,
+      "first": "2002-07-30",
+      "last": "2026-12-04",
+      "dividend_events": 290,
+      "split_events": 0
+    },
+    "TUR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TUR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a9eb9c677d59e5c7f97581e35d95d39b28323797ff807f2078da8afae105749e",
+      "currency": "USD",
+      "rows": 4703,
+      "first": "2008-03-28",
+      "last": "2026-12-04",
+      "dividend_events": 33,
+      "split_events": 0
+    },
+    "UAE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/UAE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4bfd528b125983da3937a2c757c76d1c2c803586b5196d358f355af1702211c4",
+      "currency": "USD",
+      "rows": 3169,
+      "first": "2014-05-01",
+      "last": "2026-12-04",
+      "dividend_events": 26,
+      "split_events": 0
+    },
+    "URA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/URA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "95a8e5819df060f3945a16c148c0a08ac0283ee0f956a3a17788377d50e1cc2e",
+      "currency": "USD",
+      "rows": 4044,
+      "first": "2010-11-05",
+      "last": "2026-12-04",
+      "dividend_events": 20,
+      "split_events": 2
+    },
+    "USMV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/USMV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ce0163821a3864a17a0941020aa651922c565dac6ae6d531ec90954f6e4d52b7",
+      "currency": "USD",
+      "rows": 3803,
+      "first": "2011-10-20",
+      "last": "2026-12-04",
+      "dividend_events": 62,
+      "split_events": 0
+    },
+    "VAPU.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VAPU.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "38bb703d462a5b5bb12c50ea7b8ee4fa530b917269cca86dcbec0e83df5a13df",
+      "currency": "USD",
+      "rows": 1819,
+      "first": "2019-09-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ea497f1d8fcfdcd3f2c14948fcafb322591377f7eb7b1d32efb3c9ca4a4985dc",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 68,
+      "split_events": 0
+    },
+    "VBK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VBK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d659255e9dcab9d8e9766063f920c8aded52f3291a246101ed0242767c45c389",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 64,
+      "split_events": 0
+    },
+    "VBR": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VBR?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "ba7d5f96b3c0f8624060b015ac23d5a4b9891c8965df8b98efaf967023ae7675",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 67,
+      "split_events": 0
+    },
+    "VCIT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VCIT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3399c18e35d5290bd74c759857e541a2277d298a9e5a62d4e3bec88894983d81",
+      "currency": "USD",
+      "rows": 4284,
+      "first": "2009-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 202,
+      "split_events": 0
+    },
+    "VCLT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VCLT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b21fed4ebc58ea7adb5fb59192e3f9cc8d5b819f569b4ee438a140163dce57ed",
+      "currency": "USD",
+      "rows": 4284,
+      "first": "2009-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 203,
+      "split_events": 0
+    },
+    "VCSH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VCSH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3764403987ab4f9f0bb8aec37809d06cf8158c1a4867bdf840d430a890bee063",
+      "currency": "USD",
+      "rows": 4284,
+      "first": "2009-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 202,
+      "split_events": 0
+    },
+    "VEA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VEA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "40f83f4a481fb20a708e6040f4c6c0f6e895214e1547f8465fdb2fa47935c458",
+      "currency": "USD",
+      "rows": 4872,
+      "first": "2007-07-26",
+      "last": "2026-12-04",
+      "dividend_events": 67,
+      "split_events": 0
+    },
+    "VFEA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VFEA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3b256f1f7d48f0a91b5da40972d4c926f7b83af461d257047f2b6b389f7571a9",
+      "currency": "USD",
+      "rows": 1819,
+      "first": "2019-09-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VGIT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VGIT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9580766b4d1fc45c2c49743ea7a3d1351a00f8556b20187b339a4ada115254a3",
+      "currency": "USD",
+      "rows": 4284,
+      "first": "2009-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 202,
+      "split_events": 0
+    },
+    "VGK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VGK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "84131b0d00d09f26f89be01c2bcb0f4423addf8bb41f5bd919d11798d14f782a",
+      "currency": "USD",
+      "rows": 5470,
+      "first": "2005-03-10",
+      "last": "2026-12-04",
+      "dividend_events": 65,
+      "split_events": 0
+    },
+    "VGSH": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VGSH?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c9f5af24928b748475da86c04e102a60d1c4985c9a99a345cb17f43e63ffcb7e",
+      "currency": "USD",
+      "rows": 4284,
+      "first": "2009-11-23",
+      "last": "2026-12-04",
+      "dividend_events": 202,
+      "split_events": 0
+    },
+    "VGT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VGT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2edd09189a031401f918bc7404c7c2a73a7fb75b639e12cf0fd6b63147798786",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 55,
+      "split_events": 1
+    },
+    "VHVE.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VHVE.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c5ff5ac35e065a4be4dd3a825d051efb5ff2857185e88cb8e56c8d4e2d7f2101",
+      "currency": "USD",
+      "rows": 1819,
+      "first": "2019-09-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VHYA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VHYA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "da62d6431629a8c24c1ad044fd52155824eceedcf6893c03f76cc394b1dc4b26",
+      "currency": "USD",
+      "rows": 1819,
+      "first": "2019-09-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VHYL.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VHYL.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "862f53eb7ea4aaffc79edc8e607216c8515e45030d952fc90db6c1137a5a1959",
+      "currency": "GBP",
+      "rows": 3423,
+      "first": "2013-05-21",
+      "last": "2026-12-04",
+      "dividend_events": 51,
+      "split_events": 0
+    },
+    "VIG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VIG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c256fec7db0513e06f27e281107d42ef8afacff93cb0b5dcaffa03ef50313fc3",
+      "currency": "USD",
+      "rows": 5182,
+      "first": "2006-05-02",
+      "last": "2026-12-04",
+      "dividend_events": 82,
+      "split_events": 0
+    },
+    "VIS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VIS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "87a43e6421468010e44b2f2f97120a06e85c10d5fa7294e15d2d0563bd015860",
+      "currency": "USD",
+      "rows": 5582,
+      "first": "2004-09-29",
+      "last": "2026-12-04",
+      "dividend_events": 55,
+      "split_events": 0
+    },
+    "VJPA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VJPA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d484335a6eaa119981c2c6490f03369342aca4324df7a27f3dbbb1c33ae9c8f8",
+      "currency": "USD",
+      "rows": 1819,
+      "first": "2019-09-24",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VNM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VNM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "890af0c27e8136c10b31ba20935f3acbea1123b9232f6d9901b9b5c877e36d77",
+      "currency": "USD",
+      "rows": 4354,
+      "first": "2009-08-14",
+      "last": "2026-12-04",
+      "dividend_events": 21,
+      "split_events": 0
+    },
+    "VNQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VNQ?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "cdc60a6a347b290ee2c2bb0be3c098049a32db23de299d74e70797e69d6ae7ef",
+      "currency": "USD",
+      "rows": 5582,
+      "first": "2004-09-29",
+      "last": "2026-12-04",
+      "dividend_events": 88,
+      "split_events": 0
+    },
+    "VNQI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VNQI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "8d6ec6baf749ab6d051cd51798222e87e40033816e5b79002b0c38f7a82c9cd6",
+      "currency": "USD",
+      "rows": 4048,
+      "first": "2010-11-01",
+      "last": "2026-12-04",
+      "dividend_events": 35,
+      "split_events": 0
+    },
+    "VO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "406cf40846a4e9d35860d101283f43587e8a670ce709abab45f810a8af58a36d",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 65,
+      "split_events": 1
+    },
+    "VOO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VOO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "14dbf92f6b969efac14a5f1a045fed34520d8d5c9652acca9165b8b98ddc8f96",
+      "currency": "USD",
+      "rows": 4085,
+      "first": "2010-09-09",
+      "last": "2026-12-04",
+      "dividend_events": 64,
+      "split_events": 1
+    },
+    "VOOG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VOOG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f78e1f58183b8503cd68717493d8019a8525d095f131fabdedc70da494d41741",
+      "currency": "USD",
+      "rows": 4085,
+      "first": "2010-09-09",
+      "last": "2026-12-04",
+      "dividend_events": 64,
+      "split_events": 1
+    },
+    "VOT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VOT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0183eb2259ef5e6ba056ac8b4f919f932a020e335424d719d7503253a8514073",
+      "currency": "USD",
+      "rows": 5101,
+      "first": "2006-08-25",
+      "last": "2026-12-04",
+      "dividend_events": 62,
+      "split_events": 0
+    },
+    "VPL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VPL?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b5e5944de747b0cd22ef7214195f0cdb832f3de9f6b65c1545706ca5bab8bb18",
+      "currency": "USD",
+      "rows": 5470,
+      "first": "2005-03-10",
+      "last": "2026-12-04",
+      "dividend_events": 61,
+      "split_events": 0
+    },
+    "VT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2f09d745a943659300cb91b4beabe3ba427709f74696ac4f48a649b2eabc681d",
+      "currency": "USD",
+      "rows": 4640,
+      "first": "2008-06-26",
+      "last": "2026-12-04",
+      "dividend_events": 61,
+      "split_events": 0
+    },
+    "VTEB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VTEB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "29bc1133dc79a5db8006adea30a074dd45e421c36b19a46939470ed2f1cfd5b9",
+      "currency": "USD",
+      "rows": 2837,
+      "first": "2015-08-25",
+      "last": "2026-12-04",
+      "dividend_events": 135,
+      "split_events": 0
+    },
+    "VTI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "98a7918eef38ff824e73e6b348991eb1f335a25e8a75a14eb8e11b6f88f0628d",
+      "currency": "USD",
+      "rows": 6406,
+      "first": "2001-06-15",
+      "last": "2026-12-04",
+      "dividend_events": 102,
+      "split_events": 1
+    },
+    "VTIP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VTIP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "dbebe2f1bdd068ee69640dc93874112344223d066a18a3ca258fb83390b4036f",
+      "currency": "USD",
+      "rows": 3554,
+      "first": "2012-10-16",
+      "last": "2026-12-04",
+      "dividend_events": 36,
+      "split_events": 0
+    },
+    "VTV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VTV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "598072047d8c8641536deb53dbaf8da3883f7c36182e671208f6a9d984bb4cac",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 91,
+      "split_events": 0
+    },
+    "VUAA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VUAA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "074131f9a1b6e0a96d9290ba026a59edf2a1808ab37ccc2091f65dae3c9283a5",
+      "currency": "USD",
+      "rows": 1912,
+      "first": "2019-05-14",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VUG": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VUG?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "44a441b9b1e239ca28b17f0e90251acd67781734e2ff79409eabf1ffff971144",
+      "currency": "USD",
+      "rows": 5749,
+      "first": "2004-01-30",
+      "last": "2026-12-04",
+      "dividend_events": 91,
+      "split_events": 1
+    },
+    "VUSA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VUSA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0b41c45f030f10bc2d90f201553ac6f9eb49a3551554fabdaa9b43761d75c8d2",
+      "currency": "GBP",
+      "rows": 3673,
+      "first": "2012-05-22",
+      "last": "2026-12-04",
+      "dividend_events": 51,
+      "split_events": 0
+    },
+    "VWCG.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VWCG.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "2da9c95591e40d17fb5ea71349221fd2b34345fb1b50c7e19e1039e26ad5a0f2",
+      "currency": "USD",
+      "rows": 1862,
+      "first": "2019-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VWO": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VWO?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "afe755dd2f1c68800ed4330f0110fc1fe9292316a7f30bf82e331c1bbf8c86fd",
+      "currency": "USD",
+      "rows": 5470,
+      "first": "2005-03-10",
+      "last": "2026-12-04",
+      "dividend_events": 63,
+      "split_events": 1
+    },
+    "VWRA.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VWRA.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9cfe0ccce1a1271ebdb55a734a56f142e4bcb062f218c435dc60f1c1bf2c7ba7",
+      "currency": "USD",
+      "rows": 1863,
+      "first": "2019-07-23",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VWRA11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VWRA11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "c39285e05a32af4756e2c3d0214a994f52137ef17fe864d0dded9cebbfbb1986",
+      "currency": "BRL",
+      "rows": 294,
+      "first": "2025-09-30",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "VWRD.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VWRD.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "82ea66de19dfc701a4d1cb61b3a2a82344794f1dd53071cbe134dd1e8f0bf679",
+      "currency": "USD",
+      "rows": 3674,
+      "first": "2012-05-22",
+      "last": "2026-12-04",
+      "dividend_events": 55,
+      "split_events": 0
+    },
+    "VXF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VXF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "fa91f93292464f836bbdd411627a4276aa60fc8527e14dd9fcbf1f07009721ca",
+      "currency": "USD",
+      "rows": 6270,
+      "first": "2002-01-04",
+      "last": "2026-12-04",
+      "dividend_events": 70,
+      "split_events": 1
+    },
+    "VXUS": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VXUS?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "d27b85e3a03ab96c9880e0b941c24bba729dd3491a926da75e087ead82232762",
+      "currency": "USD",
+      "rows": 3987,
+      "first": "2011-01-28",
+      "last": "2026-12-04",
+      "dividend_events": 58,
+      "split_events": 0
+    },
+    "VYM": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/VYM?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "dff7b1d6bc8b54da7862ba452d1b0d3d599ef7d25f11223592b22a6bf562a0ea",
+      "currency": "USD",
+      "rows": 5043,
+      "first": "2006-11-16",
+      "last": "2026-12-04",
+      "dividend_events": 80,
+      "split_events": 0
+    },
+    "WEBN.DE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/WEBN.DE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "46940cd11978811ba6a2157398195f42746f1c9b7a6363b27f7b6968539ee2b8",
+      "currency": "EUR",
+      "rows": 608,
+      "first": "2024-07-15",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "WRLD11.SA": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/WRLD11.SA?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "cf9085eef7a831b0ed8c85ec195cc6640097bc8a9419f5af907613faf167b4cd",
+      "currency": "BRL",
+      "rows": 1279,
+      "first": "2021-10-19",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "WSML.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/WSML.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "9a4c17731c0f8a854219c538ab0fb4ee95fa2c135501c50a5f2cb54c55655ee4",
+      "currency": "USD",
+      "rows": 2197,
+      "first": "2018-03-27",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "XDEW.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XDEW.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "72730bf937b7be166c1e1084388f3257f44beaf9ce00c209282e6c217e7b05f7",
+      "currency": "USD",
+      "rows": 3159,
+      "first": "2014-06-10",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "XEOU.L": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XEOU.L?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "cd51e45238492bbbf7510b0f2d538019265ef909b8c1b3cd5e8cac3ae66154a3",
+      "currency": "USD",
+      "rows": 2936,
+      "first": "2015-04-21",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "XLB": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "4d3c13f90bc63afa8efb266c387dfd693f7e8781d031e5e18156515d3a02d13e",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 111,
+      "split_events": 1
+    },
+    "XLC": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "0603a6b26ee8ef5d5ffbb4e0b33b83ea22a8037cf3871d0292f55c54a9c98606",
+      "currency": "USD",
+      "rows": 2128,
+      "first": "2018-06-19",
+      "last": "2026-12-04",
+      "dividend_events": 33,
+      "split_events": 0
+    },
+    "XLE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "1b277c554fd1994713ea570f227a2fc3c1baa48f1b1aa80ae1a79b41a89c4c0b",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 112,
+      "split_events": 1
+    },
+    "XLF": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "128f2939bd29919a3038fc8c7699513230c79c6b7cd68bafc218e3e4b854e4f3",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 111,
+      "split_events": 1
+    },
+    "XLI": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "fe364728f6d544838a858c833056db03db86743e9a21490dcd49de5fc6a8ba55",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 110,
+      "split_events": 0
+    },
+    "XLK": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "a0c7742d76e0ebb77825ca189330827e577f76f4f456b331d033ebbef1f9bacc",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 85,
+      "split_events": 1
+    },
+    "XLP": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "b3ea531dff6006adf069326f3d6f3b5076787ab22fe376b6a79f98a1c36a78b1",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 111,
+      "split_events": 0
+    },
+    "XLRE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "5ea2ee647fc765d278fea2b61aa02a9af5f5fcb60e258cbd43832961185b36c2",
+      "currency": "USD",
+      "rows": 2806,
+      "first": "2015-10-08",
+      "last": "2026-12-04",
+      "dividend_events": 44,
+      "split_events": 0
+    },
+    "XLU": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "834ebad06e2bd7c0e4bff2a7cc2f8c839d826e8e3427aa4e3f0d67c24e405f96",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 112,
+      "split_events": 1
+    },
+    "XLV": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6dd84fb29469bc3a319e132efe2ff2ec9301522985b77da675a2060ef204b2f3",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 106,
+      "split_events": 0
+    },
+    "XLY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "3bb5482b848eb72d12d96e17b3e05e1f3377bf184e3fd7b32a42d724f68a3e50",
+      "currency": "USD",
+      "rows": 7031,
+      "first": "1998-12-22",
+      "last": "2026-12-04",
+      "dividend_events": 111,
+      "split_events": 1
+    },
+    "XME": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XME?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "f06cf8c4ec0d70128142a366bf912fb240d3eafca85103660c8ecb56964bbb57",
+      "currency": "USD",
+      "rows": 5146,
+      "first": "2006-06-22",
+      "last": "2026-12-04",
+      "dividend_events": 81,
+      "split_events": 0
+    },
+    "XT": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XT?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "6093a17503dab3672e3cb79e8250edd96d21091f1a6d255dadc488fc72703773",
+      "currency": "USD",
+      "rows": 2944,
+      "first": "2015-03-24",
+      "last": "2026-12-04",
+      "dividend_events": 27,
+      "split_events": 0
+    },
+    "ZPRV.DE": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZPRV.DE?period1=883612800&period2=1796688000&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "sha256": "36e403e925985a87294bd917d56fdc1009d138d41bd4f5e8b9635428a0b0f922",
+      "currency": "EUR",
+      "rows": 2997,
+      "first": "2015-02-18",
+      "last": "2026-12-04",
+      "dividend_events": 0,
+      "split_events": 0
+    },
+    "DGS3MO": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+      "fallback": "checkpoint_archive",
+      "error": "The read operation timed out"
+    }
+  }
+}

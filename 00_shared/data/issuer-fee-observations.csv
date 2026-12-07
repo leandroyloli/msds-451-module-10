@@ -1,0 +1,37 @@
+ticker,annual_fee_pct,fee_measure,source_url,source_as_of,note
+SPY,0.0945,gross_expense_ratio,https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy,,
+SCHD,0.06,total_expense_ratio,https://www.schwabassetmanagement.com/products/schd,,
+SPHQ,0.15,net_expense_ratio,https://www.invesco.com/content/dam/invesco/us/en/product-documents/etf/infographic/invesco-s-p-500-quality-etf-infographic.pdf#page=2,,Gross expense ratio shown separately as 0.21%.
+JQUA,0.12,net_expense_ratio,https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/literature/fact-sheet/etfs/FS-JQUA.PDF#page=1,2026-03-31,Same rate disclosed gross.
+VEA,0.03,expense_ratio,https://advisors.vanguard.com/investments/products/vea/vanguard-ftse-developed-markets-etf,2026-04-28,
+VWRA,0.14,ongoing_charges,https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating,,USD accumulating share class.
+CSPX,0.07,total_expense_ratio,https://www.ishares.com/uk/individual/en/products/253743/ishares-core-s-p-500-ucits-etf-fund,,
+VUAA,0.07,ongoing_charges,https://www.vanguard.co.uk/professional/product/etf/equity/9694/sp-500-ucits-etf-usd-accumulating,,
+VUSA,0.07,ongoing_charges,https://www.vanguard.co.uk/professional/product/etf/equity/9503/vanguard-sp-500-ucits-etf-usd-distributing,,
+CNDX,0.30,total_expense_ratio,https://www.ishares.com/uk/individual/en/products/253741/ishares-core-msci-world-ucits-etf?siteEntryPassthrough=true&switchLocale=y,,Use the CNDX listing and ISIN on the page.
+VHYA,0.29,ongoing_charges,https://www.vanguard.co.uk/professional/product/etf/equity/9677/ftse-all-world-high-dividend-yield-ucits,,
+WSML,0.35,total_expense_ratio,https://www.ishares.com/uk/individual/en/products/296576/ishares-msci-world-small-cap-ucits-etf-wsml,,
+IWMO,0.25,total_expense_ratio,https://www.ishares.com/gls-download/literature/fact-sheet/iwmo-ishares-edge-msci-world-momentum-factor-ucits-etf-fact-sheet-en-gb.pdf?switchLocale=y#page=1,,
+AVWS,0.39,total_expense_ratio,https://www.avantisinvestors.com/ucitsetf/avantis-global-small-cap-value-ucits-etf/,,
+BOVA11,0.10,administration_fee,https://www.blackrock.com/br/literature/bylaws/ishares-bova11-brl-regulamento-2026-ptbr.pdf#page=14,,
+BOVV11,0.10,administration_fee,https://www.itnow.com.br/pilulas-etfs/o-que-o-bovv11-faz-que-o-ibovespa-nao-faz/,,
+BBOV11,0.02,global_fee,https://www.bbasset.com.br/fundos-listados/bbov11/,,Issuer page rate at observation date.
+PIBB11,0.059,combined_fee_ceiling,https://assetfront.arquivosparceiros.cloud.itau.com.br/ITN/demonstracoes-financeiras-PIBB.pdf#page=22,2026-03-31,"Administration 0.005%, management 0.049%, maximum custody 0.005%."
+BRAX11,0.20,management_fee,https://www.blackrock.com/br/literature/fact-sheet/brax11-ishares-ibrx-ndice-brasil-%28ibrx-100%29-fundo-de-indice-fund-fact-sheet-pt-lm.pdf#page=2,,
+SMAL11,0.50,global_fee,https://www.blackrock.com/br/literature/bylaws/ishares-smal11-brl-regulamento-2026-ptbr.pdf#page=14,,
+DIVO11,0.50,administration_fee,https://www.itnow.com.br/divo11/caracteristicas/,,
+BBSD11,0.50,exchange_disclosed_rate,https://bvmf.bmfbovespa.com.br/etf/FundosListadosDetalhe.aspx?Sigla=BBSD&aba=abaDocumento&idioma=pt-br&tipoFundo=Acao,,
+AUVP11,0.49,administration_fee,https://www.auvpetfs.com.br/,,
+BEST11,0.50,global_fee,https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1187309#page=19,,Monthly minimum applies. Custody ceiling of 0.03% is disclosed separately.
+GOVE11,0.50,global_fee_ceiling,https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/ITAUCARD49296_It_Now_IGCT.pdf#page=5,,
+FIND11,0.50,administration_fee,https://www.itnow.com.br/find11/caracteristicas/,,
+IVVB11,0.23,administration_fee,https://www.blackrock.com/br/products/251902/ishares-sp-500-fi-em-cotas-de-fundo-de-indice-inv-no-exterior-fund,,Rate displayed on the fund product page. Underlying IVV fee is not added.
+WRLD11,0.30,wrapper_administration_fee,https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/2dc5171d-fa54-32f1-33ce-c84db0d0b4fa?origin=2#page=2,,Issuer presentation shows 0.36% including underlying VT. Keep the two scopes distinct.
+NASD11,0.30,administration_fee,https://www.xpasset.com.br/fundos/nasd11/,,
+ACWI11,0.30,administration_fee,https://www.xpasset.com.br/fundos/acwi11/,,
+VWRA11,0.30,wrapper_administration_fee,https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/137a47a0-8853-8359-93a8-7a8f55ab4912?origin=2#page=2,,Published wrapper rate. Underlying VWRA has a separate observation.
+EFA,0.32,expense_ratio,https://www.ishares.com/us/products/239623/ishares-msci-eafe-etf,,
+EEM,0.72,expense_ratio,https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf-eem,,
+IEF,0.15,expense_ratio,https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf,,
+TLT,0.15,expense_ratio,https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf,,
+GLD,0.40,expense_ratio,https://www.spdrgoldshares.com/usa/gld/,,

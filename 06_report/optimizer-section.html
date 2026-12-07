@@ -1,0 +1,307 @@
+      <section class="chapter" id="implementation" aria-labelledby="implementation-heading">
+        <div class="chapter-heading"><span class="chapter-index">03</span><h2 id="implementation-heading">The optimizer</h2></div>
+        <p>The portfolio is built in two layers: first, capital is allocated across three fixed maturity tiers; second, the identical Sharpe-and-DEA optimizer runs independently inside each tier under every <a href="#investment-policy">investment policy</a> limit.</p>
+
+        <div class="method" id="optimizer-tiers-method">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-workflow"></use></svg>Step 1: Combine three maturity tiers</h3>
+          <div class="study-equation opt-objective">
+            <h4>Global portfolio as a convex tier combination</h4>
+            <div class="opt-math"><math display="block" aria-label="Global weight vector equals 0.70 times tier 1 plus 0.25 times tier 2 plus 0.05 times tier 3">
+              <mi mathvariant="bold">w</mi><mo>=</mo>
+              <mn>0.70</mn><mspace width=".18em"/><msub><mi mathvariant="bold">w</mi><mn>1</mn></msub>
+              <mo>+</mo><mn>0.25</mn><mspace width=".18em"/><msub><mi mathvariant="bold">w</mi><mn>2</mn></msub>
+              <mo>+</mo><mn>0.05</mn><mspace width=".18em"/><msub><mi mathvariant="bold">w</mi><mn>3</mn></msub>
+            </math></div>
+            <p class="note">Because every policy constraint is linear in absolute weights and the tier weights sum to 1 (0.70 + 0.25 + 0.05 = 1), any asset-class, country, currency, industry, ETF, or company cap satisfied inside every tier <var>k ∈ {1, 2, 3}</var> automatically holds on the combined portfolio <var>w</var> by convexity.</p>
+          </div>
+          <div class="study-grid" id="optimizer-tiers" aria-label="Three maturity tiers">
+            <article><strong>Tier 1: Structural (70%)</strong><p>20-year window (240 months). Mature ETFs tested across 2008, COVID-19, and 2022.</p></article>
+            <article><strong>Tier 2: Trends (25%)</strong><p>5-year window (60 months). Captures post-2006 factor, country, and sector ETFs without dominating risk.</p></article>
+            <article><strong>Tier 3: Recent (5%)</strong><p>2-year window (24 months, min. 18m). Confines newly launched vehicles (including spot crypto) to a 5% sleeve.</p></article>
+          </div>
+        </div>
+
+        <div class="method" id="optimizer-shrinkage">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-shrink"></use></svg>Step 2: Shrink returns and covariance (per tier)</h3>
+          <p>Sample estimates overfit short windows, especially in Tiers 2 and 3 where ETFs outnumber months (<var>N &gt; T</var>). Before optimization, two analytical shrinkage estimators regularize inputs with zero arbitrary tuning parameters.</p>
+          <div class="study-equation opt-objective">
+            <h4>Bayes-Stein expected returns &amp; Ledoit-Wolf covariance</h4>
+            <div class="opt-cost-terms">
+              <div class="opt-math"><math display="block" aria-label="Bayes-Stein shrunk expected return equals one minus alpha times sample mean plus alpha times global minimum-variance target">
+                <msub><mover><mi mathvariant="bold">μ</mi><mo>^</mo></mover><mtext>BS</mtext></msub><mo>=</mo>
+                <mo>(</mo><mn>1</mn><mo>−</mo><mover><mi>α</mi><mo>^</mo></mover><mo>)</mo><mover><mi mathvariant="bold">r</mi><mo>¯</mo></mover>
+                <mo>+</mo><mover><mi>α</mi><mo>^</mo></mover><msub><mi>μ</mi><mn>0</mn></msub><mathbf{1}
+              </math></div>
+              <div class="opt-math"><math display="block" aria-label="Ledoit-Wolf shrunk covariance equals one minus delta times sample covariance plus delta times scaled identity target">
+                <msub><mover><mi mathvariant="bold">Σ</mi><mo>^</mo></mover><mtext>LW</mtext></msub><mo>=</mo>
+                <mo>(</mo><mn>1</mn><mo>−</mo><mover><mi>δ</mi><mo>^</mo></mover><mo>)</mo><mi mathvariant="bold">S</mi>
+                <mo>+</mo><mover><mi>δ</mi><mo>^</mo></mover><mover><mi>v</mi><mo>¯</mo></mover><mi mathvariant="bold">I</mi>
+              </math></div>
+            </div>
+            <div class="opt-cost-terms">
+              <div class="opt-math"><math display="block" aria-label="Bayes-Stein analytical shrinkage intensity alpha">
+                <mover><mi>α</mi><mo>^</mo></mover><mo>=</mo>
+                <mfrac><mrow><mi>N</mi><mo>+</mo><mn>2</mn></mrow><mrow><mo>(</mo><mi>N</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>+</mo><mi>T</mi><mspace width=".15em"/><mo>(</mo><mover><mi mathvariant="bold">r</mi><mo>¯</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mathbf{1</mn><msup><mo>)</mo><mo>⊤</mo></msup><msubsup><mover><mi mathvariant="bold">Σ</mi><mo>^</mo></mover><mtext>LW</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>(</mo><mover><mi mathvariant="bold">r</mi><mo>¯</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mathbf{1</mn><mo>)</mo></mrow></mfrac>
+              </math></div>
+              <div class="opt-math"><math display="block" aria-label="Ledoit-Wolf analytical shrinkage intensity delta">
+                <mover><mi>δ</mi><mo>^</mo></mover><mo>=</mo>
+                <mo>clip</mo><mo>(</mo><mfrac><mrow><mfrac><mn>1</mn><msup><mi>T</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mi>t</mi></munder><mo>‖</mo><msub><mi mathvariant="bold">x</mi><mi>t</mi></msub><msubsup><mi mathvariant="bold">x</mi><mi>t</mi><mo>⊤</mo></msubsup><mo>−</mo><mi mathvariant="bold">S</mi><msubsup><mo>‖</mo><mi>F</mi><mn>2</mn></msubsup></mrow><mrow><mo>‖</mo><mi mathvariant="bold">S</mi><mo>−</mo><mover><mi>v</mi><mo>¯</mo></mover><mi mathvariant="bold">I</mi><msubsup><mo>‖</mo><mi>F</mi><mn>2</mn></msubsup></mrow></mfrac><mo>,</mo><mspace width=".2em"/><mn>0</mn><mo>,</mo><mspace width=".2em"/><mn>1</mn><mo>)</mo>
+              </math></div>
+            </div>
+            <p class="note">Training return columns shift by <var>μ̂<sub>BS</sub> − r̄</var> (preserving crash shapes for ES and drawdown), while annualized volatility uses <var>σ<sub>LW</sub>(w) = √(12 w<sup>⊤</sup>Σ̂<sub>LW</sub>w)</var>. Out-of-sample walk-forward returns always use raw realized USD prices. <a href="#ref-jorion">Jorion (1986)</a>; <a href="#ref-ledoit">Ledoit and Wolf (2004)</a>.</p>
+          </div>
+        </div>
+
+        <div class="method" id="optimizer-formulation">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-sliders-horizontal"></use></svg>Step 3: Objective and constraints (per tier)</h3>
+          <div class="study-equation opt-objective">
+            <h4>Maximize annual compound growth after costs</h4>
+            <div class="opt-math"><math display="block" aria-label="Maximize annualized compound growth over signed ETF weights">
+              <munder><mo>max</mo><mi mathvariant="bold">w</mi></munder><mi>G</mi><mo>(</mo><mi mathvariant="bold">w</mi><mo>)</mo>
+            </math></div>
+            <div class="opt-math"><math display="block" aria-label="Annualized compound growth from monthly net returns">
+              <mi>G</mi><mo>(</mo><mi mathvariant="bold">w</mi><mo>)</mo><mo>=</mo>
+              <mi>exp</mi><mo>(</mo><mfrac><mn>12</mn><mi>T</mi></mfrac>
+              <munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover>
+              <mi>ln</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>q</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>)</mo><mo>−</mo><mn>1</mn>
+            </math></div>
+            <div class="opt-math"><math display="block" aria-label="Net monthly return equals weighted ETF returns minus the cost for the month">
+              <msub><mi>q</mi><mi>t</mi></msub><mo>(</mo><mi mathvariant="bold">w</mi><mo>)</mo><mo>=</mo>
+              <munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msub><mi>w</mi><mi>i</mi></msub>
+              <mo>−</mo><msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi mathvariant="bold">w</mi><mo>)</mo>
+            </math></div>
+            <div class="opt-math"><math display="block" aria-label="Monthly cost is the borrowing cost plus the turnover cost in month one">
+              <msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi mathvariant="bold">w</mi><mo>)</mo><mo>=</mo>
+              <msub><mi>c</mi><mtext>borrow</mtext></msub><mo>+</mo><msub><mn mathvariant="bold">1</mn><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></msub><msub><mi>c</mi><mtext>trade</mtext></msub>
+            </math></div>
+            <div class="opt-cost-terms">
+              <div class="opt-math"><math display="block" aria-label="Borrowing cost is the monthly borrow rate times the total size of short positions">
+                <msub><mi>c</mi><mtext>borrow</mtext></msub><mo>=</mo><mfrac><mi>b</mi><mn>12</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>max</mi><mo stretchy="false">(</mo><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo>
+              </math></div>
+              <div class="opt-math"><math display="block" aria-label="Trading cost is the cost per dollar times the total absolute change in weights">
+                <msub><mi>c</mi><mtext>trade</mtext></msub><mo>=</mo><mi>κ</mi><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">|</mo><msub><mi>w</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>w</mi><mi>i</mi><mtext>prev</mtext></msubsup><mo stretchy="false">|</mo>
+              </math></div>
+            </div>
+            <p class="note">Modeled research assumptions (not broker quotes): 10 bps per dollar traded, 2%/yr on shorts, and 0% interest on short collateral, stress-tested at 30 bps / 5% in Monte Carlo. <a href="#ref-boyd">Boyd et al. (2017)</a>; <a href="#operation">Trading rules</a>.</p>
+          </div>
+
+          <h4 class="opt-subhead">Subject to the investment policy</h4>
+          <div class="opt-constraints" id="optimizer-constraints" role="group" aria-label="Optimization constraints explained line by line">
+            <div class="opt-constraint"><strong>ETF eligibility</strong>
+              <div class="opt-math"><math><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mspace width=".4em"/><mtext>if</mtext><mspace width=".4em"/><mi>i</mi><mo>∉</mo><mi>ℰ</mi></math></div>
+              <p>Requires 18 monthly returns (1.5 years), ≥100 daily volume days, ≥$100k median daily volume (prior 6 months), holdings data, and full window returns.</p>
+            </div>
+            <div class="opt-constraint"><strong>100% gross exposure</strong>
+              <div class="opt-math"><math><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mo>|</mo><msub><mi>w</mi><mi>i</mi></msub><mo>|</mo><mo>,</mo><mspace width=".4em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></math></div>
+              <p>Longs and shorts share the 100% budget (e.g., 70% long + 30% short = 100% gross, 40% net).</p>
+            </div>
+            <div class="opt-constraint"><strong>Equity allocation</strong>
+              <div class="opt-math"><math><mn>0.70</mn><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>E</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></math></div>
+              <p>70% to 100% of gross exposure.</p>
+            </div>
+            <div class="opt-constraint"><strong>Bond allocation</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>B</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.30</mn></math></div>
+              <p>Up to 30% of gross exposure.</p>
+            </div>
+            <div class="opt-constraint"><strong>Gold allocation</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>M</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.10</mn></math></div>
+              <p>Up to 10% of gross exposure.</p>
+            </div>
+            <div class="opt-constraint"><strong>Crypto allocation</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>D</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.05</mn></math></div>
+              <p>Up to 5% of gross exposure.</p>
+            </div>
+            <div class="opt-constraint"><strong>Cash inside ETFs</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>C</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.02</mn></math></div>
+              <p>Up to 2% reported cash inside ETFs; no separate cash sleeve.</p>
+            </div>
+            <div class="opt-constraint"><strong>Single ETF</strong>
+              <div class="opt-math"><math><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.20</mn><mspace width=".4em"/><mo>∀</mo><mi>i</mi></math></div>
+              <p>Up to 20% of gross exposure in any single ETF within each tier.</p>
+            </div>
+            <div class="opt-constraint"><strong>Company group</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.10</mn><mspace width=".4em"/><mo>∀</mo><mi>j</mi></math></div>
+              <p>Up to 10% per identified company across ETFs; unattributed weight is reported separately.</p>
+            </div>
+            <div class="opt-constraint"><strong>Industry group</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><mo>(</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>g</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>G</mi></mrow></msub><mo>)</mo><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.25</mn><mspace width=".4em"/><mo>∀</mo><mi>g</mi></math></div>
+              <p>Up to 25% per GICS group, conservatively counting all unclassified industry weight. <a href="#ref-gics">MSCI (2025)</a>.</p>
+            </div>
+            <div class="opt-constraint"><strong>Unclassified industry</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>G</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.25</mn></math></div>
+              <p>Up to 25% total unclassified weight. If the strict industry cap is infeasible, known and unclassified caps run separately and are flagged.</p>
+            </div>
+            <div class="opt-constraint"><strong>Equity country</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><mo>(</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>K</mi></mrow></msub><mo>)</mo><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.50</mn><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>E</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mspace width=".4em"/><mo>∀</mo><mi>k</mi></math></div>
+              <p>Up to 50% of equities per country, including unclassified weight (e.g., 40% of total at 80% equity).</p>
+            </div>
+            <div class="opt-constraint"><strong>Currency after hedges</strong>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>i</mi></munder><mo>(</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>F</mi></mrow></msub><mo>)</mo><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mn>0.50</mn><mspace width=".4em"/><mo>∀</mo><mi>c</mi></math></div>
+              <p>Up to 50% of gross exposure per currency (including unclassified), using underlying currencies and target USD hedges.</p>
+            </div>
+          </div>
+
+          <h4 class="opt-subhead">Notation</h4>
+          <dl class="opt-glossary">
+            <dt><var>i, t, T, ℰ</var></dt><dd>ETF, month, training months, eligible ETF set.</dd>
+            <dt><var>w<sub>i</sub>, a<sub>i</sub>, w<sub>i</sub><sup>prev</sup></var></dt><dd>Signed weight, absolute weight, prior weight.</dd>
+            <dt><var>r<sub>it</sub>, q<sub>t</sub>, G</var></dt><dd>ETF USD return, monthly net portfolio return, annualized compound growth.</dd>
+            <dt><var>c<sub>t</sub>, b, κ, 𝟏<sub>t=1</sub></var></dt><dd>Monthly cost, annual borrow rate, trading cost per dollar, month-1 indicator.</dd>
+            <dt><var>c<sub>borrow</sub>, c<sub>trade</sub></var></dt><dd>Monthly short-borrow cost and one-time rebalance trading cost.</dd>
+            <dt><var>E<sub>i</sub>, B<sub>i</sub>, M<sub>i</sub>, D<sub>i</sub>, C<sub>i</sub></var></dt><dd>Equity, bond, gold, and crypto indicators (0/1), plus ETF internal cash share.</dd>
+            <dt><var>H<sub>ij</sub>, H<sub>ig</sub>, H<sub>ik</sub>, H<sub>ic</sub></var></dt><dd>Reported ETF share in company <var>j</var>, industry <var>g</var>, country <var>k</var>, and currency <var>c</var>.</dd>
+            <dt><var>u<sub>i,G</sub>, u<sub>i,K</sub>, u<sub>i,F</sub>, ∀</var></dt><dd>Unclassified industry, country, and currency shares; ∀ = for every group.</dd>
+          </dl>
+        </div>
+
+        <div class="method" id="optimizer-generation">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-workflow"></use></svg>Step 4: Generate feasible portfolios</h3>
+          <p>Each <strong>sign pattern</strong> fixes which ETFs may go long, short, or stay zero.</p>
+          <ol class="study-flow opt-flow">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg><b>Set the sides</b> Write <var>w<sub>i</sub> = s<sub>i</sub>a<sub>i</sub></var> (<var>s<sub>i</sub> ∈ {+1, −1}</var>, <var>a<sub>i</sub> ≥ 0</var>) across all-long and long/short patterns so policy limits stay linear.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-sliders-horizontal"></use></svg><b>Find feasible starting points</b> Solve linear programs for diverse feasible starts, then maximize compound growth via SLSQP.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-chart-no-axes-combined"></use></svg><b>Build the candidate set</b> Blend starts and refined points within each pattern (preserving linear limits), deduplicate, and recheck.</li>
+          </ol>
+          <div class="opt-example">
+            <figure class="study-figure">
+              <svg viewBox="0 0 330 122" role="img" aria-label="Example with a positive 70 percent position and a negative 30 percent position, giving 100 percent gross exposure">
+                <line x1="116" x2="116" y1="16" y2="89" stroke="var(--study-axis)"/>
+                <rect x="49" y="54" width="67" height="18" rx="3" fill="var(--study-negative)"/>
+                <rect x="116" y="29" width="156" height="18" rx="3" fill="var(--c-strategy)"/>
+                <text x="279" y="42">+70%</text><text x="44" y="68" text-anchor="end">−30%</text><text x="116" y="103" text-anchor="middle">0%</text>
+                <text x="205" y="103" text-anchor="middle">Long</text><text x="70" y="103" text-anchor="middle">Short</text>
+              </svg>
+              <figcaption>70% long + 30% short = 100% gross exposure.</figcaption>
+            </figure>
+            <p>Tests 15 sign patterns in the current run and 4 per month walk-forward; returns the best candidate found. <a href="https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html">SciPy HiGHS</a>; <a href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html">SciPy SLSQP</a>.</p>
+          </div>
+        </div>
+
+        <div class="method" id="optimizer-risk">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-chart-no-axes-combined"></use></svg>Step 5: Measure the three risks</h3>
+          <p>All three risks use monthly net returns <var>q<sub>t</sub></var>; charts illustrate the mechanics behind the <a href="#risk-frontiers">three frontiers</a>.</p>
+          <div class="opt-risk-list">
+            <article class="opt-risk-card">
+              <div>
+                <h4>Volatility, Return spread</h4>
+                <div class="opt-math"><math display="block" aria-label="Annualized volatility equals the square root of twelve times the monthly sample variance">
+                  <mi>σ</mi><mo>=</mo><msqrt><mrow><mfrac><mn>12</mn><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munder><mo>∑</mo><mi>t</mi></munder><msup><mrow><mo>(</mo><msub><mi>q</mi><mi>t</mi></msub><mo>−</mo><mover><mi>q</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt>
+                </math></div>
+                <p>Annualized spread around mean monthly return <var>q̄</var>, treating upside and downside swings equally. <a href="#ref-markowitz">Markowitz (1952)</a>.</p>
+              </div>
+              <figure class="study-figure">
+                <svg viewBox="0 0 244 122" role="img" aria-label="Returns fluctuate above and below the monthly mean">
+                  <path d="M18 61H226" stroke="var(--study-axis)" stroke-dasharray="4 3"/>
+                  <path d="M30 65L60 35L91 81L120 57L150 90L183 27L213 55" fill="none" stroke="var(--c-strategy)" stroke-width="2.5"/>
+                  <path d="M91 62V80M183 28V60" stroke="var(--c-vt)" stroke-width="2" stroke-dasharray="3 3"/>
+                  <text x="222" y="74" text-anchor="end">mean</text><text x="226" y="109" text-anchor="end">months →</text>
+                </svg>
+                <figcaption>Spread around the mean.</figcaption>
+              </figure>
+            </article>
+            <article class="opt-risk-card">
+              <div>
+                <h4>Expected shortfall, Worst months</h4>
+                <div class="opt-cost-terms">
+                  <div class="opt-math"><math display="block" aria-label="Expected shortfall is the nonnegative average of losses in the tail">
+                    <msub><mi mathvariant="normal">ES</mi><mtext>95%</mtext></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mfrac><mn>1</mn><msub><mi>k</mi><mtext>ES</mtext></msub></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>k</mi><mtext>ES</mtext></msub></munderover><msub><mi>L</mi><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msub><mo>)</mo>
+                  </math></div>
+                  <div class="opt-math"><math display="block" aria-label="The tail count is five percent of the number of months, rounded up">
+                    <msub><mi>k</mi><mtext>ES</mtext></msub><mo>=</mo><mo>⌈</mo><mn>0.05</mn><mi>T</mi><mo>⌉</mo>
+                  </math></div>
+                </div>
+                <p>Average of the worst 5% of monthly losses <var>L<sub>(j)</sub></var> (sorted largest first; e.g., 12 worst months in the 240-month Tier 1 window). <a href="#ref-cvar">Rockafellar and Uryasev (2000)</a>.</p>
+              </div>
+              <figure class="study-figure">
+                <svg viewBox="0 0 244 122" role="img" aria-label="Sorted monthly losses with the two largest losses highlighted">
+                  <path d="M16 90H230" stroke="var(--study-axis)"/>
+                  <path d="M29 90V32M49 90V48" stroke="var(--study-negative)" stroke-width="12"/>
+                  <path d="M69 90V59M89 90V66M109 90V71M129 90V76M149 90V79M169 90V82M189 90V85M209 90V87" stroke="var(--c-muted)" stroke-width="12"/>
+                  <text x="39" y="20" text-anchor="middle">Tail</text><text x="229" y="108" text-anchor="end">Largest to smallest loss →</text>
+                </svg>
+                <figcaption>Average of highlighted tail losses.</figcaption>
+              </figure>
+            </article>
+            <article class="opt-risk-card">
+              <div>
+                <h4>Conditional expected drawdown, Deepest declines</h4>
+                <div class="opt-math"><math display="block" aria-label="Within a rolling window, wealth equals the product of one plus each net return">
+                  <msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>v</mi><mo>=</mo><mn>1</mn></mrow><mi>u</mi></munderover><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>q</mi><mrow><mi>s</mi><mo>+</mo><mi>v</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo>
+                </math></div>
+                <div class="opt-math"><math display="block" aria-label="Maximum drawdown is the largest percentage loss from a running peak in the twelve-month window">
+                  <msub><mi>D</mi><mi>s</mi></msub><mo>=</mo><munder><mi>max</mi><mrow><mn>1</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><mn>12</mn></mrow></munder><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><munder><mi>max</mi><mrow><mn>0</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mi>u</mi></mrow></munder><msub><mi>V</mi><mrow><mi>s</mi><mo>,</mo><mi>v</mi></mrow></msub></mrow></mfrac><mo>)</mo>
+                </math></div>
+                <div class="opt-cost-terms">
+                  <div class="opt-math"><math display="block" aria-label="Conditional expected drawdown averages the largest window drawdowns">
+                    <msub><mi mathvariant="normal">CED</mi><mtext>90%</mtext></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>k</mi><mtext>D</mtext></msub></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>k</mi><mtext>D</mtext></msub></munderover><msub><mi>D</mi><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msub>
+                  </math></div>
+                  <div class="opt-math"><math display="block" aria-label="The tail count is ten percent of rolling twelve-month windows, rounded up">
+                    <msub><mi>k</mi><mtext>D</mtext></msub><mo>=</mo><mo>⌈</mo><mn>0.10</mn><mo>(</mo><mi>T</mi><mo>−</mo><mn>11</mn><mo>)</mo><mo>⌉</mo>
+                  </math></div>
+                </div>
+                <p>Rolling 12-month windows start at $1 (<var>V<sub>s,0</sub> = 1</var>). Compute each window’s max peak-to-trough drop <var>D<sub>s</sub></var> and average the worst 10%. <a href="#ref-drawdown">Goldberg and Mahmoud (2017)</a>.</p>
+              </div>
+              <figure class="study-figure">
+                <svg viewBox="0 0 244 122" role="img" aria-label="Wealth falls from a prior peak to a trough and then partly recovers">
+                  <path d="M17 92H225" stroke="var(--study-axis)"/>
+                  <path d="M25 83L52 67L77 71L99 33L124 50L150 77L171 60L206 46" fill="none" stroke="var(--c-strategy)" stroke-width="2.5"/>
+                  <path d="M99 33H149M150 33V77" stroke="var(--study-negative)" stroke-width="2" stroke-dasharray="3 3"/>
+                  <circle cx="99" cy="33" r="3" fill="var(--c-strategy)"/><circle cx="150" cy="77" r="3" fill="var(--study-negative)"/>
+                  <text x="99" y="23" text-anchor="middle">Peak</text><text x="155" y="89">Trough</text><text x="225" y="109" text-anchor="end">months →</text>
+                </svg>
+                <figcaption>Worst peak-to-trough drop per window.</figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+
+        <div class="method" id="optimizer-dea">
+          <h3 class="method-title"><svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg>Step 6: Score portfolio efficiency and choose a candidate</h3>
+          <p>Data envelopment analysis (DEA) tests whether a peer mix can match growth with less risk across all three measures. <a href="#ref-bcc">Banker, Charnes, and Cooper (1984)</a>; <a href="#ref-dea">Lamb and Tee (2012)</a>.</p>
+          <div class="study-equation opt-dea">
+            <h4>1. DEA model for candidate <var>o</var></h4>
+            <div class="opt-math"><math display="block" aria-label="Minimize theta over theta and nonnegative peer weights"><munder><mo>min</mo><mrow><mi>θ</mi><mo>,</mo><mi>λ</mi></mrow></munder><mi>θ</mi></math></div>
+            <div class="opt-lines">
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>x</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>≤</mo><mi>θ</mi><msub><mi>x</mi><mrow><mi>k</mi><mi>o</mi></mrow></msub><mspace width=".4em"/><mo>∀</mo><mi>k</mi></math></div>
+              <p>Peer mix fits under each risk scaled by <var>θ</var>.</p>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>G</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>G</mi><mi>o</mi></msub></math></div>
+              <p>Peer mix matches or beats candidate growth.</p>
+              <div class="opt-math"><math><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=".4em"/><msub><mi>λ</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width=".4em"/><mi>θ</mi><mo>≥</mo><mn>0</mn></math></div>
+              <p>Convex peer weights (variable returns to scale).</p>
+            </div>
+            <dl class="opt-glossary opt-glossary-inline">
+              <dt><var>o, j, k</var></dt><dd>Evaluated candidate, peer, and risk measure.</dd>
+              <dt><var>x<sub>kj</sub>, G<sub>j</sub></var></dt><dd>Median-scaled risk input (with small positive floor) and growth for peer <var>j</var>.</dd>
+              <dt><var>λ<sub>j</sub>, θ</var></dt><dd>Peer weight and common risk-scaling factor; minimum <var>θ</var> is the DEA score.</dd>
+            </dl>
+            <div class="opt-example opt-example-inline">
+              <figure class="study-figure">
+                <svg viewBox="0 0 310 148" role="img" aria-label="Two hypothetical portfolios with equal growth and risk of fifteen and twenty percent, respectively">
+                  <path d="M33 14V111H284" fill="none" stroke="var(--study-axis)"/>
+                  <text x="37" y="15">Growth</text><text x="285" y="139" text-anchor="end">Risk →</text>
+                  <path d="M33 65H254M145 65V111M216 65V111" stroke="var(--c-muted)" stroke-dasharray="4 3"/>
+                  <path d="M210 65H151M158 59L151 65L158 71" fill="none" stroke="var(--c-strategy)" stroke-width="1.8"/>
+                  <circle cx="145" cy="65" r="5" fill="var(--c-strategy)"/><circle cx="216" cy="65" r="5" fill="var(--study-negative)"/>
+                  <text x="145" y="48" text-anchor="middle">Reference</text><text x="216" y="48" text-anchor="middle">Candidate</text>
+                  <text x="145" y="126" text-anchor="middle">15%</text><text x="216" y="126" text-anchor="middle">20%</text>
+                </svg>
+                <figcaption>Equal growth with 15% vs. 20% risk → DEA score 0.75.</figcaption>
+              </figure>
+              <p><strong>Reading the score:</strong> 0.75 means a peer mix matches growth with 25% less risk; 1.00 means no peer mix cuts all three risks together. Selection always picks an actual generated candidate.</p>
+            </div>
+          </div>
+
+          <div class="study-equation opt-dea">
+            <h4>2. Apply the Sharpe floor and pick the winner</h4>
+            <div class="opt-cost-terms">
+              <div class="opt-math"><math display="block" aria-label="Annualized Sharpe equals twelve times mean monthly excess return divided by annual volatility">
+                <mi>S</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mo>(</mo><mover><mi>q</mi><mo>¯</mo></mover><mo>−</mo><mover><msup><mi>r</mi><mi>f</mi></msup><mo>¯</mo></mover><mo>)</mo></mrow><mi>σ</mi></mfrac>
+              </math></div>
+              <div class="opt-math"><math display="block" aria-label="Sharpe must be at least the highest observed Sharpe minus ten percent of its absolute value">
+                <mi>S</mi><mo>≥</mo><msub><mi>S</mi><mtext>max</mtext></msub><mo>−</mo><mn>0.10</mn><mo stretchy="false">|</mo><msub><mi>S</mi><mtext>max</mtext></msub><mo stretchy="false">|</mo>
+              </math></div>
+            </div>
+            <p class="note">Where <var>r<sup>f</sup></var> is the monthly risk-free rate (floor = 90% of <var>S<sub>max</sub></var> when positive). Among passing candidates, pick the highest-growth DEA-efficient portfolio. <a href="#ref-sharpe">Sharpe (1994)</a>; <a href="#dea-explorer">Interactive DEA table</a>.</p>
+          </div>
+        </div>
+      </section>

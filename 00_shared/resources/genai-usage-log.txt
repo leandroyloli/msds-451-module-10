@@ -1,0 +1,52 @@
+MSDS 451 Final Term Project - GenAI Usage Log
+Author: Leandro Loli
+Tools used: OpenAI Codex, Google Antigravity, Anthropic Claude
+
+Scope of use:
+All strategy design, investment philosophy, risk/policy limits, experimental
+hypotheses, storyline, visual direction, and business conclusions were defined
+by the author. GenAI assistants were used for code generation, debugging,
+refactoring, and HTML/CSS/SVG implementation based on author instructions.
+
+Task log (Author direction -> Implementation support):
+
+1. Data collection and hygiene
+   - Author direction: Expand the ETF universe using Avenue/Revolut listings,
+     lower liquidity/history thresholds to $100k/day and 18 months, enforce
+     point-in-time SEC N-PORT holdings, treat opaque feeders conservatively,
+     and fix missing international currency and GICS classifications.
+   - AI support: Generated and debugged Python collector/parser code
+     (collect_sec_holdings.py, collect_cvm_history.py, portfolio_inputs.py,
+     industry_groups.py).
+
+2. Portfolio construction and shrinkage
+   - Author direction: Structure the fund into three maturity tiers (70% 20y,
+     25% 5y, 5% 2y) preserving linear look-through caps; keep Sharpe + BCC DEA
+     selection; test and revert unsuccessful concentration tweaks; integrate
+     Jorion Bayes-Stein return shrinkage and Ledoit-Wolf covariance shrinkage.
+   - AI support: Translated mathematical formulas and constraints into
+     SciPy/NumPy code in portfolio_math.py.
+
+3. Rebalance timing and validation
+   - Author direction: Move from monthly to quarterly rebalancing to cut
+     turnover; isolate a pure optimizer-agnostic 1/N calendar test for quarter
+     phase and trading day (D1-D21) before applying the rule to the optimizer;
+     add an extended 10-year walk-forward, Q4 2026 event check, and 60,000
+     paired Monte Carlo paths with cost stress.
+   - AI support: Coded vectorized simulation and parallel backtest execution
+     in rebalance_day_study.py, validation.py, and run_portfolio_study.py.
+
+4. Report layout and storytelling
+   - Author direction: Directed the top-down didactic narrative, Monte Carlo
+     distribution charts, Lucide icons, company/industry/country/currency
+     visual badges, simplified card hierarchy, Git tree appendix, dark/light
+     toggle, and concise management recommendation.
+   - AI support: Coded HTML, CSS, SVG, JavaScript, and Playwright PDF/PNG
+     export scripts (06_report/) and ran layout checks.
+
+5. Academic literature review and adversarial stress-testing
+   - Author direction: Commissioned structured literature checks and critical
+     review of shrinkage, turnover, DEA sensitivity, and out-of-sample tests to
+     guide methodology refinements.
+   - AI support: Assisted with literature surveys and diagnostic checklists
+     (Anthropic Claude, Google Antigravity, OpenAI Codex).

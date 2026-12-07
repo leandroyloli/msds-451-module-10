@@ -1,0 +1,182 @@
+ticker,symbol,name,listing,domicile,quote_currency,asset_class,exposure_group,region,sleeve,metadata_source
+ACWI11,ACWI11.SA,"Trend, broad global equity",B3,Brazil,BRL,Equity,world_acwi,World,"Foreign, in reais",Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+ACWX,ACWX,iShares MSCI ACWI ex U.S. ETF,United States,United States,USD,Equity,international,World ex-US,International,Institutional model portfolio & crypto ETF expansion
+ARGT,ARGT,Global X MSCI Argentina ETF,United States,United States,USD,Equity,country_argentina,Argentina,Country,Major-country equity market ETF expansion
+ARKB,ARKB,ARK 21Shares Bitcoin ETF,United States,United States,USD,Crypto,bitcoin_spot,Global,Bitcoin spot,Institutional model portfolio & crypto ETF expansion
+AUVP11,AUVP11.SA,Teva Ações Fundamentos. History from September 2025,B3,Brazil,BRL,Equity,br_quality,Brazil,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+AVDV,AVDV,Avantis International Small Cap Value ETF,United States,United States,USD,Equity,small-cap_value,Developed ex-US,Small-cap value,Institutional model portfolio & crypto ETF expansion
+AVEM,AVEM,Avantis Emerging Markets Equity ETF,United States,United States,USD,Equity,factor_core,Emerging markets,Factor core,Institutional model portfolio & crypto ETF expansion
+AVLV,AVLV,Avantis U.S. Large Cap Value ETF,United States,United States,USD,Equity,value,United States,Value,Institutional model portfolio & crypto ETF expansion
+AVUV,AVUV,Avantis U.S. Small Cap Value,United States,United States,USD,Equity,us_small_value,United States,Small-cap value,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+AVWS,AVWS.DE,"Avantis Global Small Cap Value, accumulating. Xetra line. History from September 2024",Xetra,Ireland,EUR,Equity,world_small_value,World,Small-cap value,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+BBOV11,BBOV11.SA,BB Ibovespa,B3,Brazil,BRL,Equity,br_ibovespa,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+BBSD11,BBSD11.SA,BB S&P Dividendos Brasil,B3,Brazil,BRL,Equity,br_dividend,Brazil,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+BEST11,BEST11.SA,Investo MarketVector Brazil BESST Quality,B3,Brazil,BRL,Equity,br_quality,Brazil,Quality,https://www.investoetf.com/como-investir/
+BIL,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,United States,United States,USD,Fixed income,t-bills,United States,T-Bills,Institutional model portfolio & crypto ETF expansion
+BITB,BITB,Bitwise Bitcoin ETF,United States,United States,USD,Crypto,bitcoin_spot,Global,Bitcoin spot,Institutional model portfolio & crypto ETF expansion
+BITO,BITO,ProShares Bitcoin ETF,United States,United States,USD,Crypto,bitcoin_futures,Global,Bitcoin futures,Institutional model portfolio & crypto ETF expansion
+BOVA11,BOVA11.SA,iShares Ibovespa,B3,Brazil,BRL,Equity,br_ibovespa,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+BOVV11,BOVV11.SA,IT Now Ibovespa,B3,Brazil,BRL,Equity,br_ibovespa,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+BRAX11,BRAX11.SA,iShares IBrX-100,B3,Brazil,BRL,Equity,br_ibrx100,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+CNDX,CNDX.L,"iShares Nasdaq-100, accumulating",London,Ireland,USD,Equity,us_nasdaq100,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+COLO,COLO,Global X MSCI Colombia ETF,United States,United States,USD,Equity,country_colombia,Colombia,Country,Major-country equity market ETF expansion
+COPX,COPX,Global X Copper Miners ETF,United States,United States,USD,Equity,copper_miners,World,Copper miners,Institutional model portfolio & crypto ETF expansion
+COWZ,COWZ,Pacer US Cash Cows 100 ETF,United States,United States,USD,Equity,cash_flow_factor,United States,Cash flow factor,Institutional model portfolio & crypto ETF expansion
+CSPX,CSPX.L,"iShares Core S&P 500, accumulating",London,Ireland,USD,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+DFAC,DFAC,Dimensional U.S. Core Equity 2 ETF,United States,United States,USD,Equity,factor_core,United States,Factor core,Institutional model portfolio & crypto ETF expansion
+DFAE,DFAE,Dimensional Emerging Core Equity Market ETF,United States,United States,USD,Equity,factor_core,Emerging markets,Factor core,Institutional model portfolio & crypto ETF expansion
+DFAI,DFAI,Dimensional International Core Equity Market ETF,United States,United States,USD,Equity,factor_core,Developed ex-US,Factor core,Institutional model portfolio & crypto ETF expansion
+DFIV,DFIV,Dimensional International Value ETF,United States,United States,USD,Equity,value,Developed ex-US,Value,Institutional model portfolio & crypto ETF expansion
+DFSV,DFSV,Dimensional US Small Cap Value ETF,United States,United States,USD,Equity,small-cap_value,United States,Small-cap value,Institutional model portfolio & crypto ETF expansion
+DGRO,DGRO,iShares Core Dividend Growth,United States,United States,USD,Equity,us_dividend_growth,United States,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+DIA,DIA,SPDR Dow Jones Industrial Average ETF Trust,United States,United States,USD,Equity,broad_market,United States,Broad market,Institutional model portfolio & crypto ETF expansion
+DIVO11,DIVO11.SA,IT Now IDIV,B3,Brazil,BRL,Equity,br_dividend,Brazil,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+DVY,DVY,iShares Select Dividend,United States,United States,USD,Equity,us_dividend_growth,United States,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+ECH,ECH,iShares MSCI Chile ETF,United States,United States,USD,Equity,country_chile,Chile,Country,Major-country equity market ETF expansion
+EDEN,EDEN,iShares MSCI Denmark ETF,United States,United States,USD,Equity,country_denmark,Denmark,Country,Major-country equity market ETF expansion
+EEM,EEM,iShares MSCI Emerging Markets ETF,United States,United States,USD,Equity,,Emerging markets,,Checkpoint C research-inputs
+EEMV,EEMV,iShares MSCI Emerging Markets Min Vol Factor ETF,United States,United States,USD,Equity,minimum_volatility,Emerging markets,Minimum volatility,Institutional model portfolio & crypto ETF expansion
+EFA,EFA,iShares MSCI EAFE ETF,United States,United States,USD,Equity,,Developed markets ex US and Canada,,Checkpoint C research-inputs
+EFAV,EFAV,iShares MSCI EAFE Min Vol Factor ETF,United States,United States,USD,Equity,minimum_volatility,Developed ex-US,Minimum volatility,Institutional model portfolio & crypto ETF expansion
+EFNL,EFNL,iShares MSCI Finland ETF,United States,United States,USD,Equity,country_finland,Finland,Country,Major-country equity market ETF expansion
+EIMI,EIMI.L,"iShares Core MSCI Emerging Markets IMI, accumulating",London,Ireland,USD,Equity,emerging,Emerging markets,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+EIRL,EIRL,iShares MSCI Ireland ETF,United States,United States,USD,Equity,country_ireland,Ireland,Country,Major-country equity market ETF expansion
+EIS,EIS,iShares MSCI Israel ETF,United States,United States,USD,Equity,country_israel,Israel,Country,Major-country equity market ETF expansion
+ENOR,ENOR,iShares MSCI Norway ETF,United States,United States,USD,Equity,country_norway,Norway,Country,Major-country equity market ETF expansion
+ENZL,ENZL,iShares MSCI New Zealand ETF,United States,United States,USD,Equity,country_new_zealand,New Zealand,Country,Major-country equity market ETF expansion
+EPHE,EPHE,iShares MSCI Philippines ETF,United States,United States,USD,Equity,country_philippines,Philippines,Country,Major-country equity market ETF expansion
+EPOL,EPOL,iShares MSCI Poland ETF,United States,United States,USD,Equity,country_poland,Poland,Country,Major-country equity market ETF expansion
+EPU,EPU,iShares MSCI Peru and Global Exposure ETF,United States,United States,USD,Equity,country_peru,Peru,Country,Major-country equity market ETF expansion
+ETHA,ETHA,iShares Ethereum Trust ETF,United States,United States,USD,Crypto,ethereum_spot,Global,Ethereum spot,Institutional model portfolio & crypto ETF expansion
+EWA,EWA,iShares MSCI Australia ETF,United States,United States,USD,Equity,country_australia,Australia,Country,Major-country equity market ETF expansion
+EWC,EWC,iShares MSCI Canada ETF,United States,United States,USD,Equity,country_canada,Canada,Country,Major-country equity market ETF expansion
+EWD,EWD,iShares MSCI Sweden ETF,United States,United States,USD,Equity,country_sweden,Sweden,Country,Major-country equity market ETF expansion
+EWG,EWG,iShares MSCI Germany ETF,United States,United States,USD,Equity,country_germany,Germany,Country,Major-country equity market ETF expansion
+EWH,EWH,iShares MSCI Hong Kong ETF,United States,United States,USD,Equity,country_hong_kong,Hong Kong,Country,Major-country equity market ETF expansion
+EWI,EWI,iShares MSCI Italy ETF,United States,United States,USD,Equity,country_italy,Italy,Country,Major-country equity market ETF expansion
+EWJ,EWJ,iShares MSCI Japan ETF,United States,United States,USD,Equity,country_japan,Japan,Country,Major-country equity market ETF expansion
+EWK,EWK,iShares MSCI Belgium ETF,United States,United States,USD,Equity,country_belgium,Belgium,Country,Major-country equity market ETF expansion
+EWL,EWL,iShares MSCI Switzerland ETF,United States,United States,USD,Equity,country_switzerland,Switzerland,Country,Major-country equity market ETF expansion
+EWM,EWM,iShares MSCI Malaysia ETF,United States,United States,USD,Equity,country_malaysia,Malaysia,Country,Major-country equity market ETF expansion
+EWO,EWO,iShares MSCI Austria ETF,United States,United States,USD,Equity,country_austria,Austria,Country,Major-country equity market ETF expansion
+EWP,EWP,iShares MSCI Spain ETF,United States,United States,USD,Equity,country_spain,Spain,Country,Major-country equity market ETF expansion
+EWQ,EWQ,iShares MSCI France ETF,United States,United States,USD,Equity,country_france,France,Country,Major-country equity market ETF expansion
+EWS,EWS,iShares MSCI Singapore ETF,United States,United States,USD,Equity,country_singapore,Singapore,Country,Major-country equity market ETF expansion
+EWT,EWT,iShares MSCI Taiwan ETF,United States,United States,USD,Equity,country_taiwan,Taiwan,Country,Major-country equity market ETF expansion
+EWU,EWU,iShares MSCI United Kingdom ETF,United States,United States,USD,Equity,country_united_kingdom,United Kingdom,Country,Major-country equity market ETF expansion
+EWW,EWW,iShares MSCI Mexico ETF,United States,United States,USD,Equity,country_mexico,Mexico,Country,Major-country equity market ETF expansion
+EWY,EWY,iShares MSCI South Korea ETF,United States,United States,USD,Equity,country_south_korea,South Korea,Country,Major-country equity market ETF expansion
+EWZ,EWZ,iShares MSCI Brazil ETF,United States,United States,USD,Equity,country_brazil,Brazil,Country,Major-country equity market ETF expansion
+EZA,EZA,iShares MSCI South Africa ETF,United States,United States,USD,Equity,country_south_africa,South Africa,Country,Major-country equity market ETF expansion
+FBTC,FBTC,Fidelity Wise Origin Bitcoin Fund,United States,United States,USD,Crypto,bitcoin_spot,Global,Bitcoin spot,Institutional model portfolio & crypto ETF expansion
+FETH,FETH,Fidelity Ethereum Fund,United States,United States,USD,Crypto,ethereum_spot,Global,Ethereum spot,Institutional model portfolio & crypto ETF expansion
+FIND11,FIND11.SA,IT Now financials,B3,Brazil,BRL,Equity,br_financials,Brazil,Sector,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+FXI,FXI,iShares China Large-Cap ETF,United States,United States,USD,Equity,country_china,China,Country,Major-country equity market ETF expansion
+GBTC,GBTC,Grayscale Bitcoin Trust ETF,United States,United States,USD,Crypto,bitcoin_spot,Global,Bitcoin spot,Institutional model portfolio & crypto ETF expansion
+GLD,GLD,SPDR Gold Shares,United States,United States,USD,Gold,,Global,,Checkpoint C resilience-defensive
+GOVE11,GOVE11.SA,"IGCT, corporate governance",B3,Brazil,BRL,Equity,br_governance,Brazil,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+GREK,GREK,Global X MSCI Greece ETF,United States,United States,USD,Equity,country_greece,Greece,Country,Major-country equity market ETF expansion
+GUNR,GUNR,FlexShares Global Upstream Natural Resources Index Fund,United States,United States,USD,Equity,natural_resources,World,Natural resources,Institutional model portfolio & crypto ETF expansion
+HYG,HYG,iShares iBoxx $ High Yield Corporate Bond ETF,United States,United States,USD,Fixed income,high_yield,United States,High Yield,Institutional model portfolio & crypto ETF expansion
+IAU,IAU,iShares Gold Trust,United States,United States,USD,Gold,gold,Global,Gold,Institutional model portfolio & crypto ETF expansion
+IBIT,IBIT,iShares Bitcoin Trust ETF,United States,United States,USD,Crypto,bitcoin_spot,Global,Bitcoin spot,Institutional model portfolio & crypto ETF expansion
+ICOW,ICOW,Pacer Developed Markets International Cash Cows 100 ETF,United States,United States,USD,Equity,cash_flow_factor,Developed ex-US,Cash flow factor,Institutional model portfolio & crypto ETF expansion
+IEF,IEF,iShares 7-10 Year Treasury Bond ETF,United States,United States,USD,Fixed income,,United States,,Checkpoint C resilience-defensive
+IEMG,IEMG,iShares Core MSCI Emerging Markets,United States,United States,USD,Equity,emerging,Emerging markets,Emerging,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IGF,IGF,iShares Global Infrastructure ETF,United States,United States,USD,Equity,infrastructure,World,Infrastructure,Institutional model portfolio & crypto ETF expansion
+IJR,IJR,iShares Core S&P Small-Cap ETF,United States,United States,USD,Equity,small_cap,United States,Small cap,Institutional model portfolio & crypto ETF expansion
+INDA,INDA,iShares MSCI India ETF,United States,United States,USD,Equity,country_india,India,Country,Major-country equity market ETF expansion
+ISAC,ISAC.L,"iShares MSCI ACWI, accumulating",London,Ireland,USD,Equity,world_acwi,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+ITOT,ITOT,iShares Core S&P Total U.S. Stock Market,United States,United States,USD,Equity,us_total,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IVV,IVV,iShares Core S&P 500,United States,United States,USD,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IVVB11,IVVB11.SA,S&P 500,B3,Brazil,BRL,Equity,us_sp500,United States,"Foreign, in reais",Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IWDA,IWDA.L,"iShares Core MSCI World, accumulating",London,Ireland,USD,Equity,developed_world,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IWM,IWM,iShares Russell 2000 ETF,United States,United States,USD,Equity,small_cap,United States,Small cap,Institutional model portfolio & crypto ETF expansion
+IWMO,IWMO.L,"iShares Edge MSCI World Momentum Factor, accumulating",London,Ireland,USD,Equity,world_momentum,World,Momentum,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+IWQU,IWQU.L,"iShares Edge MSCI World Quality Factor, accumulating",London,Ireland,USD,Equity,world_quality,World,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+JAAA,JAAA,Janus Henderson AAA CLO ETF,United States,United States,USD,Fixed income,aaa_clo,United States,AAA CLO,Institutional model portfolio & crypto ETF expansion
+JEPI,JEPI,JPMorgan Equity Premium Income ETF,United States,United States,USD,Equity,equity_income,United States,Equity income,Institutional model portfolio & crypto ETF expansion
+JEPQ,JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,United States,United States,USD,Equity,equity_income,United States,Equity income,Institutional model portfolio & crypto ETF expansion
+JNK,JNK,SPDR Bloomberg High Yield Bond ETF,United States,United States,USD,Fixed income,high_yield,United States,High Yield,Institutional model portfolio & crypto ETF expansion
+JPST,JPST,JPMorgan Ultra-Short Income ETF,United States,United States,USD,Fixed income,ultra-short,United States,Ultra-short,Institutional model portfolio & crypto ETF expansion
+JQUA,JQUA,JPMorgan U.S. Quality Factor,United States,United States,USD,Equity,us_quality,United States,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+KSA,KSA,iShares MSCI Saudi Arabia ETF,United States,United States,USD,Equity,country_saudi_arabia,Saudi Arabia,Country,Major-country equity market ETF expansion
+LQD,LQD,iShares iBoxx $ Investment Grade Corporate Bond ETF,United States,United States,USD,Fixed income,ig_corporate,United States,IG Corporate,Institutional model portfolio & crypto ETF expansion
+MBB,MBB,iShares MBS ETF,United States,United States,USD,Fixed income,mbs,United States,MBS,Institutional model portfolio & crypto ETF expansion
+MDY,MDY,SPDR S&P MidCap 400 ETF Trust,United States,United States,USD,Equity,mid_cap,United States,Mid cap,Institutional model portfolio & crypto ETF expansion
+MTUM,MTUM,iShares MSCI USA Momentum Factor,United States,United States,USD,Equity,us_momentum,United States,Momentum,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+MUB,MUB,iShares National Muni Bond ETF,United States,United States,USD,Fixed income,municipal,United States,Municipal,Institutional model portfolio & crypto ETF expansion
+NASD11,NASD11.SA,Nasdaq-100,B3,Brazil,BRL,Equity,us_nasdaq100,United States,"Foreign, in reais",Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+PAVE,PAVE,Global X U.S. Infrastructure Development ETF,United States,United States,USD,Equity,infrastructure,United States,Infrastructure,Institutional model portfolio & crypto ETF expansion
+PIBB11,PIBB11.SA,IT Now IBrX-50,B3,Brazil,BRL,Equity,br_ibrx50,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+QAT,QAT,iShares MSCI Qatar ETF,United States,United States,USD,Equity,country_qatar,Qatar,Country,Major-country equity market ETF expansion
+QQQ,QQQ,"Invesco QQQ, Nasdaq-100",United States,United States,USD,Equity,us_nasdaq100,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+QUAL,QUAL,iShares MSCI USA Quality Factor,United States,United States,USD,Equity,us_quality,United States,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+RSP,RSP,Invesco S&P 500 Equal Weight ETF,United States,United States,USD,Equity,equal_weight,United States,Equal weight,Institutional model portfolio & crypto ETF expansion
+SCHA,SCHA,Schwab U.S. Small-Cap ETF,United States,United States,USD,Equity,small_cap,United States,Small cap,Institutional model portfolio & crypto ETF expansion
+SCHB,SCHB,Schwab U.S. Broad Market ETF,United States,United States,USD,Equity,broad_market,United States,Broad market,Institutional model portfolio & crypto ETF expansion
+SCHD,SCHD,Schwab U.S. Dividend Equity,United States,United States,USD,Equity,us_dividend_growth,United States,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+SCHE,SCHE,Schwab Emerging Markets Equity ETF,United States,United States,USD,Equity,emerging,Emerging markets,Emerging,Institutional model portfolio & crypto ETF expansion
+SCHF,SCHF,Schwab International Equity ETF,United States,United States,USD,Equity,broad_market,Developed ex-US,Broad market,Institutional model portfolio & crypto ETF expansion
+SCHG,SCHG,Schwab U.S. Large-Cap Growth ETF,United States,United States,USD,Equity,growth,United States,Growth,Institutional model portfolio & crypto ETF expansion
+SCHH,SCHH,Schwab U.S. REIT ETF,United States,United States,USD,Equity,reits,United States,REITs,Institutional model portfolio & crypto ETF expansion
+SCHP,SCHP,Schwab U.S. TIPS ETF,United States,United States,USD,Fixed income,inflation-linked,United States,Inflation-linked,Institutional model portfolio & crypto ETF expansion
+SCHV,SCHV,Schwab U.S. Large-Cap Value ETF,United States,United States,USD,Equity,value,United States,Value,Institutional model portfolio & crypto ETF expansion
+SGOV,SGOV,iShares 0-3 Month Treasury Bond ETF,United States,United States,USD,Fixed income,t-bills,United States,T-Bills,Institutional model portfolio & crypto ETF expansion
+SHY,SHY,iShares 1-3 Year Treasury Bond ETF,United States,United States,USD,Fixed income,short_treasury,United States,Short Treasury,Institutional model portfolio & crypto ETF expansion
+SMAL11,SMAL11.SA,"Small caps, SMLL",B3,Brazil,BRL,Equity,br_small,Brazil,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+SPHQ,SPHQ,Invesco S&P 500 Quality,United States,United States,USD,Equity,us_quality,United States,Quality,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+SPY,SPY,SPDR S&P 500,United States,United States,USD,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+STIP,STIP,iShares 0-5 Year TIPS Bond ETF,United States,United States,USD,Fixed income,inflation-linked,United States,Inflation-linked,Institutional model portfolio & crypto ETF expansion
+TIP,TIP,iShares TIPS Bond ETF,United States,United States,USD,Fixed income,inflation-linked,United States,Inflation-linked,Institutional model portfolio & crypto ETF expansion
+TLT,TLT,iShares 20+ Year Treasury Bond ETF,United States,United States,USD,Fixed income,,United States,,Checkpoint C resilience-defensive
+TUR,TUR,iShares MSCI Turkey ETF,United States,United States,USD,Equity,country_turkey,Turkey,Country,Major-country equity market ETF expansion
+UAE,UAE,iShares MSCI UAE ETF,United States,United States,USD,Equity,country_united_arab_emirates,United Arab Emirates,Country,Major-country equity market ETF expansion
+URA,URA,Global X Uranium ETF,United States,United States,USD,Equity,uranium,World,Uranium,Institutional model portfolio & crypto ETF expansion
+USMV,USMV,iShares MSCI USA Min Vol Factor,United States,United States,USD,Equity,us_minvol,United States,Minimum volatility,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VB,VB,Vanguard Small-Cap,United States,United States,USD,Equity,us_small,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VBR,VBR,Vanguard Small-Cap Value,United States,United States,USD,Equity,us_small_value,United States,Small-cap value,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VCIT,VCIT,Vanguard Intermediate-Term Corporate Bond ETF,United States,United States,USD,Fixed income,ig_corporate,United States,IG Corporate,Institutional model portfolio & crypto ETF expansion
+VCLT,VCLT,Vanguard Long-Term Corporate Bond ETF,United States,United States,USD,Fixed income,long_ig_corporate,United States,Long IG Corporate,Institutional model portfolio & crypto ETF expansion
+VCSH,VCSH,Vanguard Short-Term Corporate Bond ETF,United States,United States,USD,Fixed income,short_ig_corporate,United States,Short IG Corporate,Institutional model portfolio & crypto ETF expansion
+VEA,VEA,Vanguard FTSE Developed Markets,United States,United States,USD,Equity,developed_exus,Developed ex-US,International,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VGIT,VGIT,Vanguard Intermediate-Term Treasury ETF,United States,United States,USD,Fixed income,intermediate_treasury,United States,Intermediate Treasury,Institutional model portfolio & crypto ETF expansion
+VGSH,VGSH,Vanguard Short-Term Treasury ETF,United States,United States,USD,Fixed income,short_treasury,United States,Short Treasury,Institutional model portfolio & crypto ETF expansion
+VHVE,VHVE.L,"Vanguard FTSE Developed World, accumulating",London,Ireland,USD,Equity,developed_world,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VHYA,VHYA.L,"Vanguard FTSE All-World High Dividend Yield, accumulating",London,Ireland,USD,Equity,world_dividend,World,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VHYL,VHYL.L,"Vanguard FTSE All-World High Dividend Yield, distributing",London,Ireland,GBP,Equity,world_dividend,World,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VIG,VIG,Vanguard Dividend Appreciation,United States,United States,USD,Equity,us_dividend_growth,United States,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VNM,VNM,VanEck Vietnam ETF,United States,United States,USD,Equity,country_vietnam,Vietnam,Country,Major-country equity market ETF expansion
+VNQ,VNQ,Vanguard Real Estate ETF,United States,United States,USD,Equity,reits,United States,REITs,Institutional model portfolio & crypto ETF expansion
+VNQI,VNQI,Vanguard Global ex-U.S. Real Estate ETF,United States,United States,USD,Equity,reits,World ex-US,REITs,Institutional model portfolio & crypto ETF expansion
+VO,VO,Vanguard Mid-Cap ETF,United States,United States,USD,Equity,mid_cap,United States,Mid cap,Institutional model portfolio & crypto ETF expansion
+VOO,VOO,Vanguard S&P 500,United States,United States,USD,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VOOG,VOOG,Vanguard S&P 500 Growth,United States,United States,USD,Equity,us_sp500_growth,United States,Growth,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VT,VT,"Vanguard Total World, FTSE Global All Cap",United States,United States,USD,Equity,world_allcap,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VTEB,VTEB,Vanguard Tax-Exempt Bond ETF,United States,United States,USD,Fixed income,municipal,United States,Municipal,Institutional model portfolio & crypto ETF expansion
+VTI,VTI,Vanguard Total Stock Market,United States,United States,USD,Equity,us_total,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VTIP,VTIP,Vanguard Short-Term Inflation-Protected Securities ETF,United States,United States,USD,Fixed income,inflation-linked,United States,Inflation-linked,Institutional model portfolio & crypto ETF expansion
+VTV,VTV,Vanguard Value,United States,United States,USD,Equity,us_value,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VUAA,VUAA.L,"Vanguard S&P 500, accumulating",London,Ireland,USD,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VUG,VUG,Vanguard Growth,United States,United States,USD,Equity,us_growth,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VUSA,VUSA.L,"Vanguard S&P 500, distributing",London,Ireland,GBP,Equity,us_sp500,United States,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VWO,VWO,Vanguard FTSE Emerging Markets,United States,United States,USD,Equity,emerging,Emerging markets,Emerging,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VWRA,VWRA.L,"Vanguard FTSE All-World, accumulating",London,Ireland,USD,Equity,world_allworld,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VWRA11,VWRA11.SA,"Investo feeder of VWRA, FTSE All-World. History from 30 September 2025",B3,Brazil,BRL,Equity,world_allworld,World,"Foreign, in reais",Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VWRD,VWRD.L,"Vanguard FTSE All-World, distributing",London,Ireland,USD,Equity,world_allworld,World,Broad market,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VXF,VXF,Vanguard Extended Market ETF,United States,United States,USD,Equity,mid/small_cap,United States,Mid/Small cap,Institutional model portfolio & crypto ETF expansion
+VXUS,VXUS,"Vanguard Total International Stock, world outside the US",United States,United States,USD,Equity,world_exus,World ex-US,International,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+VYM,VYM,Vanguard High Dividend Yield,United States,United States,USD,Equity,us_dividend_high,United States,Dividend,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+WRLD11,WRLD11.SA,Investo FTSE Global Equities; feeder of VT / FTSE Global All Cap,B3,Brazil,BRL,Equity,world_allcap,World,"Foreign, in reais",https://www.investoetf.com/etf/wrld11/
+WSML,WSML.L,"iShares MSCI World Small Cap, accumulating",London,Ireland,USD,Equity,world_small,World,Small cap,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection
+XLB,XLB,Materials Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLC,XLC,Communication Services Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLE,XLE,Energy Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLI,XLI,Industrial Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLP,XLP,Consumer Staples Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLRE,XLRE,Real Estate Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLU,XLU,Utilities Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLV,XLV,Health Care Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XLY,XLY,Consumer Discretionary Select Sector SPDR Fund,United States,United States,USD,Equity,sector,United States,Sector,Institutional model portfolio & crypto ETF expansion
+XME,XME,SPDR S&P Metals & Mining ETF,United States,United States,USD,Equity,metals_&_mining,United States,Metals & mining,Institutional model portfolio & crypto ETF expansion
+ZPRV,ZPRV.DE,"SPDR MSCI USA Small Cap Value Weighted, accumulating. Xetra line",Xetra,Ireland,EUR,Equity,us_small_value,United States,Small-cap value,Checkpoint A catalogue; quote currency confirmed against Yahoo history metadata during collection

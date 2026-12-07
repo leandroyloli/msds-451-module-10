@@ -1,0 +1,42 @@
+ticker,holdings_as_of,rows,source_url,sha256,issue
+IMID,2026-12-03,5015,https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx,5fe8b00813a71155db768506c4ec7d56bf12390dac1d33aa96d607f2972b9f84,
+ES3,2026-12-04,33,https://www.ssga.com/library-content/products/fund-data/etfs/apac/holdings-daily-sg-en-es3.xlsx,06d4f18309027c0ca9d54691d14200ecd5ab5b63513aa9c49f3ec811e27fa4bd,
+ES3,2026-10-31,33,https://www.ssga.com/library-content/products/fund-data/etfs/apac/holdings-monthly-sg-en-es3.xlsx,7704975211ed58f067b81ba7e3a1213392098e924a1c7ecd492467812f18cc7a,
+2821,2026-12-03,681,https://www.ssga.com/library-content/products/fund-data/etfs/apac/hsbc-paif-hk-fullholdings-download-sg-en-daily.xlsx,054b806fafb30353651652165b33a2a275cbb9721bb8fc72e62aa4c56f3d44b1,
+2821,2026-10-31,680,https://www.ssga.com/library-content/products/fund-data/etfs/apac/psg-paif-hk-fullholdings-download-sg-en-monthly.xlsx,b7868652eb0d37f4ad02ea84ef860c3cbdd97f669e4654205874585077049d25,
+1306,2026-11-30,1671,https://www.nomura-am.co.jp/fund/monthly_holdings/1306_brd_data.xlsx,b8f0b134b8dfda97af4be1ac4e59aa651cfad490d86706c4073493d5b0e1392b,
+NIFTYBEES,2024-01-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Jan-2024.pdf,90787cb3f22e833f6bd0ffc891ee069523c1f71bf03104c9d77b0afc6ddc9e83,
+NIFTYBEES,2024-02-29,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Feb-2024.pdf,4b41688fffaef06ffd3917140618e9171dab32bc85e889cf834f64d0625d493a,
+NIFTYBEES,2024-03-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-March-2024.pdf,2743f7175fee10f06a2fadb54c1cae452acda4d3818d7b8a3b4ff589173a333f,
+NIFTYBEES,2024-04-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-April-2024.pdf,c81be99d3cc60d6e95378a7423d54c0fa5e65fcaa35cc3c662e16ed3a5ee6f2b,
+NIFTYBEES,2024-05,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-May-2024.pdf,,Incomplete portfolio table (50 extracted ranks)
+NIFTYBEES,2024-06,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-June-2024.pdf,,No dated portfolio table found
+NIFTYBEES,2024-07,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-July-2024.pdf,,No dated portfolio table found
+NIFTYBEES,2024-08,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-August-2024.pdf,,HTTP Error 404: Not Found
+NIFTYBEES,2024-09,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-September-2024.pdf,,HTTP Error 404: Not Found
+NIFTYBEES,2024-10-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Oct-2024.pdf,f958d74797529b015bb833584234284fe4141b8e8ae5c67179880213a9822a98,
+NIFTYBEES,2024-11-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Nov-2024.pdf,a19ffd3850ce780aec9b8683d23d1b1f53488e63ceee359664982a4c6c7583b6,
+NIFTYBEES,2024-12-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Dec-2024.pdf,ca8fb84bfb43f3421bf2187f2769c65279de3bd80d66b921410c1a95cfc07396,
+NIFTYBEES,2025-01-31,52,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Jan-2025.pdf,d24dce1e816b2a0eae196b9d957a901bdd830abfbc1e90dcec7eab83558951f8,
+NIFTYBEES,2025-02-28,52,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Feb-2025.pdf,9fae6743913d92ba105915f938a894a98b102e76ca3258dcf1676c563e1c3ac9,
+NIFTYBEES,2025-03-31,52,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-March-2025.pdf,094b8de80aa0d8d0724b6a933baea6eaf131fe58c97c9ea39f98ecf6dda93746,
+NIFTYBEES,2025-04-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-April-2025.pdf,ee70244e9ecf28853b060faa544ddfe201a093ea8c0dc5cf2899e3f14d4eac55,
+NIFTYBEES,2025-05-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-May-2025.pdf,43e45bee7d7052bf39df847f455619ecebc490291010f9a702d13526e48d5489,
+NIFTYBEES,2025-06-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-June-2025.pdf,4d2f977ca8cd43165749b009be2482a0cf1834f05dff65a89a73790f080126ad,
+NIFTYBEES,2025-07-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Jul-2025.pdf,300c6fd3535562adb17da6bf3724fccaa7b040ce8cfe32e27098c2ffba91b9a1,
+NIFTYBEES,2025-08-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-August-2025.pdf,e7952ad59ca025f24f2901237ca5779b78a655e8f8938123676442698722592f,
+NIFTYBEES,2025-09-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Sep-2025.pdf,967060ed68f3cc9ddf988bdfd5feb33dad4bf44b2251db3e03b8c11fa32a1c3a,
+NIFTYBEES,2025-10-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Oct-2025.pdf,e5a5ee69da50e39b36c5f08e34ba0f8496a920b2ab7022b3e5ecd0de33d93955,
+NIFTYBEES,2025-11-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Nov-2025.pdf,a9f52296eff357ae55438513982bd961ea7777731af2880be7d89eb5df9a1e68,
+NIFTYBEES,2025-12-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Dec-2025.pdf,edeb635c740400d159518ab2962835f450b99b2b2673a926157a03c9c2085db1,
+NIFTYBEES,2026-01-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Jan-2026.pdf,b1866715658f4c3cd11c013d1b5194758029c0fb73bc9040cab4e98038eeeb40,
+NIFTYBEES,2026-02-28,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Feb-2026.pdf,5b116c1f4cad370f4438a30eaf8e24e54dfe5bce1d8ed5fd61c7e71a55eaa8ef,
+NIFTYBEES,2026-03-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Mar-2026.pdf,d3fa88bb9e3ce9b0be680717853b04fea27281abca0a8ef51eda65c7490706ea,
+NIFTYBEES,2026-04-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Apr-2026.pdf,8bb8638d54a209d5f5db05bfccbf2a61a4bc1919bffc0accd6d49869b3b92b2f,
+NIFTYBEES,2026-05-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-May-2026.pdf,7d273f4511aa097cb6dc4d9cc13e864e89519df6525669292207647fa2e7d924,
+NIFTYBEES,2026-06-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Jun-2026.pdf,06b71b85aceb99cbd101605b26714ce34cd5ce78a5011d8503cfa5d5bdb8c8f8,
+NIFTYBEES,2026-07-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-July-2026.pdf,3a5c904a755da755304367da72206145cf21962443095ef9f1995d99ad430a68,
+NIFTYBEES,2026-08-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Aug-2026.pdf,e2fc27e917292e661ffe0204d9d1e086e7c98b83065a2da86a9c3b147bd0e795,
+NIFTYBEES,2026-09-30,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Sep-2026.pdf,0eb6774a0693ebe15e56ce72d22c682499e0e1508f1a8d59238d13cd567d8fd2,
+NIFTYBEES,2026-10-31,51,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-Oct-2026.pdf,ffddcac4f93c34e1cefa69dde05488d4ab10da46e7cda7be99ed8bdaded1e270,
+NIFTYBEES,2026-11,0,https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Nifty-50-BeES-November-2026.pdf,,HTTP Error 404: Not Found
